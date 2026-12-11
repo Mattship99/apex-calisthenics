@@ -48,6 +48,34 @@ import {
   User as UserIcon, Search, HeartPulse, Send, Lock as LockIcon, ShieldAlert, ShoppingCart
 } from 'lucide-react';
 
+const STORAGE_KEYS = {
+  ACTIVE_TAB: 'apex_active_tab',
+  ACTIVE_WORKOUT: 'apex_active_workout',
+  DRAFT_WORKOUT: 'apex_draft_workout',
+  SESSION_NOTES: 'apex_session_notes'
+};
+
+const DEFAULT_WORKOUT_STATE = {
+  sessionId: null,
+  date: new Date().toISOString().split('T')[0],
+  title: 'Calisthenics Progression Session',
+  sets: [],
+  plannedItems: null,
+  restDuration: 90
+};
+
+const readLocalJson = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch (err) {
+    console.warn(`Failed to parse localStorage key "${key}":`, err);
+    return fallback;
+  }
+};
+
 export default function App() {
   // Helper utility to recursively sanitize objects/arrays for Firebase (converts undefined to null)
   const sanitizeForFirebase = (data) => {
@@ -67,7 +95,7 @@ export default function App() {
   };
 
   const [activeTab, setActiveTab] = useState(() => {
-    return localStorage.getItem('apex_active_tab') || 'roadmap';
+    return localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB) || 'roadmap';
   });
   const [user, setUser] = useState(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -85,18 +113,31 @@ export default function App() {
   const [unlockedPhases, setUnlockedPhases] = useState({});
   const [pendingUnlockTrack, setPendingUnlockTrack] = useState(null);
 
-  const [activeWorkout, setActiveWorkout] = useState({
-    sessionId: null, // Track the generated session ID
-    date: new Date().toISOString().split('T')[0],
-    title: 'Calisthenics Progression Session',
-    sets: [],
-    restDuration: 90
+  // Hydrate immediately from localStorage before Firebase connects
+  const [activeWorkout, setActiveWorkout] = useState(() => {
+    const saved = readLocalJson(STORAGE_KEYS.ACTIVE_WORKOUT, null);
+    if (!saved || typeof saved !== 'object') {
+      return { ...DEFAULT_WORKOUT_STATE };
+    }
+    return {
+      ...DEFAULT_WORKOUT_STATE,
+      ...saved,
+      sets: Array.isArray(saved.sets) ? saved.sets : [],
+      plannedItems: saved.plannedItems || null,
+      restDuration: saved.restDuration || 90
+    };
   });
   
-  // Workout Cart / Draft Workout State
-  const [draftWorkout, setDraftWorkout] = useState(null);
+  // Workout Cart / Draft Workout State hydrated from localStorage
+  const [draftWorkout, setDraftWorkout] = useState(() => {
+    return readLocalJson(STORAGE_KEYS.DRAFT_WORKOUT, null);
+  });
 
-  const [sessionNotes, setSessionNotes] = useState('');
+  // Session notes hydrated from localStorage
+  const [sessionNotes, setSessionNotes] = useState(() => {
+    return localStorage.getItem(STORAGE_KEYS.SESSION_NOTES) || '';
+  });
+
   const [workoutHistory, setWorkoutHistory] = useState([]);
   const [selectedExerciseDemo, setSelectedExerciseDemo] = useState(null);
   const [loggingExercise, setLoggingExercise] = useState(null);
@@ -122,23 +163,133 @@ export default function App() {
   const [activeCircuit, setActiveCircuit] = useState(null);
   const [roundTally, setRoundTally] = useState(0);
 
+  // Tracks whether initial hydration check completed for the current user
+  const hydratedUserRef = useRef(null);
+  // Prevents debounced backup from re-writing right after a teardown/finish
+  const skipNextBackupRef = useRef(false);
+
   // Save active tab to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem('apex_active_tab', activeTab);
+    localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, activeTab);
   }, [activeTab]);
+
+  // Auto-save activeWorkout, draftWorkout, and sessionNotes to localStorage on every change
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_WORKOUT, JSON.stringify(activeWorkout));
+    } catch (err) {
+      console.error('Failed to write activeWorkout to localStorage:', err);
+    }
+  }, [activeWorkout]);
+
+  useEffect(() => {
+    try {
+      if (draftWorkout) {
+        localStorage.setItem(STORAGE_KEYS.DRAFT_WORKOUT, JSON.stringify(draftWorkout));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.DRAFT_WORKOUT);
+      }
+    } catch (err) {
+      console.error('Failed to write draftWorkout to localStorage:', err);
+    }
+  }, [draftWorkout]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.SESSION_NOTES, sessionNotes);
+    } catch (err) {
+      console.error('Failed to write sessionNotes to localStorage:', err);
+    }
+  }, [sessionNotes]);
+
+  // Debounced 1.5s backup to users/${user.uid}/activeSession/current whenever session state changes
+  useEffect(() => {
+    if (!user) return;
+    if (skipNextBackupRef.current) {
+      skipNextBackupRef.current = false;
+      return;
+    }
+
+    const timeoutId = setTimeout(async () => {
+      try {
+        const currentSessionRef = doc(db, 'users', user.uid, 'activeSession', 'current');
+        const payload = sanitizeForFirebase({
+          activeWorkout,
+          draftWorkout,
+          sessionNotes,
+          updatedAt: new Date().toISOString()
+        });
+        await setDoc(currentSessionRef, payload, { merge: true });
+      } catch (err) {
+        console.error('Failed to sync real-time active session backup:', err);
+      }
+    }, 1500);
+
+    return () => clearTimeout(timeoutId);
+  }, [user, activeWorkout, draftWorkout, sessionNotes]);
 
   // Auth observer
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) setUser(currentUser);
-      else signInAnonymously(auth).catch(() => {});
+      if (currentUser) {
+        setUser(currentUser);
+      } else {
+        hydratedUserRef.current = null;
+        signInAnonymously(auth).catch(() => {});
+      }
     });
     return () => unsubscribe();
   }, []);
 
-  // Sync with Firestore per authenticated user
+  // Sync with Firestore per authenticated user + cross-device hydration fallback
   useEffect(() => {
     if (!user) return;
+
+    // On initial login/auth load, if localStorage is empty, check users/${user.uid}/activeSession/current
+    if (hydratedUserRef.current !== user.uid) {
+      hydratedUserRef.current = user.uid;
+
+      const localHasActiveWorkout =
+        (Array.isArray(activeWorkout.sets) && activeWorkout.sets.length > 0) ||
+        (Array.isArray(activeWorkout.plannedItems) && activeWorkout.plannedItems.length > 0) ||
+        Boolean(activeWorkout.sessionId);
+      const localHasDraftWorkout =
+        Boolean(draftWorkout?.queuedExercises && draftWorkout.queuedExercises.length > 0);
+      const localHasNotes = Boolean(sessionNotes && sessionNotes.trim().length > 0);
+
+      if (!localHasActiveWorkout && !localHasDraftWorkout && !localHasNotes) {
+        (async () => {
+          try {
+            const currentSessionRef = doc(db, 'users', user.uid, 'activeSession', 'current');
+            const snap = await getDoc(currentSessionRef);
+            if (snap.exists()) {
+              const cloudData = snap.data() || {};
+              if (cloudData.activeWorkout) {
+                const hydratedWorkout = {
+                  ...DEFAULT_WORKOUT_STATE,
+                  ...cloudData.activeWorkout,
+                  sets: Array.isArray(cloudData.activeWorkout.sets) ? cloudData.activeWorkout.sets : [],
+                  plannedItems: cloudData.activeWorkout.plannedItems || null,
+                  restDuration: cloudData.activeWorkout.restDuration || 90
+                };
+                setActiveWorkout(hydratedWorkout);
+                localStorage.setItem(STORAGE_KEYS.ACTIVE_WORKOUT, JSON.stringify(hydratedWorkout));
+              }
+              if (cloudData.draftWorkout) {
+                setDraftWorkout(cloudData.draftWorkout);
+                localStorage.setItem(STORAGE_KEYS.DRAFT_WORKOUT, JSON.stringify(cloudData.draftWorkout));
+              }
+              if (typeof cloudData.sessionNotes === 'string' && cloudData.sessionNotes.length > 0) {
+                setSessionNotes(cloudData.sessionNotes);
+                localStorage.setItem(STORAGE_KEYS.SESSION_NOTES, cloudData.sessionNotes);
+              }
+            }
+          } catch (err) {
+            console.error('Failed to hydrate active session from Firestore:', err);
+          }
+        })();
+      }
+    }
 
     // Load History safely with robust timestamp and backdated date handling
     const sessionsRef = collection(db, 'users', user.uid, 'sessions');
@@ -571,6 +722,7 @@ export default function App() {
   const clearRoutineChecklist = async () => {
     updateActiveWorkoutInCloud({ ...activeWorkout, plannedItems: null });
     setDraftWorkout(null);
+    localStorage.removeItem(STORAGE_KEYS.DRAFT_WORKOUT);
     if (user) {
       try {
         await deleteDoc(doc(db, 'users', user.uid, 'workouts', 'draft'));
@@ -760,6 +912,7 @@ export default function App() {
     }
 
     setSessionNotes('');
+    localStorage.removeItem(STORAGE_KEYS.SESSION_NOTES);
     setActiveTab('workout');
   };
 
@@ -786,6 +939,19 @@ export default function App() {
       createdAt: `${dateStr}T${hours}:${mins}:${secs}.000Z`
     };
 
+    const cleanWorkoutState = {
+      ...DEFAULT_WORKOUT_STATE,
+      date: new Date().toISOString().split('T')[0]
+    };
+
+    // Clear localStorage keys immediately so stale session data cannot resurrect
+    localStorage.removeItem(STORAGE_KEYS.ACTIVE_WORKOUT);
+    localStorage.removeItem(STORAGE_KEYS.DRAFT_WORKOUT);
+    localStorage.removeItem(STORAGE_KEYS.SESSION_NOTES);
+
+    // Prevent the debounced backup effect from immediately re-creating the activeSession doc
+    skipNextBackupRef.current = true;
+
     if (user) {
       try {
         const sessionsRef = collection(db, 'users', user.uid, 'sessions');
@@ -798,28 +964,32 @@ export default function App() {
           await addDoc(sessionsRef, sanitizedSession);
         }
 
-        // Automatically clear out the Workout Cart (Draft Workout) upon saving
-        await deleteDoc(doc(db, 'users', user.uid, 'workouts', 'draft'));
+        // Delete activeSession/current backup and draft workout
+        await Promise.all([
+          deleteDoc(doc(db, 'users', user.uid, 'activeSession', 'current')),
+          deleteDoc(doc(db, 'users', user.uid, 'workouts', 'draft'))
+        ]);
       } catch (err) {
         console.error("Save error:", err);
       }
     }
 
-    // Reset local draft workout state
+    // Reset local states
     setDraftWorkout(null);
-
-    updateActiveWorkoutInCloud({
-      sessionId: null,
-      date: new Date().toISOString().split('T')[0],
-      title: 'Calisthenics Progression Session',
-      sets: [],
-      restDuration: 90,
-      plannedItems: null
-    });
-      
+    setSessionNotes('');
     setActiveCircuit(null);
     setRoundTally(0);
-    setSessionNotes('');
+    setActiveWorkout(cleanWorkoutState);
+
+    if (user) {
+      try {
+        const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
+        await setDoc(activeWorkoutDocRef, { session: sanitizeForFirebase(cleanWorkoutState) }, { merge: true });
+      } catch (err) {
+        console.error("Failed to reset activeWorkoutState in cloud:", err);
+      }
+    }
+
     setActiveTab('history');
   };
 
