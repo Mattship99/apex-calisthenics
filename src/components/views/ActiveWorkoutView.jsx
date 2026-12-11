@@ -58,6 +58,7 @@ export default function ActiveWorkoutView({
   const [workoutDate, setWorkoutDate] = useState(getCurrentLocalDate());
   const [workoutTime, setWorkoutTime] = useState(getCurrentLocalTime());
   const [confirmingClearRoutine, setConfirmingClearRoutine] = useState(false);
+  const [confirmingClearCart, setConfirmingClearCart] = useState(false);
 
   const formatFriendlyDate = (dateString) => {
     if (!dateString) return '';
@@ -146,6 +147,13 @@ export default function ActiveWorkoutView({
       setActiveCircuit(null);
     }
     setConfirmingClearRoutine(false);
+  };
+
+  const handleConfirmClearCart = () => {
+    if (clearRoutineChecklist) {
+      clearRoutineChecklist();
+    }
+    setConfirmingClearCart(false);
   };
 
   const hasActiveRoutineItems = Boolean(activeWorkout?.plannedItems && activeWorkout.plannedItems.length > 0);
@@ -394,14 +402,30 @@ export default function ActiveWorkoutView({
                     </button>
                   </div>
                 )
-              ) : (
+              ) : !confirmingClearCart ? (
                 <button
-                  onClick={clearRoutineChecklist}
+                  onClick={() => setConfirmingClearCart(true)}
                   className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition self-start sm:self-auto"
                   title="Clear remaining workout cart without affecting logged sets"
                 >
                   Clear Cart
                 </button>
+              ) : (
+                <div className="flex items-center gap-2 self-start sm:self-auto">
+                  <button
+                    onClick={handleConfirmClearCart}
+                    className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-lg border border-rose-500/40 transition flex items-center gap-1.5"
+                  >
+                    <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                    Confirm Clear Cart?
+                  </button>
+                  <button
+                    onClick={() => setConfirmingClearCart(false)}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition"
+                  >
+                    Cancel
+                  </button>
+                </div>
               )
             )}
           </div>
