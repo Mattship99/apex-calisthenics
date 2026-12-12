@@ -1,10 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
-import { BarChart3, TrendingUp, CheckCircle2, Activity, Sparkles, Dumbbell, ArrowRight } from 'lucide-react';
+import { BarChart3, CheckCircle2, Dumbbell, ArrowRight } from 'lucide-react';
 import { auth, db } from '../../services/firebase';
 import { MASTER_PATHWAYS, PILLAR_MAPPINGS } from '../../data/constants';
 
-const PILLARS = ['Vertical Pull', 'Horizontal Pull', 'Vertical Push', 'Horizontal Push', 'Leg Power', 'Core'];
+const PILLARS = [
+  'Vertical Pull',
+  'Horizontal Pull',
+  'Vertical Push',
+  'Horizontal Push',
+  'Leg Power',
+  'Core'
+];
+
+const PATHWAYS_TAB_KEY = 'roadmap';
+const DEEP_LINK_STORAGE_KEY = 'calisthenics_pathway_deeplink';
+const ACTIVE_TAB_STORAGE_KEY = 'calisthenics_active_tab';
+
+const EXPLICIT_PILLAR_PATHWAYS = {
+  'Vertical Push': 'inversion-master'
+};
 
 const categorizeExercise = (name) => {
   const n = (name || '').toLowerCase();
@@ -14,18 +29,164 @@ const categorizeExercise = (name) => {
   if (/push[\s-]?up|pushup|planche|bench press|chest fly/.test(n)) return 'Horizontal Push';
   if (/squat|lunge|jump|leg|calf|nordic|step[\s-]?up|extension|curl|pistol/.test(n)) return 'Leg Power';
   if (/plank|hollow|leg raise|l-sit|wiper|toes to bar|crunch|sit[\s-]?up|ab wheel|v-up|flag/.test(n)) return 'Core';
-  
+
   if (/pull|chin/.test(n)) return 'Vertical Pull';
   if (/push/.test(n)) return 'Horizontal Push';
   if (/leg|squat|calf|jump/.test(n)) return 'Leg Power';
   if (/core|ab|plank/.test(n)) return 'Core';
-  
+
   return 'Horizontal Push';
+};
+
+const getPathwayLevels = (pathway) => {
+  if (!pathway) return [];
+  return [...(pathway.levels1to5 || []), ...(pathway.levels6to10 || [])].sort(
+    (a, b) => Number(a.level || 0) - Number(b.level || 0)
+  );
+};
+
+const normalizePathwayIdFromMapping = (mappedValue) => {
+  if (!mappedValue) return null;
+  if (typeof mappedValue === 'string') {
+    const byId = MASTER_PATHWAYS.find((p) => p.id === mappedValue);
+    if (byId) return byId.id;
+    const byTitle = MASTER_PATHWAYS.find(
+      (p) => (p.title || p.name || '').toLowerCase() === mappedValue.toLowerCase()
+    );
+    return byTitle ? byTitle.id : mappedValue;
+  }
+  if (typeof mappedValue === 'object') {
+    return mappedValue.pathwayId || mappedValue.id || mappedValue.trackId || null;
+  }
+  return null;
+};
+
+const resolvePathwayIdForPillar = (pillar, preferredTrackId = null) => {
+  if (preferredTrackId && MASTER_PATHWAYS.some((p) => p.id === preferredTrackId)) {
+    if (pillar === 'Vertical Push' && EXPLICIT_PILLAR_PATHWAYS['Vertical Push']) {
+      return EXPLICIT_PILLAR_PATHWAYS['Vertical Push'];
+    }
+    return preferredTrackId;
+  }
+
+  if (pillar && EXPLICIT_PILLAR_PATHWAYS[pillar]) {
+    return EXPLICIT_PILLAR_PATHWAYS[pillar];
+  }
+
+  const mappingSource = PILLAR_MAPPINGS || {};
+  const mappedId = normalizePathwayIdFromMapping(
+    mappingSource[pillar] || mappingSource[(pillar || '').toLowerCase()]
+  );
+  if (mappedId) {
+    return mappedId;
+  }
+
+  const pathwayWithPillar = MASTER_PATHWAYS.find((pathway) =>
+    getPathwayLevels(pathway).some((ex) => ex.pillar === pillar)
+  );
+  if (pathwayWithPillar) {
+    return pathwayWithPillar.id;
+  }
+
+  return MASTER_PATHWAYS[0]?.id || 'inversion-master';
+};
+
+const resolveTargetLevelForPathway = (pathwayId, pillar, userData = {}, fallbackLevel = 1) => {
+  const pathway = MASTER_PATHWAYS.find((p) => p.id === pathwayId);
+  const levels = getPathwayLevels(pathway);
+  const minLevel = levels.length > 0 ? Number(levels[0].level || 1) : 1;
+  const maxLevel = levels.length > 0 ? Number(levels[levels.length - 1].level || minLevel) : fallbackLevel;
+
+  const userLevels = userData.userLevels || userData.levels || userData.pathways || {};
+  const completedByPathway =
+    userData.completedLevels?.[pathwayId] ||
+    userData.pathwayProgress?.[pathwayId]?.completedLevels ||
+    [];
+
+  if (Array.isArray(completedByPathway) && completedByPathway.length > 0) {
+    const completedSet = new Set(completedByPathway.map((lvl) => Number(lvl)));
+    const nextUncompleted = levels.find((lvlObj) => !completedSet.has(Number(lvlObj.level)));
+    if (nextUncompleted) {
+      return Number(nextUncompleted.level);
+    }
+    return maxLevel;
+  }
+
+  const rawStoredLevel =
+    userLevels[pathwayId] ??
+    userLevels[pillar] ??
+    userLevels[(pillar || '').toLowerCase()];
+
+  if (rawStoredLevel !== undefined && rawStoredLevel !== null) {
+    const numericStored = Number(
+      typeof rawStoredLevel === 'object'
+        ? rawStoredLevel.level || rawStoredLevel.currentLevel || 1
+        : rawStoredLevel
+    );
+    if (!Number.isNaN(numericStored) && numericStored > 0) {
+      return Math.min(Math.max(numericStored, minLevel), maxLevel);
+    }
+  }
+
+  const safeFallback = Number(fallbackLevel) || 1;
+  return Math.min(Math.max(safeFallback, minLevel), maxLevel);
+};
+
+const resolvePathwayDeepLink = (pillar, userData = {}, preferredTrackId = null, fallbackLevel = 1) => {
+  const pathwayId = resolvePathwayIdForPillar(pillar, preferredTrackId);
+  const level = resolveTargetLevelForPathway(pathwayId, pillar, userData, fallbackLevel);
+  const pathway = MASTER_PATHWAYS.find((p) => p.id === pathwayId);
+  const levels = getPathwayLevels(pathway);
+  const exercise =
+    levels.find((ex) => Number(ex.level) === Number(level)) ||
+    levels.find((ex) => ex.pillar === pillar) ||
+    levels[0] || {
+      name: pillar,
+      target: '3 x 10 reps',
+      level
+    };
+
+  return {
+    tab: PATHWAYS_TAB_KEY,
+    pathwayId,
+    level,
+    pillar,
+    exercise
+  };
+};
+
+const persistPathwayNavigation = (payload) => {
+  const serialized = JSON.stringify({
+    ...payload,
+    updatedAt: Date.now()
+  });
+
+  try {
+    sessionStorage.setItem(DEEP_LINK_STORAGE_KEY, serialized);
+    sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, PATHWAYS_TAB_KEY);
+  } catch (err) {
+    console.warn('[VolumeSuggestions] Unable to write sessionStorage:', err);
+  }
+
+  try {
+    localStorage.setItem(DEEP_LINK_STORAGE_KEY, serialized);
+    localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, PATHWAYS_TAB_KEY);
+  } catch (err) {
+    console.warn('[VolumeSuggestions] Unable to write localStorage:', err);
+  }
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('calisthenics:pathway-navigate', {
+        detail: payload
+      })
+    );
+  }
 };
 
 export default function VolumeSuggestions({ onJumpToPathway }) {
   const [weeklySuggestions, setWeeklySuggestions] = useState([]);
-  const [lifestyleReminders, setLifestyleReminders] = useState([]);
+  const [userProfileData, setUserProfileData] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -43,20 +204,19 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           getDocs(sessionsRef),
           getDoc(userDocRef)
         ]);
-        
-        const rawWorkouts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+        const rawWorkouts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
         const userData = userDocSnap.exists() ? userDocSnap.data() : {};
-        const userLevels = userData.userLevels || userData.levels || userData.pathways || {};
+        setUserProfileData(userData);
 
         if (rawWorkouts.length === 0) {
           setWeeklySuggestions([]);
-          setLifestyleReminders([]);
           setLoading(false);
           return;
         }
 
         const now = Date.now();
-        const sevenDaysAgoTime = now - (7 * 24 * 60 * 60 * 1000);
+        const sevenDaysAgoTime = now - 7 * 24 * 60 * 60 * 1000;
 
         const getWorkoutDate = (w) => {
           if (w.date?.toDate) return w.date.toDate();
@@ -64,7 +224,9 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           return new Date(w.createdAt || w.date || Date.now());
         };
 
-        const filteredWorkouts = rawWorkouts.filter(w => getWorkoutDate(w).getTime() >= sevenDaysAgoTime);
+        const filteredWorkouts = rawWorkouts.filter(
+          (w) => getWorkoutDate(w).getTime() >= sevenDaysAgoTime
+        );
 
         const pillarVolume = {
           'Vertical Pull': 0,
@@ -72,7 +234,7 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           'Vertical Push': 0,
           'Horizontal Push': 0,
           'Leg Power': 0,
-          'Core': 0
+          Core: 0
         };
 
         filteredWorkouts.forEach((w) => {
@@ -81,15 +243,19 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           const setsArr = Array.isArray(w.sets) ? w.sets : [];
 
           exercisesArr.forEach((ex) => {
-            const exName = typeof ex === 'string' ? ex : (ex.name || ex.exerciseName || '');
+            const exName = typeof ex === 'string' ? ex : ex.name || ex.exerciseName || '';
             const pillar = categorizeExercise(exName);
-            const setCount = typeof ex === 'object' && Array.isArray(ex.sets) ? ex.sets.length : (ex.setCount || 1);
+            const setCount =
+              typeof ex === 'object' && Array.isArray(ex.sets)
+                ? ex.sets.length
+                : ex.setCount || 1;
             pillarVolume[pillar] = (pillarVolume[pillar] || 0) + setCount;
             countedForWorkout = true;
           });
 
           setsArr.forEach((set) => {
-            const setName = typeof set === 'string' ? set : (set.exerciseName || set.name || set.trackId || '');
+            const setName =
+              typeof set === 'string' ? set : set.exerciseName || set.name || set.trackId || '';
             const pillar = categorizeExercise(setName);
             pillarVolume[pillar] = (pillarVolume[pillar] || 0) + 1;
             countedForWorkout = true;
@@ -102,7 +268,7 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
         });
 
         const generatedWeekly = [];
-        const pillars = PILLARS.map(p => ({
+        const pillars = PILLARS.map((p) => ({
           pillar: p,
           sets: pillarVolume[p] || 0
         }));
@@ -112,20 +278,20 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
 
         if (filteredWorkouts.length > 0 && highest && highest.sets > 0) {
           const candidateGaps = pillars
-            .filter(p => p.pillar !== highest.pillar)
+            .filter((p) => p.pillar !== highest.pillar)
             .sort((a, b) => a.sets - b.sets);
 
-          const targetGaps = candidateGaps.filter(p => p.sets === 0);
-          const gapsToRecommend = targetGaps.length > 0 ? targetGaps.slice(0, 1) : candidateGaps.slice(0, 1);
+          const targetGaps = candidateGaps.filter((p) => p.sets === 0);
+          const gapsToRecommend =
+            targetGaps.length > 0 ? targetGaps.slice(0, 1) : candidateGaps.slice(0, 1);
 
           if (gapsToRecommend.length > 0) {
             const targetPillar = gapsToRecommend[0].pillar;
 
-            // Gather all exercises across all master pathways that match the target pillar
             const matchingExercises = [];
-            MASTER_PATHWAYS.forEach(track => {
+            MASTER_PATHWAYS.forEach((track) => {
               const trackLevels = [...(track.levels1to5 || []), ...(track.levels6to10 || [])];
-              trackLevels.forEach(ex => {
+              trackLevels.forEach((ex) => {
                 if (ex.pillar === targetPillar) {
                   matchingExercises.push({
                     ...ex,
@@ -135,45 +301,33 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
               });
             });
 
-            // Fallback user level evaluation
-            const defaultLevelNum = Number(
-              userLevels[targetPillar] || 
-              userLevels[targetPillar.toLowerCase()] || 
+            const preferredTrackId =
+              matchingExercises.length > 0
+                ? matchingExercises.sort((a, b) => a.level - b.level)[0].trackId
+                : null;
+
+            const deepLink = resolvePathwayDeepLink(
+              targetPillar,
+              userData,
+              preferredTrackId,
               1
             );
-
-            // Find the highest level the user has reached/unlocked for this specific pillar
-            let matchedExercise = null;
-            let currentLevelNum = defaultLevelNum;
-
-            if (matchingExercises.length > 0) {
-              // Sort matching exercises by level ascending
-              matchingExercises.sort((a, b) => a.level - b.level);
-
-              // Find the highest exercise level where level <= user's stored level for this pillar/track, 
-              // or default to the highest available matching exercise up to user's level
-              const eligibleExercises = matchingExercises.filter(ex => ex.level <= defaultLevelNum);
-              if (eligibleExercises.length > 0) {
-                matchedExercise = eligibleExercises[eligibleExercises.length - 1];
-                currentLevelNum = matchedExercise.level;
-              } else {
-                matchedExercise = matchingExercises[0];
-                currentLevelNum = matchedExercise.level;
-              }
-            } else {
-              matchedExercise = { name: targetPillar, target: '3 x 10 reps', level: 1 };
-              currentLevelNum = 1;
-            }
 
             generatedWeekly.push({
               type: 'gap_recommendation',
               pillar: targetPillar,
+              pathwayId: deepLink.pathwayId,
+              level: deepLink.level,
               text: `Heavy focus on ${highest.pillar} detected. Balance your physique by scheduling some ${targetPillar} work.`,
-              exercise: matchedExercise,
-              level: currentLevelNum
+              exercise: {
+                name: deepLink.exercise.name || targetPillar,
+                target: deepLink.exercise.target || '3 x 10 reps',
+                level: deepLink.level
+              }
             });
           }
         }
+
         setWeeklySuggestions(generatedWeekly);
         setLoading(false);
       } catch (error) {
@@ -189,6 +343,29 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
     return () => unsubscribe();
   }, []);
 
+  const handleSuggestionClick = (item) => {
+    const resolved = resolvePathwayDeepLink(
+      item.pillar,
+      userProfileData,
+      item.pathwayId,
+      item.level || 1
+    );
+
+    const navigationPayload = {
+      tab: PATHWAYS_TAB_KEY,
+      view: PATHWAYS_TAB_KEY,
+      pathwayId: resolved.pathwayId,
+      level: resolved.level,
+      pillar: resolved.pillar
+    };
+
+    persistPathwayNavigation(navigationPayload);
+
+    if (typeof onJumpToPathway === 'function') {
+      onJumpToPathway(resolved.pathwayId, resolved.level, navigationPayload);
+    }
+  };
+
   if (loading) return null;
   if (weeklySuggestions.length === 0) return null;
 
@@ -201,13 +378,18 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-100">Weekly Volume Balance</h3>
-            <p className="text-[11px] text-slate-400">Proactive coaching insights based on your past 7 days</p>
+            <p className="text-[11px] text-slate-400">
+              Proactive coaching insights based on your past 7 days
+            </p>
           </div>
         </div>
 
         <div className="space-y-3">
           {weeklySuggestions.map((item, idx) => (
-            <div key={idx} className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 space-y-3">
+            <div
+              key={idx}
+              className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 space-y-3"
+            >
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <p className="text-xs text-slate-300 leading-relaxed">{item.text}</p>
@@ -229,18 +411,15 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
                         {item.exercise.name}
                       </p>
                       <p className="text-[11px] text-slate-400">
-                        Target: <span className="text-slate-300 font-medium">{item.exercise.target}</span>
+                        Target:{' '}
+                        <span className="text-slate-300 font-medium">{item.exercise.target}</span>
                       </p>
                     </div>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() => {
-                      if (onJumpToPathway) {
-                        onJumpToPathway(item.pillar, item.level);
-                      }
-                    }}
+                    onClick={() => handleSuggestionClick(item)}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg transition-colors shrink-0 shadow-sm cursor-pointer"
                   >
                     <span>View in Pathways</span>
