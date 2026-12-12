@@ -68,10 +68,16 @@ export default function LogSetModal({
     return activeExercise?.type === 'hold' || activeExercise?.isIsometric ? '30s' : '8';
   };
 
+  const normalizeRpe = (rawValue) => {
+    const parsed = Number(rawValue);
+    if (!Number.isFinite(parsed)) return 1;
+    return Math.min(10, Math.max(1, parsed));
+  };
+
   const [mode, setMode] = useState('reps'); // 'reps' | 'stopwatch' | 'timer'
   const [reps, setReps] = useState(getInitialReps);
   const [addedWeight, setAddedWeight] = useState(initialSetData ? (initialSetData.addedWeight ?? '') : '');
-  const [rpe, setRpe] = useState(initialSetData ? initialSetData.rpe : '8');
+  const [rpe, setRpe] = useState(() => normalizeRpe(initialSetData?.rpe ?? 1));
   const [formQuality, setFormQuality] = useState(initialSetData ? initialSetData.formRating : 'Clean');
   const [setNote, setSetNote] = useState(initialSetData ? (initialSetData.notes || '') : '');
 
@@ -99,7 +105,9 @@ export default function LogSetModal({
       setReps(getInitialReps());
       setCountdownDuration(parseTargetSeconds(activeExercise?.targetReps || activeExercise?.target || '60s'));
     }
-    
+
+    setRpe(normalizeRpe(initialSetData?.rpe ?? 1));
+
     // Reset timer states on new exercise
     setTimerState('idle');
     setCountdown(5);
@@ -239,13 +247,15 @@ export default function LogSetModal({
       finalReps = formatTime(elapsedTime);
     }
 
+    const finalRpe = normalizeRpe(rpe);
+
     const savedData = {
       id: initialSetData ? initialSetData.id : Date.now(),
       trackId: trackId || (initialSetData ? initialSetData.trackId : ''),
       exerciseName: activeExercise?.name || initialSetData?.exerciseName || 'Custom Exercise',
       repsOrHold: finalReps,
       addedWeight: addedWeight !== '' ? Number(addedWeight) : 0,
-      rpe,
+      rpe: finalRpe,
       formRating: formQuality,
       notes: setNote,
       isAssisted,
@@ -578,12 +588,14 @@ export default function LogSetModal({
           <div>
             <label className="text-xs font-semibold text-slate-300 block mb-1">RPE / Effort (1-10):</label>
             <select
-              value={rpe}
-              onChange={(e) => setRpe(e.target.value)}
+              value={normalizeRpe(rpe)}
+              onChange={(e) => setRpe(normalizeRpe(e.target.value))}
               className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 font-medium appearance-none"
             >
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => (
-                <option key={n} value={n}>RPE {n} {n >= 9 ? '(Max Effort)' : n >= 7 ? '(Hard)' : '(Moderate)'}</option>
+                <option key={n} value={n} className={Number(rpe) === n ? 'font-bold' : ''}>
+                  RPE {n} {n >= 9 ? '(Max Effort)' : n >= 7 ? '(Hard)' : '(Moderate)'}
+                </option>
               ))}
             </select>
           </div>
