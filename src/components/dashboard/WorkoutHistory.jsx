@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { collection, getDocs, doc, deleteDoc, updateDoc, query, orderBy } from 'firebase/firestore';
-import { X, Calendar, Trash2, Edit2, Check, AlertCircle, Dumbbell, Clock } from 'lucide-react';
+import { X, Calendar, Trash2, Edit2, Check, AlertCircle, Dumbbell } from 'lucide-react';
+import DeleteWorkoutModal from '../workout/DeleteWorkoutModal';
 
 export default function WorkoutHistoryModal({ user, db, onClose }) {
   const [sessions, setSessions] = useState([]);
@@ -9,6 +10,7 @@ export default function WorkoutHistoryModal({ user, db, onClose }) {
   const [editingId, setEditingId] = useState(null);
   const [editDate, setEditDate] = useState('');
   const [editExercises, setEditExercises] = useState([]);
+  const [sessionToDelete, setSessionToDelete] = useState(null);
 
   useEffect(() => {
     fetchSessions();
@@ -31,11 +33,12 @@ export default function WorkoutHistoryModal({ user, db, onClose }) {
     }
   };
 
-  const handleDelete = async (sessionId) => {
-    if (!window.confirm('Are you sure you want to delete this training session?')) return;
+  const confirmDeleteSession = async () => {
+    if (!sessionToDelete) return;
     try {
-      await deleteDoc(doc(db, 'users', user.uid, 'sessions', sessionId));
-      setSessions(sessions.filter(s => s.id !== sessionId));
+      await deleteDoc(doc(db, 'users', user.uid, 'sessions', sessionToDelete.id));
+      setSessions(sessions.filter(s => s.id !== sessionToDelete.id));
+      setSessionToDelete(null);
     } catch (err) {
       setError(err.message.replace('Firebase: ', ''));
     }
@@ -147,7 +150,7 @@ export default function WorkoutHistoryModal({ user, db, onClose }) {
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
                           <button
-                            onClick={() => handleDelete(session.id)}
+                            onClick={() => setSessionToDelete(session)}
                             className="p-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg transition"
                             title="Delete Session"
                           >
@@ -218,6 +221,26 @@ export default function WorkoutHistoryModal({ user, db, onClose }) {
         </div>
 
       </div>
+
+      <DeleteWorkoutModal
+        isOpen={Boolean(sessionToDelete)}
+        workout={
+          sessionToDelete
+            ? {
+                ...sessionToDelete,
+                title: sessionToDelete.title || 'Workout Session',
+                setsCount:
+                  sessionToDelete.setsCount ??
+                  (sessionToDelete.exercises || []).reduce(
+                    (acc, ex) => acc + (ex.sets?.length || 0),
+                    0
+                  ),
+              }
+            : null
+        }
+        onCancel={() => setSessionToDelete(null)}
+        onConfirm={confirmDeleteSession}
+      />
     </div>
   );
 }
