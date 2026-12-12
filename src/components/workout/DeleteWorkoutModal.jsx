@@ -3,10 +3,10 @@ import { AlertTriangle, Calendar, Dumbbell, Layers, Trash2, X } from 'lucide-rea
 
 /**
  * Safely converts Firestore Timestamps, Date instances, ISO strings, or epoch values
- * into a readable date string such as "Dec 11, 2026".
+ * into a Date instance (or null if invalid/missing).
  */
-function formatWorkoutDate(rawDate) {
-  if (!rawDate) return 'Date unavailable';
+function parseDateValue(rawDate) {
+  if (!rawDate) return null;
 
   let parsedDate = null;
 
@@ -18,7 +18,7 @@ function formatWorkoutDate(rawDate) {
     parsedDate = new Date(rawDate);
   } else if (typeof rawDate === 'string') {
     const trimmed = rawDate.trim();
-    if (!trimmed) return 'Date unavailable';
+    if (!trimmed) return null;
 
     // Handle YYYY-MM-DD date-only strings in local time so they do not shift by a day
     const isoDateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
@@ -33,14 +33,58 @@ function formatWorkoutDate(rawDate) {
   }
 
   if (!parsedDate || Number.isNaN(parsedDate.getTime())) {
-    return 'Date unavailable';
+    return null;
   }
 
-  return new Intl.DateTimeFormat('en-US', {
+  return parsedDate;
+}
+
+/**
+ * Checks whether a raw date value carries explicit time information.
+ */
+function hasExplicitTime(rawDate) {
+  if (!rawDate) return false;
+  if (typeof rawDate?.toDate === 'function' || rawDate instanceof Date || typeof rawDate === 'number') {
+    return true;
+  }
+  if (typeof rawDate === 'string') {
+    const trimmed = rawDate.trim();
+    if (!trimmed || /^(\d{4})-(\d{2})-(\d{2})$/.test(trimmed)) {
+      return false;
+    }
+    return /[T\s]\d{1,2}:\d{2}/.test(trimmed);
+  }
+  return false;
+}
+
+/**
+ * Formats a workout date (such as "Dec 11, 2026") and appends time when available
+ * from workout.date or workout.createdAt (such as "Dec 11, 2026 • 1:14 PM").
+ */
+function formatWorkoutDate(rawDate, fallbackCreatedAt) {
+  const parsedDate = parseDateValue(rawDate) ?? parseDateValue(fallbackCreatedAt);
+  if (!parsedDate) return 'Date unavailable';
+
+  const dateLabel = new Intl.DateTimeFormat('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
   }).format(parsedDate);
+
+  const shouldIncludeTime = hasExplicitTime(rawDate) || hasExplicitTime(fallbackCreatedAt);
+  if (!shouldIncludeTime) {
+    return dateLabel;
+  }
+
+  const timeSource = hasExplicitTime(rawDate) ? parseDateValue(rawDate) : parseDateValue(fallbackCreatedAt);
+  if (!timeSource) return dateLabel;
+
+  const timeLabel = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(timeSource);
+
+  return `${dateLabel} • ${timeLabel}`;
 }
 
 /**
@@ -54,6 +98,49 @@ function getCompletedSetCount(workout) {
       : 0;
 
   return baseSets + roundTally;
+}
+
+/**
+ * Extracts a summary list of exercises and set counts from `workout.sets`
+ * (or falls back to `workout.exercises` when `workout.sets` is absent).
+ */
+function getExerciseSummary(workout) {
+  if (Array.isArray(workout?.sets) && workout.sets.length > 0) {
+    const countsByName = new Map();
+
+    for (const setEntry of workout.sets) {
+      const rawName = setEntry?.exerciseName ?? setEntry?.name;
+      const exerciseName = typeof rawName === 'string' ? rawName.trim() : '';
+      if (!exerciseName) continue;
+
+      countsByName.set(exerciseName, (countsByName.get(exerciseName) ?? 0) + 1);
+    }
+
+    return Array.from(countsByName.entries()).map(([name, count]) => ({
+      name,
+      count,
+    }));
+  }
+
+  if (Array.isArray(workout?.exercises) && workout.exercises.length > 0) {
+    return workout.exercises
+      .map((exercise) => {
+        const rawName = exercise?.name ?? exercise?.exerciseName;
+        const name = typeof rawName === 'string' ? rawName.trim() : '';
+        if (!name) return null;
+
+        const count = Array.isArray(exercise?.sets)
+          ? exercise.sets.length
+          : typeof exercise?.setCount === 'number' && Number.isFinite(exercise.setCount) && exercise.setCount > 0
+            ? exercise.setCount
+            : 0;
+
+        return { name, count };
+      })
+      .filter(Boolean);
+  }
+
+  return [];
 }
 
 export default function DeleteWorkoutModal({
@@ -85,11 +172,12 @@ export default function DeleteWorkoutModal({
       ? workout.title.trim()
       : 'Completed Workout Session';
 
-  const formattedDate = formatWorkoutDate(workout.date);
+  const formattedDate = formatWorkoutDate(workout.date, workout.createdAt);
   const totalSets = getCompletedSetCount(workout);
   const baseSetCount = Array.isArray(workout.sets) ? workout.sets.length : 0;
   const hasCircuitRounds =
     typeof workout.roundTally === 'number' && Number.isFinite(workout.roundTally) && workout.roundTally > 0;
+  const exercises = getExerciseSummary(workout);
 
   const handleBackdropClick = (event) => {
     if (event.target === event.currentTarget && !isDeleting) {
@@ -189,6 +277,24 @@ export default function DeleteWorkoutModal({
               </div>
             </div>
           </div>
+
+          {exercises.length > 0 && (
+            <div className="pt-2 border-t border-slate-800/80">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                EXERCISES PERFORMED
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {exercises.map((exercise) => (
+                  <span
+                    key={exercise.name}
+                    className="bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1 rounded-lg"
+                  >
+                    {exercise.count > 0 ? `${exercise.count}x ${exercise.name}` : exercise.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Actions */}
