@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { BarChart3, Cloud, Trash2, ChevronDown, Calendar, Clock, Check, X } from 'lucide-react';
+import { BarChart3, Cloud, Trash2, ChevronDown, Calendar, Check, X } from 'lucide-react';
+import DeleteWorkoutModal from '../workout/DeleteWorkoutModal';
 
 export default function HistoryView({
   workoutHistory,
@@ -11,6 +12,7 @@ export default function HistoryView({
   const [editingSessionId, setEditingSessionId] = useState(null);
   const [newDate, setNewDate] = useState('');
   const [newTime, setNewTime] = useState('');
+  const [workoutToDelete, setWorkoutToDelete] = useState(null);
 
   // Helper to safely convert stored dates (Firestore Timestamps, ISO strings, or YYYY-MM-DD) into a local Date object
   const parseLocalDate = (dateInput) => {
@@ -136,6 +138,15 @@ export default function HistoryView({
     setNewTime('');
   };
 
+  const handleConfirmDelete = async () => {
+    if (!workoutToDelete) return;
+    const targetId = workoutToDelete.id;
+    setWorkoutToDelete(null);
+    if (deleteHistorySession) {
+      await deleteHistorySession(targetId);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex items-center justify-between shadow-lg">
@@ -233,7 +244,11 @@ export default function HistoryView({
                         {session.roundsCompleted > 0 ? `${session.roundsCompleted} Rounds | ` : ''}{session.setsCount || 0} Sets Total
                       </span>
                       <button
-                        onClick={() => deleteHistorySession(session.id)}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setWorkoutToDelete(session);
+                        }}
                         className="p-2 text-slate-500 hover:text-rose-400 transition bg-slate-950 rounded-xl border border-slate-800 shadow-sm"
                         title="Delete Entire Session"
                       >
@@ -287,6 +302,13 @@ export default function HistoryView({
           })}
         </div>
       )}
+
+      <DeleteWorkoutModal
+        isOpen={Boolean(workoutToDelete)}
+        workout={workoutToDelete}
+        onCancel={() => setWorkoutToDelete(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }
