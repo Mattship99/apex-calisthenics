@@ -1313,3 +1313,210 @@ export default function ActiveWorkoutView({
                     Cancel
                   </button>
                 </div>
+              )
+            )}
+          </div>
+
+          {plannedItems.length === 0 ? (
+            <div className="p-8 text-center bg-slate-950/50 rounded-xl border border-slate-800/80 mt-2">
+              <CheckSquare className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+              <p className="text-slate-300 font-medium text-xs">Your workout cart is empty.</p>
+              <p className="text-[11px] text-slate-500 mt-1 mb-4">Go to the Skills Pathway to add exercises!</p>
+              <button
+                onClick={() => setActiveTab && setActiveTab('roadmap')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-xl border border-emerald-500/30 transition"
+              >
+                View Skill Pathways <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4 pt-1">
+              {renderPlannedSections()}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h3 className="font-bold text-slate-200 text-sm">Session Set Log</h3>
+          <span className="text-xs text-slate-400 font-medium">{(activeWorkout?.sets || []).length} total sets recorded</span>
+        </div>
+
+        {(activeWorkout?.sets || []).length === 0 ? (
+          <div className="p-12 text-center">
+            <Dumbbell className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+            <p className="text-slate-400 font-medium text-sm">No sets logged yet today.</p>
+            <p className="text-xs text-slate-500 mt-1">Head to Skill Pathways or Routines to start logging!</p>
+            <button
+              onClick={() => setActiveTab && setActiveTab('roadmap')}
+              className="mt-4 inline-flex items-center gap-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 px-4 py-2 rounded-xl border border-slate-700 transition"
+            >
+              View Skill Pathways
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        ) : (
+          <div className="divide-y divide-slate-800">
+            {Object.values(groupedSets || {}).map((group, groupIdx) => {
+              const track = MASTER_PATHWAYS.find(t => t.id === group.trackId);
+              const trackTitle = track ? track.title : 'Circuit Station';
+              const levelData = track ? (track.levels1to5?.find(l => l.name === group.exerciseName) || track.levels6to10?.find(l => l.name === group.exerciseName)) : null;
+              const isExpanded = expandedActiveLogs?.[group.exerciseName];
+
+              return (
+                <div key={groupIdx} className="bg-slate-900/40 transition">
+                  <div
+                    onClick={() => toggleActiveLogGroup(group.exerciseName)}
+                    className="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 transition"
+                  >
+                    <div>
+                      <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">{trackTitle}</span>
+                      <h4 className="font-bold text-slate-100 text-base">{group.exerciseName || 'Unknown Exercise'}</h4>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                      <span className="bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1 rounded-full border border-slate-700">
+                        {group.sets.length} Sets Logged
+                      </span>
+                      <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
+                    </div>
+                  </div>
+
+                  {isExpanded && (
+                    <div className="px-5 pb-5 space-y-3 pt-2 border-t border-slate-800/50">
+                      {levelData && track && setLoggingExercise && (
+                        <div className="flex justify-end mb-2">
+                          <button
+                            onClick={() => setLoggingExercise({ trackId: track.id, levelData, customRestTime: activeWorkout?.restDuration || 90 })}
+                            className="flex items-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                          >
+                            <Plus className="w-3.5 h-3.5 stroke-[3]" /> Add Manual Set
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="space-y-2">
+                        {group.sets.map((set, sIdx) => {
+                          const { isRepsPR, isWeightPR } = checkIsPR(group.exerciseName, set, pastWorkouts);
+                          const hasPR = isRepsPR || isWeightPR;
+
+                          return (
+                            <div key={set.id} className="bg-slate-950 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div className="flex items-center gap-3">
+                                <span className="w-6 h-6 rounded-full bg-slate-900 text-slate-400 text-xs font-bold flex items-center justify-center border border-slate-800">
+                                  #{sIdx + 1}
+                                </span>
+                                <div>
+                                  <span className="text-xs text-slate-400">Logged at {set.timestamp}</span>
+                                  {set.isFailure && (
+                                    <span className="ml-2 inline-flex items-center gap-0.5 text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-1.5 py-0.5 rounded">
+                                      Failure
+                                    </span>
+                                  )}
+                                  {set.isAssisted && (
+                                    <span className="ml-1.5 inline-flex items-center text-[10px] font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded">
+                                      {set.assistanceType === 'Machine'
+                                        ? `Machine: ${set.assistanceDetails} lbs`
+                                        : `Band: ${set.assistanceDetails}`}
+                                    </span>
+                                  )}
+                                  {!set.isAssisted && set.bandAssistance && set.bandAssistance !== 'None' && (
+                                    <span className="ml-1.5 inline-flex items-center text-[10px] font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded">
+                                      Band: {set.bandAssistance}
+                                    </span>
+                                  )}
+                                  {set.notes && (
+                                    <p className="text-xs text-amber-300/90 mt-0.5 flex items-center gap-1">
+                                      <MessageSquare className="w-3 h-3" />
+                                      {set.notes}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-5">
+                                <div className="text-center flex items-center">
+                                  {hasPR && (
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold rounded shadow-sm animate-pulse mr-2" title="Personal Record!">
+                                      ⭐ PR
+                                    </span>
+                                  )}
+                                  <div>
+                                    <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Reps/Hold</span>
+                                    <span className="text-xs font-bold text-emerald-400">
+                                      {set.repsOrHold}
+                                      {set.addedWeight > 0 && ` (+${set.addedWeight} lbs)`}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div className="text-center">
+                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">RPE</span>
+                                  <span className="text-xs font-bold text-amber-400">{set.rpe}/10</span>
+                                </div>
+
+                                <div className="text-center">
+                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Form</span>
+                                  <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
+                                    {set.formRating}
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    onClick={() => setEditingSet && setEditingSet(set)}
+                                    className="p-1.5 text-slate-400 hover:text-emerald-400 rounded-lg transition"
+                                    title="Edit Set"
+                                  >
+                                    <Edit3 className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    onClick={() => removeSet && removeSet(set.id)}
+                                    className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg transition"
+                                    title="Delete Set"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <div className="p-4 bg-slate-950/40">
+              <input
+                type="text"
+                placeholder="Add session notes (e.g. felt great on scapular pulls, wrist slightly tight)..."
+                value={sessionNotes}
+                onChange={(e) => setSessionNotes(e.target.value)}
+                className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <button
+          onClick={handleFinish}
+          disabled={!canFinishSession}
+          className={`w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-sm transition ${
+            canFinishSession
+              ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20'
+              : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/50'
+          }`}
+        >
+          <Award className="w-5 h-5" />
+          <span>Finish & Save Session</span>
+        </button>
+      </div>
+    </div>
+  );
+}
