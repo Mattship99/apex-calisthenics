@@ -69,6 +69,11 @@ const readLocalJson = (key, fallback) => {
   }
 };
 
+const isCompletedSet = (setItem) => {
+  if (!setItem || typeof setItem !== 'object') return false;
+  return setItem.completed === true || setItem.isDone === true;
+};
+
 export default function App() {
   // Helper utility to recursively sanitize objects/arrays for Firebase (converts undefined to null)
   const sanitizeForFirebase = (data) => {
@@ -288,9 +293,12 @@ export default function App() {
         const data = d.data();
         const workoutDate = data.date || new Date().toISOString().split('T')[0];
         const createdAt = data.createdAt || `${workoutDate}T00:00:00.000Z`;
+        const sets = Array.isArray(data.sets) ? data.sets : [];
         return {
           id: d.id,
           ...data,
+          sets,
+          setsCount: typeof data.setsCount === 'number' ? data.setsCount : sets.length,
           date: workoutDate,
           createdAt: createdAt
         };
@@ -651,9 +659,15 @@ export default function App() {
 
       const currentSets = currentWorkout.sets || [];
       const setId = newSet.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const isFailure = Boolean(newSet.isFailure);
+      const completed = newSet.completed ?? newSet.isDone ?? true;
       const normalizedSet = {
         ...newSet,
         id: setId,
+        completed,
+        isDone: completed,
+        isFailure,
+        rpe: isFailure ? 1 : newSet.rpe,
         timestamp: newSet.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
@@ -704,12 +718,19 @@ export default function App() {
     }
   };
 
-  // Upserts a set inline (check, uncheck-recheck, or drawer edit) without opening LogSetModal
+  // Upserts a set inline (check, uncheck-recheck, FAIL toggle, or drawer edit) without opening LogSetModal
   const handleLogInlineSet = async (setData) => {
     if (!setData) return;
+
+    const isFailure = Boolean(setData.isFailure);
+    const completed = setData.completed ?? setData.isDone ?? true;
     const normalizedSet = {
       ...setData,
       id: setData.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      completed,
+      isDone: completed,
+      isFailure,
+      rpe: isFailure ? 1 : setData.rpe,
       timestamp: setData.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
@@ -839,6 +860,9 @@ export default function App() {
         repsOrHold: displayTarget,
         rpe: '-',
         formRating: 'Circuit',
+        completed: true,
+        isDone: true,
+        isFailure: false,
         notes: `Round ${currentRoundIndex + 1}`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
@@ -884,7 +908,8 @@ export default function App() {
   const startRoutineSession = async (routine) => {
     if (!routine || !routine.items) return;
 
-    if (activeWorkout.sets && activeWorkout.sets.length > 0) {
+    const completedPriorSets = (activeWorkout.sets || []).filter(isCompletedSet);
+    if (completedPriorSets.length > 0) {
       const now = new Date();
       const dateStr = now.toISOString().split('T')[0];
       const hours = String(now.getHours()).padStart(2, '0');
@@ -894,9 +919,9 @@ export default function App() {
       const priorSession = {
         date: dateStr,
         title: activeWorkout.title || 'Calisthenics Progression Session',
-        setsCount: activeWorkout.sets.length,
+        setsCount: completedPriorSets.length,
         roundsCompleted: roundTally,
-        sets: activeWorkout.sets,
+        sets: completedPriorSets,
         notes: sessionNotes || '',
         createdAt: `${dateStr}T${hours}:${mins}:${secs}.000Z`
       };
@@ -959,8 +984,9 @@ export default function App() {
   };
 
   const finishWorkout = async (targetDate) => {
-    const currentSets = activeWorkout.sets || [];
-    if (currentSets.length === 0 && roundTally === 0) return;
+    const rawSets = Array.isArray(activeWorkout.sets) ? activeWorkout.sets : [];
+    const completedSets = rawSets.filter(isCompletedSet);
+    if (completedSets.length === 0 && roundTally === 0) return;
 
     const sessionDateObj = targetDate instanceof Date ? targetDate : new Date();
     const y = sessionDateObj.getFullYear();
@@ -974,12 +1000,18 @@ export default function App() {
     const completedSession = {
       date: dateStr,
       title: activeWorkout.title,
-      setsCount: currentSets.length,
+      setsCount: completedSets.length,
       roundsCompleted: roundTally,
-      sets: currentSets,
+      sets: completedSets,
       notes: sessionNotes || '',
       createdAt: `${dateStr}T${hours}:${mins}:${secs}.000Z`
     };
+
+    const sanitizedWorkout = sanitizeForFirebase({
+      ...completedSession,
+      sets: completedSets,
+      setsCount: completedSets.length
+    });
 
     const cleanWorkoutState = {
       ...DEFAULT_WORKOUT_STATE,
@@ -995,13 +1027,12 @@ export default function App() {
     if (user) {
       try {
         const sessionsRef = collection(db, 'users', user.uid, 'sessions');
-        const sanitizedSession = sanitizeForFirebase(completedSession);
         
         if (activeWorkout.sessionId) {
           const specificDocRef = doc(sessionsRef, activeWorkout.sessionId);
-          await setDoc(specificDocRef, sanitizedSession);
+          await setDoc(specificDocRef, sanitizedWorkout);
         } else {
-          await addDoc(sessionsRef, sanitizedSession);
+          await addDoc(sessionsRef, sanitizedWorkout);
         }
 
         await Promise.all([
@@ -1077,7 +1108,9 @@ export default function App() {
     return matchesCat && matchesSearch;
   });
 
-  const groupedSets = (activeWorkout.sets || []).reduce((acc, set) => {
+  const completedActiveSets = (activeWorkout.sets || []).filter(isCompletedSet);
+
+  const groupedSets = completedActiveSets.reduce((acc, set) => {
     if (!set || !set.exerciseName) return acc;
     if (!acc[set.exerciseName]) {
       acc[set.exerciseName] = {
@@ -1123,7 +1156,7 @@ export default function App() {
                 className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 transition"
               >
                 <Dumbbell className="w-4 h-4 text-emerald-400" />
-                <span>Session: <strong className="text-emerald-400">{(activeWorkout.sets || []).length}</strong></span>
+                <span>Session: <strong className="text-emerald-400">{completedActiveSets.length}</strong></span>
               </button>
 
               {user ? (
