@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
-import { 
-  Dumbbell, Trophy, Timer as TimerIcon, CheckCircle, ChevronRight, 
-  Play, Pause, RotateCcw, Plus, Minus, Trash2, Target, Award, 
-  Zap, BarChart3, Activity, Check, Cloud, Eye, X, MessageSquare, 
-  Layers, CheckSquare, ChevronUp, ChevronDown, Edit3, LogIn, LogOut, 
-  User as UserIcon, Search, HeartPulse, Send, Lock as LockIcon, ShieldAlert, Calendar, Clock
+import React, { useState, useEffect } from 'react';
+import {
+  Dumbbell, Trophy, Timer as TimerIcon, CheckCircle, ChevronRight,
+  Play, Pause, RotateCcw, Plus, Minus, Trash2, Target, Award,
+  Zap, BarChart3, Activity, Check, Cloud, Eye, X, MessageSquare,
+  Layers, CheckSquare, ChevronUp, ChevronDown, Edit3, LogIn, LogOut,
+  User as UserIcon, Search, HeartPulse, Send, Lock as LockIcon, ShieldAlert, Calendar, Clock,
+  MoreHorizontal, Link2, Unlink, Flame
 } from 'lucide-react';
 import { LADDER_RUNGS, MASTER_PATHWAYS } from '../../data/constants';
 import { checkIsPR } from '../../utils/prCalculator';
+
+const BAND_ASSISTANCE_OPTIONS = ['None', 'Light', 'Medium', 'Heavy', 'Extra Heavy'];
+const FORM_RATINGS = ['Clean', 'Good', 'Struggled'];
+const RPE_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export default function ActiveWorkoutView({
   activeWorkout,
@@ -27,8 +32,11 @@ export default function ActiveWorkoutView({
   clearRoutineChecklist,
   onClearRoutine,
   adjustPlannedItemLevel,
-  updatePlannedItemRest, 
+  updatePlannedItemRest,
   onRemoveFromCart,
+  onToggleSupersetPair,
+  onLogInlineSet,
+  onUpdateSet,
   setLoggingExercise,
   groupedSets,
   expandedActiveLogs,
@@ -38,7 +46,8 @@ export default function ActiveWorkoutView({
   setEditingSet,
   removeSet,
   setActiveTab,
-  pastWorkouts = []
+  pastWorkouts = [],
+  workoutHistory = []
 }) {
   const getCurrentLocalDate = () => {
     const now = new Date();
@@ -60,14 +69,280 @@ export default function ActiveWorkoutView({
   const [confirmingClearRoutine, setConfirmingClearRoutine] = useState(false);
   const [confirmingClearCart, setConfirmingClearCart] = useState(false);
 
+  // Local superset override map for on-the-fly pairing when parent doesn't supply onToggleSupersetPair
+  const [localSupersetGroups, setLocalSupersetGroups] = useState({});
+
+  // Track expanded `•••` drawer per row: key `${exerciseId}-${setIdx}`
+  const [expandedDrawers, setExpandedDrawers] = useState({});
+
+  // Inline card drafts keyed by exerciseKey -> array of row draft objects
+  const [cardRows, setCardRows] = useState({});
+
+  const historySource = Array.isArray(workoutHistory) && workoutHistory.length > 0
+    ? workoutHistory
+    : (Array.isArray(pastWorkouts) ? pastWorkouts : []);
+
+  const hasActiveRoutineItems = Boolean(activeWorkout?.plannedItems && activeWorkout.plannedItems.length > 0);
+  const rawPlannedItems = hasActiveRoutineItems
+    ? activeWorkout.plannedItems
+    : (draftWorkout?.queuedExercises || []);
+
+  const plannedItems = rawPlannedItems.map((item, idx) => {
+    const key = item?.cartId || `${item?.trackId || item?.id || 'ex'}-${idx}`;
+    const overrideGroup = localSupersetGroups[key];
+    return {
+      ...item,
+      _key: key,
+      supersetGroupId: overrideGroup !== undefined ? overrideGroup : (item?.supersetGroupId ?? null)
+    };
+  });
+
+  const getPreviousSetForExercise = (exerciseName, setIdx = 0) => {
+    if (!exerciseName || !Array.isArray(historySource)) return null;
+    const matches = [];
+
+    for (const session of historySource) {
+      const sets = session?.sets || [];
+      for (const s of sets) {
+        if (s?.exerciseName === exerciseName) {
+          matches.push(s);
+        }
+      }
+    }
+
+    if (matches.length === 0) return null;
+    // Prefer matching set index if available, otherwise most recent set
+    return matches[Math.min(setIdx, matches.length - 1)] || matches[matches.length - 1];
+  };
+
+  const formatPreviousLabel = (prevSet) => {
+    if (!prevSet) return '—';
+    const reps = prevSet.repsOrHold ?? prevSet.reps ?? '';
+    const weight = Number(prevSet.addedWeight ?? prevSet.weight ?? 0);
+    if (!reps && !weight) return '—';
+    return weight > 0 ? `${reps} × +${weight}` : `${reps} reps`;
+  };
+
+  const getExerciseKey = (item, idx) => {
+    const baseName = item?.levelData?.name || item?.name || 'exercise';
+    return item?.cartId || `${item?.trackId || item?.id || baseName}-${idx}`;
+  };
+
+  const createBlankRow = (exerciseName, setIdx, fallbackRest) => {
+    const prev = getPreviousSetForExercise(exerciseName, setIdx);
+    return {
+      id: `draft-${Date.now()}-${setIdx}-${Math.random().toString(36).slice(2, 7)}`,
+      loggedSetId: null,
+      repsOrHold: '',
+      addedWeight: '',
+      isFailure: false,
+      done: false,
+      bandAssistance: prev?.bandAssistance || 'None',
+      formRating: prev?.formRating || 'Clean',
+      rpe: prev?.rpe !== undefined && prev?.rpe !== null ? Number(prev.rpe) : 7,
+      notes: '',
+      restDuration: fallbackRest
+    };
+  };
+
+  // Sync draft rows when plannedItems changes (adding a blank row if none exist)
+  useEffect(() => {
+    setCardRows(prev => {
+      const next = { ...prev };
+      plannedItems.forEach((item, idx) => {
+        const key = getExerciseKey(item, idx);
+        const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+        const defaultRest = item?.restDuration ?? item?.defaultRest ?? activeWorkout?.restDuration ?? 90;
+
+        if (!next[key] || next[key].length === 0) {
+          const existingLoggedForExercise = (activeWorkout?.sets || []).filter(
+            s => s.exerciseName === exerciseName
+          );
+          if (existingLoggedForExercise.length > 0) {
+            next[key] = existingLoggedForExercise.map((logged, lIdx) => ({
+              id: logged.id || `logged-${lIdx}`,
+              loggedSetId: logged.id,
+              repsOrHold: String(logged.repsOrHold ?? ''),
+              addedWeight: logged.addedWeight ? String(logged.addedWeight) : '',
+              isFailure: Boolean(logged.isFailure),
+              done: true,
+              bandAssistance: logged.bandAssistance || 'None',
+              formRating: logged.formRating || 'Clean',
+              rpe: logged.rpe !== undefined && logged.rpe !== null ? Number(logged.rpe) : 7,
+              notes: logged.notes || '',
+              restDuration: defaultRest
+            }));
+          } else {
+            next[key] = [createBlankRow(exerciseName, 0, defaultRest)];
+          }
+        }
+      });
+      return next;
+    });
+  }, [plannedItems.length]);
+
+  const updateRowField = (exerciseKey, setIdx, field, value) => {
+    setCardRows(prev => {
+      const rows = [...(prev[exerciseKey] || [])];
+      if (!rows[setIdx]) return prev;
+      rows[setIdx] = { ...rows[setIdx], [field]: value };
+      return { ...prev, [exerciseKey]: rows };
+    });
+  };
+
+  const handleAddSetRow = (exerciseKey, exerciseName, restDuration) => {
+    setCardRows(prev => {
+      const rows = [...(prev[exerciseKey] || [])];
+      rows.push(createBlankRow(exerciseName, rows.length, restDuration));
+      return { ...prev, [exerciseKey]: rows };
+    });
+  };
+
+  const toggleDrawer = (drawerKey) => {
+    setExpandedDrawers(prev => {
+      if (prev[drawerKey]) {
+        const copy = { ...prev };
+        delete copy[drawerKey];
+        return copy;
+      }
+      // Keep only one drawer open at a time for clean mobile/desktop ergonomics
+      return { [drawerKey]: true };
+    });
+  };
+
+  const handleToggleSupersetWithNext = (idx) => {
+    if (idx >= plannedItems.length - 1) return;
+    const current = plannedItems[idx];
+    const next = plannedItems[idx + 1];
+    const currentKey = getExerciseKey(current, idx);
+    const nextKey = getExerciseKey(next, idx + 1);
+
+    const alreadyPaired =
+      current.supersetGroupId &&
+      next.supersetGroupId &&
+      current.supersetGroupId === next.supersetGroupId;
+
+    const newGroupId = alreadyPaired
+      ? null
+      : (current.supersetGroupId || next.supersetGroupId || `ss-${Date.now()}`);
+
+    if (onToggleSupersetPair) {
+      onToggleSupersetPair(idx, idx + 1, newGroupId);
+      return;
+    }
+
+    setLocalSupersetGroups(prev => {
+      const updated = { ...prev };
+      if (alreadyPaired) {
+        updated[nextKey] = null;
+      } else {
+        updated[currentKey] = newGroupId;
+        updated[nextKey] = newGroupId;
+      }
+      return updated;
+    });
+  };
+
+  const shouldStartSupersetTimer = (itemIndex, setIdx) => {
+    const item = plannedItems[itemIndex];
+    const groupId = item?.supersetGroupId;
+    if (!groupId) return true;
+
+    // Find all items in this superset group
+    const groupIndices = plannedItems
+      .map((it, i) => (it.supersetGroupId === groupId ? i : -1))
+      .filter(i => i !== -1);
+
+    const lastIndexInGroup = groupIndices[groupIndices.length - 1];
+    if (itemIndex !== lastIndexInGroup) {
+      return false;
+    }
+
+    // Check if earlier items in the group have completed at least (setIdx + 1) sets
+    const earlierComplete = groupIndices.slice(0, -1).every(gIdx => {
+      const gItem = plannedItems[gIdx];
+      const gKey = getExerciseKey(gItem, gIdx);
+      const gRows = cardRows[gKey] || [];
+      const completedCount = gRows.filter(r => r.done).length;
+      return completedCount > setIdx;
+    });
+
+    return earlierComplete;
+  };
+
+  const handleToggleDone = (item, itemIndex, setIdx) => {
+    const exerciseKey = getExerciseKey(item, itemIndex);
+    const trackIdFallback = item?.trackId || item?.id;
+    const track = MASTER_PATHWAYS.find(t => t.id === trackIdFallback);
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+    const exerciseLevel = item?.levelData?.level || item?.level || '-';
+    const restDuration = item?.restDuration ?? item?.defaultRest ?? activeWorkout?.restDuration ?? 90;
+
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const prevSet = getPreviousSetForExercise(exerciseName, setIdx);
+    const parsedReps = row.repsOrHold !== ''
+      ? row.repsOrHold
+      : (prevSet?.repsOrHold ?? prevSet?.reps ?? 0);
+    const parsedWeight = row.addedWeight !== ''
+      ? Number(row.addedWeight) || 0
+      : (Number(prevSet?.addedWeight ?? prevSet?.weight ?? 0) || 0);
+
+    const nextDone = !row.done;
+    const payload = {
+      id: row.loggedSetId || `set-${Date.now()}-${setIdx}`,
+      trackId: track?.id || trackIdFallback || 'custom',
+      exerciseName,
+      level: exerciseLevel,
+      repsOrHold: parsedReps,
+      addedWeight: parsedWeight,
+      isFailure: Boolean(row.isFailure),
+      bandAssistance: row.bandAssistance || 'None',
+      formRating: row.formRating || 'Clean',
+      rpe: row.rpe ?? 7,
+      notes: row.notes || '',
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+
+    updateRowField(exerciseKey, setIdx, 'done', nextDone);
+    updateRowField(exerciseKey, setIdx, 'loggedSetId', payload.id);
+
+    if (nextDone) {
+      if (row.loggedSetId && onUpdateSet) {
+        onUpdateSet(payload);
+      } else if (onLogInlineSet) {
+        onLogInlineSet(payload);
+      } else if (setLoggingExercise) {
+        // Fallback only if no inline handler is wired
+        const levelData =
+          track?.levels1to5?.find(l => l.level === exerciseLevel) ||
+          track?.levels6to10?.find(l => l.level === exerciseLevel) ||
+          item;
+        setLoggingExercise({
+          trackId: track?.id || trackIdFallback,
+          levelData,
+          customRestTime: restDuration,
+          prefill: payload
+        });
+      }
+
+      if (startTimer && shouldStartSupersetTimer(itemIndex, setIdx)) {
+        startTimer(restDuration);
+      }
+    } else if (row.loggedSetId && removeSet) {
+      removeSet(row.loggedSetId);
+      updateRowField(exerciseKey, setIdx, 'loggedSetId', null);
+    }
+  };
+
   const formatFriendlyDate = (dateString) => {
     if (!dateString) return '';
     const [year, month, day] = dateString.split('-').map(Number);
     if (!year || !month || !day) return dateString;
-    
     const date = new Date(year, month - 1, day);
     if (isNaN(date.getTime())) return dateString;
-    
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
@@ -79,7 +354,7 @@ export default function ActiveWorkoutView({
     if (isNaN(hours)) return timeString;
     const ampm = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12;
-    hours = hours ? hours : 12; 
+    hours = hours ? hours : 12;
     return `${hours}:${minutes} ${ampm}`;
   };
 
@@ -92,11 +367,7 @@ export default function ActiveWorkoutView({
   const sanitizeForFirebase = (data) => {
     if (data === undefined) return null;
     if (data === null || typeof data !== 'object') return data;
-
-    if (Array.isArray(data)) {
-      return data.map(item => sanitizeForFirebase(item));
-    }
-
+    if (Array.isArray(data)) return data.map(item => sanitizeForFirebase(item));
     const sanitized = {};
     for (const key of Object.keys(data)) {
       const val = data[key];
@@ -123,15 +394,7 @@ export default function ActiveWorkoutView({
         minutes = localNow.getMinutes();
         seconds = localNow.getSeconds();
       }
-
-      targetDate = new Date(
-        year, 
-        month - 1, 
-        day, 
-        hours, 
-        minutes, 
-        seconds
-      );
+      targetDate = new Date(year, month - 1, day, hours, minutes, seconds);
     } else {
       targetDate = new Date();
     }
@@ -156,12 +419,421 @@ export default function ActiveWorkoutView({
     setConfirmingClearCart(false);
   };
 
-  const hasActiveRoutineItems = Boolean(activeWorkout?.plannedItems && activeWorkout.plannedItems.length > 0);
-  const plannedItems = hasActiveRoutineItems
-    ? activeWorkout.plannedItems
-    : (draftWorkout?.queuedExercises || []);
-
   const canFinishSession = (activeWorkout?.sets || []).length > 0 || roundTally > 0;
+
+  // Render an individual inline exercise card
+  const renderExerciseCard = (item, idx) => {
+    const exerciseKey = getExerciseKey(item, idx);
+    const trackIdFallback = item?.trackId || item?.id;
+    const track = MASTER_PATHWAYS.find(t => t.id === trackIdFallback);
+
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+    const exerciseLevel = item?.levelData?.level || item?.level || '-';
+    const exerciseTarget = item?.levelData?.target || item?.target || 'Not specified';
+
+    const levelData =
+      track?.levels1to5?.find(l => l.level === exerciseLevel) ||
+      track?.levels6to10?.find(l => l.level === exerciseLevel);
+
+    const currentRest =
+      item?.restDuration !== undefined
+        ? item.restDuration
+        : (item?.defaultRest !== undefined ? item.defaultRest : (activeWorkout?.restDuration || 90));
+
+    const rows = cardRows[exerciseKey] || [createBlankRow(exerciseName, 0, currentRest)];
+    const isInSuperset = Boolean(item?.supersetGroupId);
+    const nextItem = plannedItems[idx + 1];
+    const canPairWithNext = idx < plannedItems.length - 1;
+    const isPairedWithNext =
+      canPairWithNext &&
+      item?.supersetGroupId &&
+      nextItem?.supersetGroupId &&
+      item.supersetGroupId === nextItem.supersetGroupId;
+
+    return (
+      <div key={exerciseKey} className="space-y-2">
+        <div
+          className={`bg-slate-950 p-4 rounded-xl border space-y-3 ${
+            isInSuperset
+              ? 'border-slate-800 border-l-4 border-l-cyan-500'
+              : 'border-slate-800'
+          }`}
+        >
+          {/* Card Header */}
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="flex flex-col gap-1">
+                <button
+                  type="button"
+                  onClick={() => adjustPlannedItemLevel && adjustPlannedItemLevel(idx, 1)}
+                  className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 hover:border-slate-700 transition"
+                  title="Increase progression level"
+                >
+                  <ChevronUp className="w-3 h-3" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => adjustPlannedItemLevel && adjustPlannedItemLevel(idx, -1)}
+                  className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-slate-700 transition"
+                  title="Decrease progression level"
+                >
+                  <ChevronDown className="w-3 h-3" />
+                </button>
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                  <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">
+                    Lvl {exerciseLevel}
+                  </span>
+                  {isInSuperset && (
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/30">
+                      Superset
+                    </span>
+                  )}
+                  <span className="text-sm font-bold text-slate-100">{exerciseName}</span>
+                </div>
+                <span className="text-xs text-amber-400 font-medium">Target: {exerciseTarget}</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 self-end xl:self-auto">
+              <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 shadow-inner">
+                <TimerIcon className="w-3.5 h-3.5 text-amber-500/70 ml-1.5 mr-1" />
+                <button
+                  type="button"
+                  onClick={() => updatePlannedItemRest && updatePlannedItemRest(idx, Math.max(15, currentRest - 15))}
+                  className="w-6 h-6 flex items-center justify-center rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 transition"
+                >
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="text-xs font-mono font-medium text-slate-200 w-12 text-center">
+                  {formatSecondsToMSS(currentRest)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => updatePlannedItemRest && updatePlannedItemRest(idx, currentRest + 15)}
+                  className="w-6 h-6 flex items-center justify-center rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 transition"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onRemoveFromCart && onRemoveFromCart(idx)}
+                className="p-2 bg-slate-900 hover:bg-rose-500/10 text-slate-500 hover:text-rose-400 border border-slate-800 hover:border-rose-500/30 rounded-xl transition shrink-0"
+                title="Remove from Workout Cart"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Open Inline Set Table */}
+          <div className="overflow-x-auto">
+            <div className="min-w-[540px] space-y-1.5">
+              <div className="grid grid-cols-[44px_1fr_84px_76px_58px_54px_38px] gap-2 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-center">SET</span>
+                <span>PREVIOUS</span>
+                <span className="text-center">REPS/SECS</span>
+                <span className="text-center">+LBS</span>
+                <span className="text-center">FAIL</span>
+                <span className="text-center">DONE</span>
+                <span className="text-center">•••</span>
+              </div>
+
+              {rows.map((row, sIdx) => {
+                const prevSet = getPreviousSetForExercise(exerciseName, sIdx);
+                const prevLabel = formatPreviousLabel(prevSet);
+                const prevRepsPlaceholder = prevSet?.repsOrHold ? String(prevSet.repsOrHold) : '0';
+                const prevWeightPlaceholder = prevSet?.addedWeight ? String(prevSet.addedWeight) : '0';
+                const drawerKey = `${exerciseKey}-${sIdx}`;
+                const isDrawerOpen = Boolean(expandedDrawers[drawerKey]);
+
+                const candidateSet = {
+                  repsOrHold: Number(row.repsOrHold || prevSet?.repsOrHold || 0),
+                  addedWeight: Number(row.addedWeight || prevSet?.addedWeight || 0)
+                };
+                const { isRepsPR, isWeightPR } = checkIsPR
+                  ? checkIsPR(exerciseName, candidateSet, historySource)
+                  : { isRepsPR: false, isWeightPR: false };
+                const hasPR = row.done && (isRepsPR || isWeightPR);
+
+                return (
+                  <div key={row.id || sIdx} className="space-y-1.5">
+                    <div
+                      className={`grid grid-cols-[44px_1fr_84px_76px_58px_54px_38px] gap-2 items-center px-2 py-1.5 rounded-lg border transition ${
+                        row.done
+                          ? 'bg-emerald-500/10 border-emerald-500/40'
+                          : 'bg-slate-900/70 border-slate-800/80'
+                      }`}
+                    >
+                      <div className="flex items-center justify-center gap-1">
+                        <span className="text-xs font-bold text-slate-300">{sIdx + 1}</span>
+                        {hasPR && (
+                          <span className="text-[10px] text-amber-400" title="Personal Record!">
+                            ⭐
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="text-xs text-slate-500 truncate" title={prevLabel}>
+                        {prevLabel}
+                      </div>
+
+                      <input
+                        type="number"
+                        min="0"
+                        value={row.repsOrHold}
+                        placeholder={prevRepsPlaceholder}
+                        onChange={(e) => updateRowField(exerciseKey, sIdx, 'repsOrHold', e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-2 py-1.5 text-xs font-mono text-center text-slate-100 placeholder:text-slate-600 focus:outline-none"
+                      />
+
+                      <input
+                        type="number"
+                        step="any"
+                        value={row.addedWeight}
+                        placeholder={prevWeightPlaceholder}
+                        onChange={(e) => updateRowField(exerciseKey, sIdx, 'addedWeight', e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-2 py-1.5 text-xs font-mono text-center text-slate-100 placeholder:text-slate-600 focus:outline-none"
+                      />
+
+                      <div className="flex justify-center">
+                        <button
+                          type="button"
+                          onClick={() => updateRowField(exerciseKey, sIdx, 'isFailure', !row.isFailure)}
+                          className={`px-2 py-1 rounded-md text-[10px] font-bold border transition flex items-center gap-0.5 ${
+                            row.isFailure
+                              ? 'bg-rose-500/20 text-rose-300 border-rose-500/50'
+                              : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                          }`}
+                          title="Mark set as muscular failure"
+                        >
+                          <Flame className="w-3 h-3" />
+                          F
+                        </button>
+                      </div>
+
+                      <div className="flex justify-center">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleDone(item, idx, sIdx)}
+                          className={`w-8 h-7 rounded-lg border flex items-center justify-center transition ${
+                            row.done
+                              ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-sm shadow-emerald-500/30'
+                              : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-emerald-500/50 hover:text-emerald-400'
+                          }`}
+                          title="Mark set done and log"
+                        >
+                          <Check className="w-4 h-4 stroke-[3]" />
+                        </button>
+                      </div>
+
+                      <div className="flex justify-center">
+                        <button
+                          type="button"
+                          onClick={() => toggleDrawer(drawerKey)}
+                          className={`w-7 h-7 rounded-lg border flex items-center justify-center transition ${
+                            isDrawerOpen
+                              ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                          }`}
+                          title="More set options"
+                        >
+                          <MoreHorizontal className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Expandable Row Drawer (•••) */}
+                    {isDrawerOpen && (
+                      <div className="bg-slate-900/95 border border-slate-800 rounded-xl p-3 space-y-3 text-xs">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {/* Band Assistance */}
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                              Band Assistance
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {BAND_ASSISTANCE_OPTIONS.map((opt) => (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  onClick={() => updateRowField(exerciseKey, sIdx, 'bandAssistance', opt)}
+                                  className={`px-2 py-1 rounded-md text-[11px] font-semibold border transition ${
+                                    row.bandAssistance === opt
+                                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                      : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Form Quality */}
+                          <div>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                              Form Quality
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {FORM_RATINGS.map((rating) => (
+                                <button
+                                  key={rating}
+                                  type="button"
+                                  onClick={() => updateRowField(exerciseKey, sIdx, 'formRating', rating)}
+                                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${
+                                    row.formRating === rating
+                                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                      : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
+                                  }`}
+                                >
+                                  {rating}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* RPE 1-10 */}
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                            RPE (1–10)
+                          </span>
+                          <div className="grid grid-cols-10 gap-1">
+                            {RPE_VALUES.map((n) => {
+                              const isSelected = Number(row.rpe ?? 7) === n;
+                              return (
+                                <button
+                                  key={n}
+                                  type="button"
+                                  onClick={() => updateRowField(exerciseKey, sIdx, 'rpe', n)}
+                                  className={`py-1 rounded-md text-[11px] font-mono font-bold border transition ${
+                                    isSelected
+                                      ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                      : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
+                                  }`}
+                                >
+                                  {n}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* Set Notes */}
+                        <div>
+                          <input
+                            type="text"
+                            value={row.notes}
+                            onChange={(e) => updateRowField(exerciseKey, sIdx, 'notes', e.target.value)}
+                            placeholder="Set notes (cues, elbow/wrist feedback, tempo)..."
+                            className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Add Set Button */}
+          <div className="flex items-center justify-between pt-1">
+            <button
+              type="button"
+              onClick={() => handleAddSetRow(exerciseKey, exerciseName, currentRest)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-slate-800 text-xs font-bold transition"
+            >
+              <Plus className="w-3.5 h-3.5" /> Add Set
+            </button>
+
+            {levelData && track && setLoggingExercise && (
+              <button
+                type="button"
+                onClick={() => setLoggingExercise({ trackId: track.id, levelData, customRestTime: currentRest })}
+                className="text-[11px] text-slate-500 hover:text-slate-300 transition"
+              >
+                Open modal view
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Pair as Superset Toggle Between Adjacent Cards */}
+        {canPairWithNext && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => handleToggleSupersetWithNext(idx)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border transition ${
+                isPairedWithNext
+                  ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40 hover:bg-cyan-500/25'
+                  : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-cyan-300 hover:border-cyan-500/30'
+              }`}
+            >
+              {isPairedWithNext ? (
+                <>
+                  <Unlink className="w-3 h-3" /> Unlink Superset
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-3 h-3" /> Pair as Superset
+                </>
+              )}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Group adjacent planned items that share a supersetGroupId
+  const renderPlannedSections = () => {
+    const sections = [];
+    let i = 0;
+
+    while (i < plannedItems.length) {
+      const current = plannedItems[i];
+      const groupId = current?.supersetGroupId;
+
+      if (groupId) {
+        const groupIndices = [i];
+        let j = i + 1;
+        while (j < plannedItems.length && plannedItems[j]?.supersetGroupId === groupId) {
+          groupIndices.push(j);
+          j++;
+        }
+
+        sections.push(
+          <div
+            key={`ss-group-${groupId}-${i}`}
+            className="bg-slate-900/60 border border-cyan-500/30 border-l-4 border-l-cyan-500 rounded-2xl p-3 space-y-3"
+          >
+            <div className="flex items-center justify-between px-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                <Layers className="w-3.5 h-3.5" /> Superset Group ({groupIndices.length} exercises)
+              </span>
+              <span className="text-[10px] text-slate-400">
+                Rest timer triggers after final exercise in round
+              </span>
+            </div>
+            {groupIndices.map((gIdx) => renderExerciseCard(plannedItems[gIdx], gIdx))}
+          </div>
+        );
+
+        i = j;
+      } else {
+        sections.push(renderExerciseCard(current, i));
+        i++;
+      }
+    }
+
+    return sections;
+  };
 
   return (
     <div className="space-y-6">
@@ -302,7 +974,7 @@ export default function ActiveWorkoutView({
               >
                 Complete Full Round Fast-Forward
               </button>
-              
+
               <div className="space-y-2">
                 <span className="text-xs font-semibold text-slate-400 block">Tap stations as you complete them. Completing all automatically logs a full round:</span>
                 {activeCircuit.items.map((item, idx) => {
@@ -365,14 +1037,16 @@ export default function ActiveWorkoutView({
       )}
 
       {!activeCircuit && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3 shadow-xl">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col">
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
                 <CheckSquare className="w-4 h-4" />
                 {hasActiveRoutineItems ? 'Active Routine Checklist' : 'Workout Cart'}
               </div>
-              <span className="text-[11px] text-slate-400 mt-1">Adjust difficulty (▲/▼) or tweak rest time per exercise.</span>
+              <span className="text-[11px] text-slate-400 mt-1">
+                Inline sets open—log directly with DONE, expand ••• for RPE/bands/notes, or link supersets.
+              </span>
             </div>
 
             {plannedItems.length > 0 && (
@@ -443,83 +1117,8 @@ export default function ActiveWorkoutView({
               </button>
             </div>
           ) : (
-            <div className="grid gap-3 pt-2">
-              {plannedItems.map((item, idx) => {
-                const trackIdFallback = item?.trackId || item?.id;
-                const track = MASTER_PATHWAYS.find(t => t.id === trackIdFallback);
-                
-                const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
-                const exerciseLevel = item?.levelData?.level || item?.level || '-';
-                const exerciseTarget = item?.levelData?.target || item?.target || 'Not specified';
-                
-                const levelData = track?.levels1to5?.find(l => l.level === exerciseLevel) || track?.levels6to10?.find(l => l.level === exerciseLevel);
-                
-                const currentRest = item?.restDuration !== undefined 
-                  ? item.restDuration 
-                  : (item?.defaultRest !== undefined ? item.defaultRest : (activeWorkout?.restDuration || 90));
-                
-                return (
-                  <div key={item?.cartId || idx} className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div className="flex flex-col gap-1">
-                        <button
-                          onClick={() => adjustPlannedItemLevel(idx, 1)}
-                          className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 hover:border-slate-700 transition"
-                        >
-                          <ChevronUp className="w-3 h-3" />
-                        </button>
-                        <button
-                          onClick={() => adjustPlannedItemLevel(idx, -1)}
-                          className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-slate-700 transition"
-                        >
-                          <ChevronDown className="w-3 h-3" />
-                        </button>
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">Lvl {exerciseLevel}</span>
-                          <span className="text-sm font-bold text-slate-200">{exerciseName}</span>
-                        </div>
-                        <span className="text-xs text-amber-400 font-medium">Target: {exerciseTarget}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-2.5 self-end xl:self-auto w-full xl:w-auto border-t border-slate-800/50 xl:border-0 pt-3 xl:pt-0">
-                      <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 shadow-inner">
-                        <TimerIcon className="w-4 h-4 text-amber-500/70 ml-1.5 mr-1" />
-                        <button
-                          onClick={() => updatePlannedItemRest && updatePlannedItemRest(idx, Math.max(15, currentRest - 15))}
-                          className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 transition"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="text-xs font-mono font-medium text-slate-200 w-12 text-center">{formatSecondsToMSS(currentRest)}</span>
-                        <button
-                          onClick={() => updatePlannedItemRest && updatePlannedItemRest(idx, currentRest + 15)}
-                          className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 transition"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-
-                      <button
-                        onClick={() => setLoggingExercise({ trackId: track?.id || trackIdFallback, levelData: levelData || item, customRestTime: currentRest })}
-                        className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl transition shadow-lg shadow-emerald-500/20 flex-1 sm:flex-initial whitespace-nowrap flex items-center justify-center gap-1.5"
-                      >
-                        <Plus className="w-3.5 h-3.5 stroke-[3]" /> Log Set
-                      </button>
-
-                      <button
-                        onClick={() => onRemoveFromCart && onRemoveFromCart(idx)}
-                        className="p-2.5 bg-slate-900 hover:bg-rose-500/10 text-slate-500 hover:text-rose-400 border border-slate-800 hover:border-rose-500/30 rounded-xl transition shrink-0"
-                        title="Remove from Workout Cart"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="space-y-4 pt-1">
+              {renderPlannedSections()}
             </div>
           )}
         </div>
@@ -554,7 +1153,7 @@ export default function ActiveWorkoutView({
 
               return (
                 <div key={groupIdx} className="bg-slate-900/40 transition">
-                  <div 
+                  <div
                     onClick={() => toggleActiveLogGroup(group.exerciseName)}
                     className="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 transition"
                   >
@@ -573,7 +1172,7 @@ export default function ActiveWorkoutView({
 
                   {isExpanded && (
                     <div className="px-5 pb-5 space-y-3 pt-2 border-t border-slate-800/50">
-                      {levelData && track && (
+                      {levelData && track && setLoggingExercise && (
                         <div className="flex justify-end mb-2">
                           <button
                             onClick={() => setLoggingExercise({ trackId: track.id, levelData, customRestTime: activeWorkout?.restDuration || 90 })}
@@ -583,75 +1182,85 @@ export default function ActiveWorkoutView({
                           </button>
                         </div>
                       )}
-                      
+
                       <div className="space-y-2">
                         {group.sets.map((set, sIdx) => {
                           const { isRepsPR, isWeightPR } = checkIsPR(group.exerciseName, set, pastWorkouts);
                           const hasPR = isRepsPR || isWeightPR;
 
                           return (
-                          <div key={set.id} className="bg-slate-950 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div className="flex items-center gap-3">
-                              <span className="w-6 h-6 rounded-full bg-slate-900 text-slate-400 text-xs font-bold flex items-center justify-center border border-slate-800">
-                                #{sIdx + 1}
-                              </span>
-                              <div>
-                                <span className="text-xs text-slate-400">Logged at {set.timestamp}</span>
-                                {set.notes && (
-                                  <p className="text-xs text-amber-300/90 mt-0.5 flex items-center gap-1">
-                                    <MessageSquare className="w-3 h-3" />
-                                    {set.notes}
-                                  </p>
-                                )}
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-5">
-                              <div className="text-center flex items-center">
-                                {hasPR && (
-                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold rounded shadow-sm animate-pulse mr-2" title="Personal Record!">
-                                    ⭐ PR
-                                  </span>
-                                )}
+                            <div key={set.id} className="bg-slate-950 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div className="flex items-center gap-3">
+                                <span className="w-6 h-6 rounded-full bg-slate-900 text-slate-400 text-xs font-bold flex items-center justify-center border border-slate-800">
+                                  #{sIdx + 1}
+                                </span>
                                 <div>
-                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Reps/Hold</span>
-                                  <span className="text-xs font-bold text-emerald-400">
-                                    {set.repsOrHold}
-                                    {set.addedWeight > 0 && ` (+${set.addedWeight} lbs)`}
-                                  </span>
+                                  <span className="text-xs text-slate-400">Logged at {set.timestamp}</span>
+                                  {set.isFailure && (
+                                    <span className="ml-2 inline-flex items-center gap-0.5 text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-1.5 py-0.5 rounded">
+                                      Failure
+                                    </span>
+                                  )}
+                                  {set.bandAssistance && set.bandAssistance !== 'None' && (
+                                    <span className="ml-1.5 inline-flex items-center text-[10px] font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded">
+                                      Band: {set.bandAssistance}
+                                    </span>
+                                  )}
+                                  {set.notes && (
+                                    <p className="text-xs text-amber-300/90 mt-0.5 flex items-center gap-1">
+                                      <MessageSquare className="w-3 h-3" />
+                                      {set.notes}
+                                    </p>
+                                  )}
                                 </div>
                               </div>
 
-                              <div className="text-center">
-                                <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">RPE</span>
-                                <span className="text-xs font-bold text-amber-400">{set.rpe}/10</span>
-                              </div>
+                              <div className="flex items-center gap-5">
+                                <div className="text-center flex items-center">
+                                  {hasPR && (
+                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold rounded shadow-sm animate-pulse mr-2" title="Personal Record!">
+                                      ⭐ PR
+                                    </span>
+                                  )}
+                                  <div>
+                                    <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Reps/Hold</span>
+                                    <span className="text-xs font-bold text-emerald-400">
+                                      {set.repsOrHold}
+                                      {set.addedWeight > 0 && ` (+${set.addedWeight} lbs)`}
+                                    </span>
+                                  </div>
+                                </div>
 
-                              <div className="text-center">
-                                <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Form</span>
-                                <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
-                                  {set.formRating}
-                                </span>
-                              </div>
+                                <div className="text-center">
+                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">RPE</span>
+                                  <span className="text-xs font-bold text-amber-400">{set.rpe}/10</span>
+                                </div>
 
-                              <div className="flex items-center gap-1">
-                                <button
-                                  onClick={() => setEditingSet(set)}
-                                  className="p-1.5 text-slate-400 hover:text-emerald-400 rounded-lg transition"
-                                  title="Edit Set"
-                                >
-                                  <Edit3 className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  onClick={() => removeSet(set.id)}
-                                  className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg transition"
-                                  title="Delete Set"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
+                                <div className="text-center">
+                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Form</span>
+                                  <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
+                                    {set.formRating}
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    onClick={() => setEditingSet && setEditingSet(set)}
+                                    className="p-1.5 text-slate-400 hover:text-emerald-400 rounded-lg transition"
+                                    title="Edit Set"
+                                  >
+                                    <Edit3 className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    onClick={() => removeSet && removeSet(set.id)}
+                                    className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg transition"
+                                    title="Delete Set"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
                               </div>
                             </div>
-                          </div>
                           );
                         })}
                       </div>
