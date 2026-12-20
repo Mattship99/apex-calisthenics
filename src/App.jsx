@@ -18,7 +18,6 @@ import {
 import { auth, db } from './services/firebase';
 import { 
   MASTER_PATHWAYS, 
-  MOBILITY_RECOVERY_MODULE, 
   DEFAULT_CIRCUITS, 
   LADDER_RUNGS 
 } from './data/constants';
@@ -30,9 +29,6 @@ import UnlockConfirmModal from './components/workout/UnlockConfirmModal';
 import LogSetModal from './components/workout/LogSetModal';
 import ExerciseFormVisualizer from './components/workout/ExerciseFormVisualizer';
 import RoutineBuilderModal from './components/workout/RoutineBuilderModal';
-import BalanceRadar from './components/dashboard/BalanceRadar';
-import VolumeSuggestion from './components/dashboard/VolumeSuggestions.jsx';
-import TendonWarningPill from './components/dashboard/TendonWarningPill.jsx';
 import GlobalFeedback from './components/ui/GlobalFeedback';
 import ActiveWorkoutView from './components/views/ActiveWorkoutView';
 import SkillPathwaysView from './components/views/SkillPathwaysView';
@@ -41,11 +37,8 @@ import MobilityView from './components/views/MobilityView';
 import HistoryView from './components/views/HistoryView';
 
 import { 
-  Dumbbell, Trophy, Timer as TimerIcon, CheckCircle, ChevronRight, 
-  Play, Pause, RotateCcw, Plus, Trash2, Target, Award, 
-  Zap, BarChart3, Activity, Check, Cloud, Eye, X, MessageSquare, 
-  Layers, CheckSquare, ChevronUp, ChevronDown, Edit3, LogIn, LogOut, 
-  User as UserIcon, Search, HeartPulse, Send, Lock as LockIcon, ShieldAlert, ShoppingCart
+  Dumbbell, Zap, BarChart3, Activity, Layers, LogIn, LogOut, 
+  User as UserIcon, HeartPulse, ShoppingCart
 } from 'lucide-react';
 
 const STORAGE_KEYS = {
@@ -149,9 +142,6 @@ export default function App() {
   const [pathwaySearch, setPathwaySearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePhaseTab, setActivePhaseTab] = useState('1-5');
-
-  const [suggestionText, setSuggestionText] = useState('');
-  const [suggestionSubmitted, setSuggestionSubmitted] = useState(false);
 
   // Timer State
   const [timerSeconds, setTimerSeconds] = useState(90);
@@ -590,7 +580,7 @@ export default function App() {
     const track = MASTER_PATHWAYS.find(t => t.id === currentItem.trackId);
     if (!track) return;
 
-    let maxLevel = track.levels6to10 ? 10 : 5;
+    const maxLevel = track.levels6to10 ? 10 : 5;
     const newLevelNum = Math.max(1, Math.min(maxLevel, currentItem.level + direction));
       
     const newLevelData = track.levels1to5?.find(l => l.level === newLevelNum) || 
@@ -660,24 +650,31 @@ export default function App() {
       }
 
       const currentSets = currentWorkout.sets || [];
-      const existingIndex = currentSets.findIndex(s => s.id === newSet.id);
+      const setId = newSet.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const normalizedSet = {
+        ...newSet,
+        id: setId,
+        timestamp: newSet.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      const existingIndex = currentSets.findIndex(s => s.id === normalizedSet.id);
       let updatedSets;
       if (existingIndex >= 0) {
         updatedSets = [...currentSets];
-        updatedSets[existingIndex] = newSet;
+        updatedSets[existingIndex] = { ...currentSets[existingIndex], ...normalizedSet };
       } else {
-        updatedSets = [...currentSets, newSet];
+        updatedSets = [...currentSets, normalizedSet];
       }
 
       // Check off activeWorkout.plannedItems OR draftWorkout.queuedExercises upon log
       let updatedPlannedItems = currentWorkout.plannedItems;
       if (updatedPlannedItems && updatedPlannedItems.length > 0) {
-        const matchIndex = updatedPlannedItems.findIndex(item => item.name === newSet.exerciseName);
+        const matchIndex = updatedPlannedItems.findIndex(item => item.name === normalizedSet.exerciseName);
         if (matchIndex >= 0) {
           updatedPlannedItems = updatedPlannedItems.filter((_, idx) => idx !== matchIndex);
         }
       } else if (draftWorkout?.queuedExercises && draftWorkout.queuedExercises.length > 0) {
-        const matchIndex = draftWorkout.queuedExercises.findIndex(item => item.name === newSet.exerciseName);
+        const matchIndex = draftWorkout.queuedExercises.findIndex(item => item.name === normalizedSet.exerciseName);
         if (matchIndex >= 0) {
           const newDraftItems = draftWorkout.queuedExercises.filter((_, idx) => idx !== matchIndex);
           setDraftWorkout({ ...draftWorkout, queuedExercises: newDraftItems });
@@ -699,10 +696,55 @@ export default function App() {
       }
 
       setActiveWorkout(nextState);
-      setExpandedActiveLogs(current => ({ ...current, [newSet.exerciseName]: true }));
-
+      if (normalizedSet.exerciseName) {
+        setExpandedActiveLogs(current => ({ ...current, [normalizedSet.exerciseName]: true }));
+      }
     } catch (err) {
       console.error("Cloud sync err during set save:", err);
+    }
+  };
+
+  // Upserts a set inline (check, uncheck-recheck, or drawer edit) without opening LogSetModal
+  const handleLogInlineSet = async (setData) => {
+    if (!setData) return;
+    const normalizedSet = {
+      ...setData,
+      id: setData.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      timestamp: setData.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+
+    const currentSets = Array.isArray(activeWorkout.sets) ? activeWorkout.sets : [];
+    const existingIndex = currentSets.findIndex(s => s.id === normalizedSet.id);
+    const updatedSets = existingIndex >= 0
+      ? currentSets.map((s, idx) => (idx === existingIndex ? { ...s, ...normalizedSet } : s))
+      : [...currentSets, normalizedSet];
+
+    const nextState = {
+      ...activeWorkout,
+      sets: updatedSets
+    };
+
+    setActiveWorkout(nextState);
+    if (normalizedSet.exerciseName) {
+      setExpandedActiveLogs(prev => ({ ...prev, [normalizedSet.exerciseName]: true }));
+    }
+
+    if (user) {
+      try {
+        let sessionId = nextState.sessionId;
+        if (!sessionId) {
+          const sessionsRef = collection(db, 'users', user.uid, 'sessions');
+          const newSessionDoc = doc(sessionsRef);
+          sessionId = newSessionDoc.id;
+          nextState.sessionId = sessionId;
+          setActiveWorkout(nextState);
+        }
+
+        const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
+        await setDoc(activeWorkoutDocRef, { session: sanitizeForFirebase(nextState) }, { merge: true });
+      } catch (err) {
+        console.error("Cloud sync err during inline set save:", err);
+      }
     }
   };
 
@@ -717,6 +759,11 @@ export default function App() {
       }
       return nextState;
     });
+  };
+
+  // Removes a set when the user unchecks DONE inline
+  const handleRemoveInlineSet = (setId) => {
+    removeSet(setId);
   };
 
   const clearRoutineChecklist = async () => {
@@ -734,17 +781,14 @@ export default function App() {
 
   // Detach/clear active routine without ending or wiping out the active workout session or cart
   const handleClearRoutine = async () => {
-    // 1. Clear active circuit state and reset round tally
     setActiveCircuit(null);
     setRoundTally(0);
 
-    // 2. Stop and reset the global Work/Routine timer engine back to default rest duration
     const fallbackRest = activeWorkout?.restDuration || 90;
     setTimerActive(false);
     setTimerInitial(fallbackRest);
     setTimerSeconds(fallbackRest);
 
-    // 3. Remove routine plannedItems and reset routine title while preserving logged sets & sessionId
     const updatedWorkoutState = {
       ...activeWorkout,
       title: 'Calisthenics Progression Session',
@@ -754,7 +798,6 @@ export default function App() {
     };
     await updateActiveWorkoutInCloud(updatedWorkoutState);
 
-    // 4. If draftWorkout has routine fields stored, nullify only the routine fields while preserving queuedExercises & sets
     if (draftWorkout) {
       const updatedAt = new Date().toISOString();
       setDraftWorkout(prev => prev ? {
@@ -824,7 +867,7 @@ export default function App() {
     if (allCompleted) {
       logCircuitRound(roundTally);
       setRoundTally(prev => prev + 1);
-      updatedItems.forEach(item => item.completed = false);
+      updatedItems.forEach(item => { item.completed = false; });
     }
 
     setActiveCircuit({ ...activeCircuit, items: updatedItems });
@@ -841,7 +884,6 @@ export default function App() {
   const startRoutineSession = async (routine) => {
     if (!routine || !routine.items) return;
 
-    // 1. Isolate and auto-save prior completed sets if any exist under a previous session
     if (activeWorkout.sets && activeWorkout.sets.length > 0) {
       const now = new Date();
       const dateStr = now.toISOString().split('T')[0];
@@ -887,10 +929,10 @@ export default function App() {
     }
 
     const sessionState = {
-      sessionId: null, // Reset session ID so next set generation assigns a fresh session doc
+      sessionId: null,
       date: new Date().toISOString().split('T')[0],
       title: routine.name,
-      sets: [], // Clear out prior sets array for the new routine session
+      sets: [],
       plannedItems: !isCircuit ? routine.items : null,
       restDuration: routine.restDuration || 90
     };
@@ -944,12 +986,10 @@ export default function App() {
       date: new Date().toISOString().split('T')[0]
     };
 
-    // Clear localStorage keys immediately so stale session data cannot resurrect
     localStorage.removeItem(STORAGE_KEYS.ACTIVE_WORKOUT);
     localStorage.removeItem(STORAGE_KEYS.DRAFT_WORKOUT);
     localStorage.removeItem(STORAGE_KEYS.SESSION_NOTES);
 
-    // Prevent the debounced backup effect from immediately re-creating the activeSession doc
     skipNextBackupRef.current = true;
 
     if (user) {
@@ -964,7 +1004,6 @@ export default function App() {
           await addDoc(sessionsRef, sanitizedSession);
         }
 
-        // Delete activeSession/current backup and draft workout
         await Promise.all([
           deleteDoc(doc(db, 'users', user.uid, 'activeSession', 'current')),
           deleteDoc(doc(db, 'users', user.uid, 'workouts', 'draft'))
@@ -974,7 +1013,6 @@ export default function App() {
       }
     }
 
-    // Reset local states
     setDraftWorkout(null);
     setSessionNotes('');
     setActiveCircuit(null);
@@ -1024,19 +1062,6 @@ export default function App() {
         console.error("Update date error:", err);
       }
     }
-  };
-
-  const handleSendSuggestion = async (e) => {
-    e.preventDefault();
-    if (!suggestionText.trim()) return;
-    await addDoc(collection(db, 'suggestions'), {
-      text: suggestionText.trim(),
-      user: user ? (user.displayName || user.email || 'Anonymous') : 'Anonymous',
-      createdAt: new Date().toISOString()
-    });
-    setSuggestionSubmitted(true);
-    setSuggestionText('');
-    setTimeout(() => setSuggestionSubmitted(false), 4000);
   };
 
   const filteredPathways = MASTER_PATHWAYS.filter(t => {
@@ -1217,6 +1242,7 @@ export default function App() {
           <ActiveWorkoutView
             activeWorkout={activeWorkout}
             draftWorkout={draftWorkout}
+            workoutHistory={workoutHistory}
             user={user}
             finishWorkout={finishWorkout}
             timerSeconds={timerSeconds}
@@ -1236,6 +1262,8 @@ export default function App() {
             updatePlannedItemRest={updatePlannedItemRest}
             onRemoveFromCart={handleRemoveFromCart}
             setLoggingExercise={setLoggingExercise}
+            onLogInlineSet={handleLogInlineSet}
+            onRemoveInlineSet={handleRemoveInlineSet}
             groupedSets={groupedSets}
             expandedActiveLogs={expandedActiveLogs}
             toggleActiveLogGroup={toggleActiveLogGroup}
