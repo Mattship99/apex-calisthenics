@@ -38,7 +38,7 @@ import HistoryView from './components/views/HistoryView';
 
 import { 
   Dumbbell, Zap, BarChart3, Activity, Layers, LogIn, LogOut, 
-  User as UserIcon, HeartPulse, ShoppingCart
+  User as UserIcon, HeartPulse, ShoppingCart, Target
 } from 'lucide-react';
 
 const STORAGE_KEYS = {
