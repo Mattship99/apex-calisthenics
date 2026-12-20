@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Dumbbell, Timer as TimerIcon, CheckCircle, ChevronRight,
   Play, Pause, RotateCcw, Plus, Minus, Trash2, Award,
@@ -40,6 +40,7 @@ export default function ActiveWorkoutView({
   onRemoveFromCart,
   onToggleSupersetPair,
   onLogInlineSet,
+  onRemoveInlineSet,
   onCommitInlineSet,
   onUpdateSet,
   setLoggingExercise,
@@ -84,6 +85,7 @@ export default function ActiveWorkoutView({
   const [cardRows, setCardRows] = useState({});
 
   const commitInlineSet = onLogInlineSet || onCommitInlineSet || null;
+  const uncommitInlineSet = onRemoveInlineSet || removeSet || null;
 
   const historySource = Array.isArray(workoutHistory) && workoutHistory.length > 0
     ? workoutHistory
@@ -161,18 +163,21 @@ export default function ActiveWorkoutView({
   const createBlankRow = (exerciseName, setIdx, fallbackRest) => {
     const prev = getPreviousSetForExercise(exerciseName, setIdx);
     const prevAssist = normalizeAssistanceFromLogged(prev);
+    const initialRpe = prev?.rpe !== undefined && prev?.rpe !== null ? Number(prev.rpe) : 7;
     return {
       id: `draft-${Date.now()}-${setIdx}-${Math.random().toString(36).slice(2, 7)}`,
       loggedSetId: null,
       repsOrHold: '',
       addedWeight: '',
       isFailure: false,
+      previousRpe: initialRpe === 10 ? 7 : initialRpe,
       done: false,
+      completed: false,
       isAssisted: prevAssist.isAssisted,
       assistanceType: prevAssist.assistanceType,
       assistanceDetails: prevAssist.assistanceDetails,
       formRating: prev?.formRating || 'Clean',
-      rpe: prev?.rpe !== undefined && prev?.rpe !== null ? Number(prev.rpe) : 7,
+      rpe: initialRpe,
       notes: '',
       restDuration: fallbackRest
     };
@@ -189,23 +194,27 @@ export default function ActiveWorkoutView({
 
         if (!next[key] || next[key].length === 0) {
           const existingLoggedForExercise = (activeWorkout?.sets || []).filter(
-            s => s.exerciseName === exerciseName
+            s => s.exerciseName === exerciseName && (s.completed !== false && s.isDone !== false)
           );
           if (existingLoggedForExercise.length > 0) {
             next[key] = existingLoggedForExercise.map((logged, lIdx) => {
               const assist = normalizeAssistanceFromLogged(logged);
+              const loggedRpe = logged.rpe !== undefined && logged.rpe !== null ? Number(logged.rpe) : 7;
+              const isFail = Boolean(logged.isFailure);
               return {
                 id: logged.id || `logged-${lIdx}`,
                 loggedSetId: logged.id,
                 repsOrHold: String(logged.repsOrHold ?? ''),
                 addedWeight: logged.addedWeight ? String(logged.addedWeight) : '',
-                isFailure: Boolean(logged.isFailure),
+                isFailure: isFail,
+                previousRpe: isFail ? 7 : (loggedRpe === 10 ? 7 : loggedRpe),
                 done: true,
+                completed: true,
                 isAssisted: assist.isAssisted,
                 assistanceType: assist.assistanceType,
                 assistanceDetails: assist.assistanceDetails,
                 formRating: logged.formRating || 'Clean',
-                rpe: logged.rpe !== undefined && logged.rpe !== null ? Number(logged.rpe) : 7,
+                rpe: loggedRpe,
                 notes: logged.notes || '',
                 restDuration: defaultRest
               };
@@ -245,6 +254,7 @@ export default function ActiveWorkoutView({
       : null;
 
     const rpeValue = merged.rpe ?? 7;
+    const isCompleted = merged.completed !== undefined ? Boolean(merged.completed) : Boolean(merged.done);
 
     return {
       id: merged.loggedSetId || `set-${Date.now()}-${itemIndex}-${setIdx}`,
@@ -254,6 +264,9 @@ export default function ActiveWorkoutView({
       repsOrHold: parsedReps,
       addedWeight: parsedWeight,
       isFailure: Boolean(merged.isFailure),
+      done: isCompleted,
+      completed: isCompleted,
+      isDone: isCompleted,
       isAssisted,
       assistanceType,
       assistanceDetails,
@@ -271,15 +284,35 @@ export default function ActiveWorkoutView({
     setCardRows(prev => {
       const rows = [...(prev[exerciseKey] || [])];
       if (!rows[setIdx]) return prev;
-      const nextRow = { ...rows[setIdx], [field]: value };
+      const currentRow = rows[setIdx];
+
+      let nextRow;
+      if (field === 'rpe') {
+        const numericRpe = Number(value);
+        nextRow = {
+          ...currentRow,
+          rpe: numericRpe,
+          isFailure: false,
+          previousRpe: numericRpe === 10
+            ? (currentRow.previousRpe ?? 7)
+            : numericRpe
+        };
+      } else {
+        nextRow = { ...currentRow, [field]: value };
+      }
+
       rows[setIdx] = nextRow;
       updatedRowSnapshot = nextRow;
       return { ...prev, [exerciseKey]: rows };
     });
 
-    if (updatedRowSnapshot?.done && updatedRowSnapshot?.loggedSetId && onUpdateSet) {
+    if (updatedRowSnapshot?.done && updatedRowSnapshot?.loggedSetId) {
       const payload = buildSetPayload(item, itemIndex, setIdx, updatedRowSnapshot);
-      onUpdateSet(payload);
+      if (onUpdateSet) {
+        onUpdateSet(payload);
+      } else if (commitInlineSet) {
+        commitInlineSet(payload);
+      }
     }
   };
 
@@ -308,8 +341,13 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (nextRow.done && nextRow.loggedSetId && onUpdateSet) {
-      onUpdateSet(buildSetPayload(item, itemIndex, setIdx, nextRow));
+    if (nextRow.done && nextRow.loggedSetId) {
+      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow);
+      if (onUpdateSet) {
+        onUpdateSet(payload);
+      } else if (commitInlineSet) {
+        commitInlineSet(payload);
+      }
     }
   };
 
@@ -333,8 +371,13 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (nextRow.done && nextRow.loggedSetId && onUpdateSet) {
-      onUpdateSet(buildSetPayload(item, itemIndex, setIdx, nextRow));
+    if (nextRow.done && nextRow.loggedSetId) {
+      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow);
+      if (onUpdateSet) {
+        onUpdateSet(payload);
+      } else if (commitInlineSet) {
+        commitInlineSet(payload);
+      }
     }
   };
 
@@ -430,22 +473,30 @@ export default function ActiveWorkoutView({
     const nextDone = !row.done;
 
     if (!nextDone) {
-      // Unchecking DONE: unmark row, remove/update corresponding entry in activeWorkout.sets, no modal or timer
+      // Unchecking DONE: unmark row, remove from activeWorkout.sets via onRemoveInlineSet / removeSet
       const targetId = row.loggedSetId;
       setCardRows(prev => {
         const currentRows = [...(prev[exerciseKey] || [])];
         if (!currentRows[setIdx]) return prev;
-        currentRows[setIdx] = { ...currentRows[setIdx], done: false, loggedSetId: null };
+        currentRows[setIdx] = {
+          ...currentRows[setIdx],
+          done: false,
+          completed: false,
+          loggedSetId: null
+        };
         return { ...prev, [exerciseKey]: currentRows };
       });
 
-      if (targetId && removeSet) {
-        removeSet(targetId);
+      if (targetId && uncommitInlineSet) {
+        uncommitInlineSet(targetId);
       }
       return;
     }
 
-    const payload = buildSetPayload(item, itemIndex, setIdx, row);
+    const payload = buildSetPayload(item, itemIndex, setIdx, row, {
+      done: true,
+      completed: true
+    });
 
     setCardRows(prev => {
       const currentRows = [...(prev[exerciseKey] || [])];
@@ -453,6 +504,7 @@ export default function ActiveWorkoutView({
       currentRows[setIdx] = {
         ...currentRows[setIdx],
         done: true,
+        completed: true,
         loggedSetId: payload.id
       };
       return { ...prev, [exerciseKey]: currentRows };
@@ -469,40 +521,50 @@ export default function ActiveWorkoutView({
     }
   };
 
-  const handleMarkFailureAndCommit = (item, itemIndex, setIdx) => {
+  const handleToggleFailure = (item, itemIndex, setIdx) => {
     const exerciseKey = getExerciseKey(item, itemIndex);
-    const restDuration = item?.restDuration ?? item?.defaultRest ?? activeWorkout?.restDuration ?? 90;
-
     const rows = cardRows[exerciseKey] || [];
     const row = rows[setIdx];
     if (!row) return;
 
-    const payload = buildSetPayload(item, itemIndex, setIdx, row, {
-      isFailure: true,
-      rpe: 10
-    });
+    const currentlyFailure = Boolean(row.isFailure);
+    let nextRow;
+
+    if (currentlyFailure) {
+      const restoredRpe = row.previousRpe !== undefined && row.previousRpe !== null && Number(row.previousRpe) !== 10
+        ? Number(row.previousRpe)
+        : 7;
+      nextRow = {
+        ...row,
+        isFailure: false,
+        rpe: restoredRpe
+      };
+    } else {
+      const priorRpe = row.rpe !== undefined && row.rpe !== null && Number(row.rpe) !== 10
+        ? Number(row.rpe)
+        : (row.previousRpe ?? 7);
+      nextRow = {
+        ...row,
+        isFailure: true,
+        previousRpe: priorRpe,
+        rpe: 10
+      };
+    }
 
     setCardRows(prev => {
       const currentRows = [...(prev[exerciseKey] || [])];
       if (!currentRows[setIdx]) return prev;
-      currentRows[setIdx] = {
-        ...currentRows[setIdx],
-        isFailure: true,
-        rpe: 10,
-        done: true,
-        loggedSetId: payload.id
-      };
+      currentRows[setIdx] = nextRow;
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (row.loggedSetId && onUpdateSet) {
-      onUpdateSet(payload);
-    } else if (commitInlineSet) {
-      commitInlineSet(payload);
-    }
-
-    if (startTimer && shouldStartSupersetTimer(itemIndex, setIdx, { [`${exerciseKey}-${setIdx}`]: true })) {
-      startTimer(restDuration);
+    if (nextRow.done && nextRow.loggedSetId) {
+      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow);
+      if (onUpdateSet) {
+        onUpdateSet(payload);
+      } else if (commitInlineSet) {
+        commitInlineSet(payload);
+      }
     }
   };
 
@@ -545,6 +607,40 @@ export default function ActiveWorkoutView({
     return sanitized;
   };
 
+  // Derive checked/completed sets directly so Session Set Log, finish guard, and Hevy partial save stay in sync
+  const completedSets = useMemo(() => {
+    const rawSets = Array.isArray(activeWorkout?.sets) ? activeWorkout.sets : [];
+    return rawSets.filter(s => s && (s.completed === true || s.isDone === true || s.done === true || s.completed === undefined && s.isDone === undefined));
+  }, [activeWorkout?.sets]);
+
+  const derivedGroupedSets = useMemo(() => {
+    if (groupedSets && Object.keys(groupedSets).length > 0) {
+      const filtered = {};
+      for (const [key, group] of Object.entries(groupedSets)) {
+        const validSets = (group?.sets || []).filter(
+          s => s && (s.completed === true || s.isDone === true || s.done === true || (s.completed === undefined && s.isDone === undefined))
+        );
+        if (validSets.length > 0) {
+          filtered[key] = { ...group, sets: validSets };
+        }
+      }
+      if (Object.keys(filtered).length > 0) return filtered;
+    }
+
+    return completedSets.reduce((acc, set) => {
+      const name = set.exerciseName || 'Unknown Exercise';
+      if (!acc[name]) {
+        acc[name] = {
+          trackId: set.trackId || 'custom',
+          exerciseName: name,
+          sets: []
+        };
+      }
+      acc[name].sets.push(set);
+      return acc;
+    }, {});
+  }, [groupedSets, completedSets]);
+
   const handleFinish = () => {
     let targetDate;
     if (workoutDate) {
@@ -568,7 +664,14 @@ export default function ActiveWorkoutView({
       targetDate = new Date();
     }
 
-    const sanitizedWorkout = sanitizeForFirebase(activeWorkout);
+    const filteredSets = (activeWorkout?.sets || []).filter(
+      s => s && (s.completed === true || s.isDone === true || s.done === true)
+    );
+
+    const sanitizedWorkout = sanitizeForFirebase({
+      ...activeWorkout,
+      sets: filteredSets
+    });
     finishWorkout(targetDate, sanitizedWorkout);
   };
 
@@ -588,7 +691,7 @@ export default function ActiveWorkoutView({
     setConfirmingClearCart(false);
   };
 
-  const canFinishSession = (activeWorkout?.sets || []).length > 0 || roundTally > 0;
+  const canFinishSession = completedSets.length > 0 || roundTally > 0;
 
   const renderExerciseCard = (item, idx) => {
     const exerciseKey = getExerciseKey(item, idx);
@@ -771,13 +874,13 @@ export default function ActiveWorkoutView({
                       <div className="flex justify-center">
                         <button
                           type="button"
-                          onClick={() => handleMarkFailureAndCommit(item, idx, sIdx)}
+                          onClick={() => handleToggleFailure(item, idx, sIdx)}
                           className={`px-2 py-1 rounded-md text-[10px] font-bold border transition flex items-center gap-0.5 ${
                             row.isFailure
                               ? 'bg-rose-500/20 text-rose-300 border-rose-500/50'
                               : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-rose-300 hover:border-rose-500/30'
                           }`}
-                          title="Mark set as muscular failure (sets RPE 10 and logs)"
+                          title={row.isFailure ? 'Unmark failure and restore prior RPE' : 'Toggle muscular failure (sets RPE 10)'}
                         >
                           <Flame className="w-3 h-3" />
                           F
@@ -830,7 +933,7 @@ export default function ActiveWorkoutView({
                           </div>
                           <div className="grid grid-cols-10 gap-1">
                             {RPE_VALUES.map((n) => {
-                              const isSelected = Number(currentRpe) === n;
+                              const isSelected = !row.isFailure && Number(currentRpe) === n;
                               return (
                                 <button
                                   key={n}
@@ -1052,8 +1155,13 @@ export default function ActiveWorkoutView({
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl">
         <div>
-          <h2 className="text-xl font-bold text-slate-100">{activeWorkout?.title || 'Active Workout'}</h2>
-          <p className="text-xs text-slate-400 mt-1">Logged sets auto-save instantly to your personal Firebase cloud account.</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="text-xl font-bold text-slate-100">{activeWorkout?.title || 'Active Workout'}</h2>
+            <span className="text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+              {completedSets.length} Checked Sets Ready
+            </span>
+          </div>
+          <p className="text-xs text-slate-400 mt-1">Only checked sets are saved to history or Firestore. Unchecked planned sets are skipped.</p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -1258,7 +1366,7 @@ export default function ActiveWorkoutView({
                 {hasActiveRoutineItems ? 'Active Routine Checklist' : 'Workout Cart'}
               </div>
               <span className="text-[11px] text-slate-400 mt-1">
-                Inline sets open—log directly with DONE, expand ••• for RPE/assistance/notes, or link supersets.
+                Inline sets open—log directly with DONE, toggle F for failure, expand ••• for RPE/assistance/notes, or link supersets.
               </span>
             </div>
 
@@ -1340,14 +1448,14 @@ export default function ActiveWorkoutView({
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
           <h3 className="font-bold text-slate-200 text-sm">Session Set Log</h3>
-          <span className="text-xs text-slate-400 font-medium">{(activeWorkout?.sets || []).length} total sets recorded</span>
+          <span className="text-xs text-slate-400 font-medium">{completedSets.length} checked sets recorded</span>
         </div>
 
-        {(activeWorkout?.sets || []).length === 0 ? (
+        {completedSets.length === 0 ? (
           <div className="p-12 text-center">
             <Dumbbell className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-            <p className="text-slate-400 font-medium text-sm">No sets logged yet today.</p>
-            <p className="text-xs text-slate-500 mt-1">Head to Skill Pathways or Routines to start logging!</p>
+            <p className="text-slate-400 font-medium text-sm">No checked sets logged yet today.</p>
+            <p className="text-xs text-slate-500 mt-1">Check DONE on any inline row or head to Skill Pathways to log!</p>
             <button
               onClick={() => setActiveTab && setActiveTab('roadmap')}
               className="mt-4 inline-flex items-center gap-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 px-4 py-2 rounded-xl border border-slate-700 transition"
@@ -1358,7 +1466,7 @@ export default function ActiveWorkoutView({
           </div>
         ) : (
           <div className="divide-y divide-slate-800">
-            {Object.values(groupedSets || {}).map((group, groupIdx) => {
+            {Object.values(derivedGroupedSets).map((group, groupIdx) => {
               const track = MASTER_PATHWAYS.find(t => t.id === group.trackId);
               const trackTitle = track ? track.title : 'Circuit Station';
               const levelData = track ? (track.levels1to5?.find(l => l.name === group.exerciseName) || track.levels6to10?.find(l => l.name === group.exerciseName)) : null;
@@ -1398,7 +1506,7 @@ export default function ActiveWorkoutView({
 
                       <div className="space-y-2">
                         {group.sets.map((set, sIdx) => {
-                          const { isRepsPR, isWeightPR } = checkIsPR(group.exerciseName, set, pastWorkouts);
+                          const { isRepsPR, isWeightPR } = checkIsPR(group.exerciseName, set, historySource);
                           const hasPR = isRepsPR || isWeightPR;
 
                           return (
@@ -1472,7 +1580,7 @@ export default function ActiveWorkoutView({
                                     <Edit3 className="w-3.5 h-3.5" />
                                   </button>
                                   <button
-                                    onClick={() => removeSet && removeSet(set.id)}
+                                    onClick={() => uncommitInlineSet && uncommitInlineSet(set.id)}
                                     className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg transition"
                                     title="Delete Set"
                                   >
