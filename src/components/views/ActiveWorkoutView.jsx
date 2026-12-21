@@ -39,7 +39,9 @@ export default function ActiveWorkoutView({
   onRemoveFromCart,
   onToggleSupersetPair,
   onLogInlineSet,
+  handleLogInlineSet,
   onRemoveInlineSet,
+  handleRemoveInlineSet,
   onCommitInlineSet,
   onUpdateSet,
   setLoggingExercise,
@@ -79,8 +81,8 @@ export default function ActiveWorkoutView({
   // Inline card drafts keyed by exerciseKey -> array of row draft objects
   const [cardRows, setCardRows] = useState({});
 
-  const commitInlineSet = onLogInlineSet || onCommitInlineSet || null;
-  const uncommitInlineSet = onRemoveInlineSet || removeSet || null;
+  const commitInlineSet = onLogInlineSet || handleLogInlineSet || onCommitInlineSet || null;
+  const uncommitInlineSet = onRemoveInlineSet || handleRemoveInlineSet || removeSet || null;
 
   const historySource = Array.isArray(workoutHistory) && workoutHistory.length > 0
     ? workoutHistory
@@ -189,7 +191,7 @@ export default function ActiveWorkoutView({
 
         if (!next[key] || next[key].length === 0) {
           const existingLoggedForExercise = (activeWorkout?.sets || []).filter(
-            s => s.exerciseName === exerciseName && (s.completed === true || s.isDone === true || s.done === true)
+            s => s && s.exerciseName === exerciseName && (s.completed === true || s.isDone === true || s.done === true)
           );
           if (existingLoggedForExercise.length > 0) {
             next[key] = existingLoggedForExercise.map((logged, lIdx) => {
@@ -252,7 +254,7 @@ export default function ActiveWorkoutView({
     const isCompleted = merged.completed !== undefined ? Boolean(merged.completed) : Boolean(merged.done);
 
     return {
-      id: merged.loggedSetId || `set-${Date.now()}-${itemIndex}-${setIdx}`,
+      id: merged.loggedSetId || row?.loggedSetId || `set-${Date.now()}-${itemIndex}-${setIdx}`,
       trackId: track?.id || trackIdFallback || 'custom',
       exerciseName,
       level: exerciseLevel,
@@ -471,7 +473,7 @@ export default function ActiveWorkoutView({
     const nextDone = !isCurrentlyDone;
 
     if (!nextDone) {
-      const targetId = row.loggedSetId;
+      const targetId = row.loggedSetId || row.id;
       setCardRows(prev => {
         const currentRows = [...(prev[exerciseKey] || [])];
         if (!currentRows[setIdx]) return prev;
@@ -490,6 +492,7 @@ export default function ActiveWorkoutView({
       return;
     }
 
+    const wasAlreadyLogged = Boolean(row.loggedSetId);
     const payload = buildSetPayload(item, itemIndex, setIdx, row, {
       done: true,
       completed: true
@@ -507,7 +510,7 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    upsertLoggedSet(payload, Boolean(row.loggedSetId));
+    upsertLoggedSet(payload, wasAlreadyLogged);
 
     if (startTimer && shouldStartSupersetTimer(itemIndex, setIdx, { [`${exerciseKey}-${setIdx}`]: true })) {
       startTimer(restDuration);
@@ -552,6 +555,7 @@ export default function ActiveWorkoutView({
         ? Number(row.rpe)
         : (row.previousRpe ?? 7);
 
+      const wasAlreadyLogged = Boolean(row.loggedSetId);
       const payload = buildSetPayload(item, itemIndex, setIdx, row, {
         isFailure: true,
         previousRpe: priorRpe,
@@ -577,7 +581,7 @@ export default function ActiveWorkoutView({
         return { ...prev, [exerciseKey]: currentRows };
       });
 
-      upsertLoggedSet(payload, Boolean(row.loggedSetId));
+      upsertLoggedSet(payload, wasAlreadyLogged);
     }
   };
 
@@ -620,11 +624,37 @@ export default function ActiveWorkoutView({
     return sanitized;
   };
 
-  // Single source of truth: only sets explicitly marked completed === true
+  // Single source of truth for display: activeWorkout.sets (completed !== false) + optimistic inline-completed rows
   const completedSets = useMemo(() => {
     const rawSets = Array.isArray(activeWorkout?.sets) ? activeWorkout.sets : [];
-    return rawSets.filter(s => s && s.completed === true);
-  }, [activeWorkout?.sets]);
+    const hydratedSets = rawSets.filter(s => s && s.completed !== false);
+    const byId = new Map();
+
+    hydratedSets.forEach((s, i) => {
+      const key = s.id || `hydrated-${i}`;
+      byId.set(key, { ...s, completed: true });
+    });
+
+    plannedItems.forEach((item, itemIdx) => {
+      const exerciseKey = getExerciseKey(item, itemIdx);
+      const rows = cardRows[exerciseKey] || [];
+      rows.forEach((row, setIdx) => {
+        if (row && (row.completed === true || row.done === true)) {
+          const payload = buildSetPayload(item, itemIdx, setIdx, row, {
+            done: true,
+            completed: true
+          });
+          if (!byId.has(payload.id)) {
+            byId.set(payload.id, payload);
+          }
+        }
+      });
+    });
+
+    return Array.from(byId.values());
+  }, [activeWorkout?.sets, cardRows, plannedItems]);
+
+  const completedSetsCount = completedSets.length;
 
   const handleFinish = () => {
     let targetDate;
@@ -649,7 +679,7 @@ export default function ActiveWorkoutView({
       targetDate = new Date();
     }
 
-    const filteredSets = (activeWorkout?.sets || []).filter(s => s && s.completed === true);
+    const filteredSets = completedSets.filter(s => s && s.completed !== false);
 
     const sanitizedWorkout = sanitizeForFirebase({
       ...activeWorkout,
@@ -674,7 +704,7 @@ export default function ActiveWorkoutView({
     setConfirmingClearCart(false);
   };
 
-  const canFinishSession = completedSets.length > 0 || roundTally > 0;
+  const canFinishSession = completedSetsCount > 0 || roundTally > 0;
 
   const renderExerciseCard = (item, idx) => {
     const exerciseKey = getExerciseKey(item, idx);
@@ -1135,7 +1165,7 @@ export default function ActiveWorkoutView({
     return sections;
   };
 
-  const finishLabel = `Finish & Save Session (${completedSets.length} ${completedSets.length === 1 ? 'Set' : 'Sets'})`;
+  const finishLabel = `Finish & Save Session (${completedSetsCount} ${completedSetsCount === 1 ? 'Set' : 'Sets'})`;
 
   return (
     <div className="space-y-6">
@@ -1144,7 +1174,7 @@ export default function ActiveWorkoutView({
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-xl font-bold text-slate-100">{activeWorkout?.title || 'Active Workout'}</h2>
             <span className="text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
-              {completedSets.length} Checked Sets Ready
+              {completedSetsCount} Checked Sets Ready
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">Only checked sets are saved to history or Firestore. Unchecked planned sets are skipped.</p>
