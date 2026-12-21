@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Dumbbell, Timer as TimerIcon, CheckCircle, ChevronRight,
+  Timer as TimerIcon, CheckCircle, ChevronRight,
   Play, Pause, RotateCcw, Plus, Minus, Trash2, Award,
-  Check, ChevronDown, Edit3, MessageSquare,
-  Layers, CheckSquare, ChevronUp, X, ShieldAlert, Calendar, Clock,
-  MoreHorizontal, Link2, Unlink, Flame
+  Check, ChevronDown, X, ShieldAlert, Calendar, Clock,
+  MoreHorizontal, Link2, Unlink, Flame, Layers, CheckSquare, ChevronUp
 } from 'lucide-react';
 import { LADDER_RUNGS, MASTER_PATHWAYS } from '../../data/constants';
 import { checkIsPR } from '../../utils/prCalculator';
@@ -44,12 +43,8 @@ export default function ActiveWorkoutView({
   onCommitInlineSet,
   onUpdateSet,
   setLoggingExercise,
-  groupedSets,
-  expandedActiveLogs,
-  toggleActiveLogGroup,
   sessionNotes,
   setSessionNotes,
-  setEditingSet,
   removeSet,
   setActiveTab,
   pastWorkouts = [],
@@ -194,7 +189,7 @@ export default function ActiveWorkoutView({
 
         if (!next[key] || next[key].length === 0) {
           const existingLoggedForExercise = (activeWorkout?.sets || []).filter(
-            s => s.exerciseName === exerciseName && (s.completed !== false && s.isDone !== false)
+            s => s.exerciseName === exerciseName && (s.completed === true || s.isDone === true || s.done === true)
           );
           if (existingLoggedForExercise.length > 0) {
             next[key] = existingLoggedForExercise.map((logged, lIdx) => {
@@ -253,7 +248,7 @@ export default function ActiveWorkoutView({
         : (merged.assistanceDetails || BAND_RESISTANCE_RANGES[0]))
       : null;
 
-    const rpeValue = merged.rpe ?? 7;
+    const rpeValue = merged.rpe !== undefined && merged.rpe !== null ? Number(merged.rpe) : 7;
     const isCompleted = merged.completed !== undefined ? Boolean(merged.completed) : Boolean(merged.done);
 
     return {
@@ -278,41 +273,47 @@ export default function ActiveWorkoutView({
     };
   };
 
+  const upsertLoggedSet = (payload, wasAlreadyLogged) => {
+    if (commitInlineSet) {
+      commitInlineSet(payload);
+    } else if (wasAlreadyLogged && onUpdateSet) {
+      onUpdateSet(payload);
+    }
+  };
+
   const syncRowField = (item, itemIndex, exerciseKey, setIdx, field, value) => {
-    let updatedRowSnapshot = null;
+    const rows = cardRows[exerciseKey] || [];
+    const currentRow = rows[setIdx];
+    if (!currentRow) return;
+
+    let nextRow;
+    if (field === 'rpe') {
+      const numericRpe = Number(value);
+      nextRow = {
+        ...currentRow,
+        rpe: numericRpe,
+        isFailure: false,
+        previousRpe: numericRpe === 10
+          ? (currentRow.previousRpe ?? 7)
+          : numericRpe
+      };
+    } else {
+      nextRow = { ...currentRow, [field]: value };
+    }
 
     setCardRows(prev => {
-      const rows = [...(prev[exerciseKey] || [])];
-      if (!rows[setIdx]) return prev;
-      const currentRow = rows[setIdx];
-
-      let nextRow;
-      if (field === 'rpe') {
-        const numericRpe = Number(value);
-        nextRow = {
-          ...currentRow,
-          rpe: numericRpe,
-          isFailure: false,
-          previousRpe: numericRpe === 10
-            ? (currentRow.previousRpe ?? 7)
-            : numericRpe
-        };
-      } else {
-        nextRow = { ...currentRow, [field]: value };
-      }
-
-      rows[setIdx] = nextRow;
-      updatedRowSnapshot = nextRow;
-      return { ...prev, [exerciseKey]: rows };
+      const nextRows = [...(prev[exerciseKey] || [])];
+      if (!nextRows[setIdx]) return prev;
+      nextRows[setIdx] = nextRow;
+      return { ...prev, [exerciseKey]: nextRows };
     });
 
-    if (updatedRowSnapshot?.done && updatedRowSnapshot?.loggedSetId) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, updatedRowSnapshot);
-      if (onUpdateSet) {
-        onUpdateSet(payload);
-      } else if (commitInlineSet) {
-        commitInlineSet(payload);
-      }
+    if (nextRow.completed || nextRow.done) {
+      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
     }
   };
 
@@ -323,9 +324,7 @@ export default function ActiveWorkoutView({
 
     const nextAssisted = !row.isAssisted;
     const nextType = row.assistanceType || 'Band';
-    const nextDetails = nextAssisted
-      ? (row.assistanceDetails || (nextType === 'Machine' ? '' : BAND_RESISTANCE_RANGES[0]))
-      : (nextType === 'Machine' ? '' : BAND_RESISTANCE_RANGES[0]);
+    const nextDetails = row.assistanceDetails || (nextType === 'Machine' ? '' : BAND_RESISTANCE_RANGES[0]);
 
     const nextRow = {
       ...row,
@@ -341,13 +340,12 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (nextRow.done && nextRow.loggedSetId) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow);
-      if (onUpdateSet) {
-        onUpdateSet(payload);
-      } else if (commitInlineSet) {
-        commitInlineSet(payload);
-      }
+    if (nextRow.completed || nextRow.done) {
+      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
     }
   };
 
@@ -371,13 +369,12 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (nextRow.done && nextRow.loggedSetId) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow);
-      if (onUpdateSet) {
-        onUpdateSet(payload);
-      } else if (commitInlineSet) {
-        commitInlineSet(payload);
-      }
+    if (nextRow.completed || nextRow.done) {
+      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
     }
   };
 
@@ -454,7 +451,7 @@ export default function ActiveWorkoutView({
       const completedCount = gRows.filter((r, rIdx) => {
         const overrideKey = `${gKey}-${rIdx}`;
         if (overrideKey in completedOverrides) return completedOverrides[overrideKey];
-        return Boolean(r.done);
+        return Boolean(r.completed ?? r.done);
       }).length;
       return completedCount > setIdx;
     });
@@ -470,10 +467,10 @@ export default function ActiveWorkoutView({
     const row = rows[setIdx];
     if (!row) return;
 
-    const nextDone = !row.done;
+    const isCurrentlyDone = Boolean(row.completed ?? row.done);
+    const nextDone = !isCurrentlyDone;
 
     if (!nextDone) {
-      // Unchecking DONE: unmark row, remove from activeWorkout.sets via onRemoveInlineSet / removeSet
       const targetId = row.loggedSetId;
       setCardRows(prev => {
         const currentRows = [...(prev[exerciseKey] || [])];
@@ -510,11 +507,7 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (row.loggedSetId && onUpdateSet) {
-      onUpdateSet(payload);
-    } else if (commitInlineSet) {
-      commitInlineSet(payload);
-    }
+    upsertLoggedSet(payload, Boolean(row.loggedSetId));
 
     if (startTimer && shouldStartSupersetTimer(itemIndex, setIdx, { [`${exerciseKey}-${setIdx}`]: true })) {
       startTimer(restDuration);
@@ -539,32 +532,52 @@ export default function ActiveWorkoutView({
         isFailure: false,
         rpe: restoredRpe
       };
+
+      setCardRows(prev => {
+        const currentRows = [...(prev[exerciseKey] || [])];
+        if (!currentRows[setIdx]) return prev;
+        currentRows[setIdx] = nextRow;
+        return { ...prev, [exerciseKey]: currentRows };
+      });
+
+      if (nextRow.completed || nextRow.done) {
+        const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+          done: true,
+          completed: true
+        });
+        upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+      }
     } else {
       const priorRpe = row.rpe !== undefined && row.rpe !== null && Number(row.rpe) !== 10
         ? Number(row.rpe)
         : (row.previousRpe ?? 7);
+
+      const payload = buildSetPayload(item, itemIndex, setIdx, row, {
+        isFailure: true,
+        previousRpe: priorRpe,
+        rpe: 10,
+        done: true,
+        completed: true
+      });
+
       nextRow = {
         ...row,
         isFailure: true,
         previousRpe: priorRpe,
-        rpe: 10
+        rpe: 10,
+        done: true,
+        completed: true,
+        loggedSetId: payload.id
       };
-    }
 
-    setCardRows(prev => {
-      const currentRows = [...(prev[exerciseKey] || [])];
-      if (!currentRows[setIdx]) return prev;
-      currentRows[setIdx] = nextRow;
-      return { ...prev, [exerciseKey]: currentRows };
-    });
+      setCardRows(prev => {
+        const currentRows = [...(prev[exerciseKey] || [])];
+        if (!currentRows[setIdx]) return prev;
+        currentRows[setIdx] = nextRow;
+        return { ...prev, [exerciseKey]: currentRows };
+      });
 
-    if (nextRow.done && nextRow.loggedSetId) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow);
-      if (onUpdateSet) {
-        onUpdateSet(payload);
-      } else if (commitInlineSet) {
-        commitInlineSet(payload);
-      }
+      upsertLoggedSet(payload, Boolean(row.loggedSetId));
     }
   };
 
@@ -607,39 +620,11 @@ export default function ActiveWorkoutView({
     return sanitized;
   };
 
-  // Derive checked/completed sets directly so Session Set Log, finish guard, and Hevy partial save stay in sync
+  // Single source of truth: only sets explicitly marked completed === true
   const completedSets = useMemo(() => {
     const rawSets = Array.isArray(activeWorkout?.sets) ? activeWorkout.sets : [];
-    return rawSets.filter(s => s && (s.completed === true || s.isDone === true || s.done === true || s.completed === undefined && s.isDone === undefined));
+    return rawSets.filter(s => s && s.completed === true);
   }, [activeWorkout?.sets]);
-
-  const derivedGroupedSets = useMemo(() => {
-    if (groupedSets && Object.keys(groupedSets).length > 0) {
-      const filtered = {};
-      for (const [key, group] of Object.entries(groupedSets)) {
-        const validSets = (group?.sets || []).filter(
-          s => s && (s.completed === true || s.isDone === true || s.done === true || (s.completed === undefined && s.isDone === undefined))
-        );
-        if (validSets.length > 0) {
-          filtered[key] = { ...group, sets: validSets };
-        }
-      }
-      if (Object.keys(filtered).length > 0) return filtered;
-    }
-
-    return completedSets.reduce((acc, set) => {
-      const name = set.exerciseName || 'Unknown Exercise';
-      if (!acc[name]) {
-        acc[name] = {
-          trackId: set.trackId || 'custom',
-          exerciseName: name,
-          sets: []
-        };
-      }
-      acc[name].sets.push(set);
-      return acc;
-    }, {});
-  }, [groupedSets, completedSets]);
 
   const handleFinish = () => {
     let targetDate;
@@ -664,9 +649,7 @@ export default function ActiveWorkoutView({
       targetDate = new Date();
     }
 
-    const filteredSets = (activeWorkout?.sets || []).filter(
-      s => s && (s.completed === true || s.isDone === true || s.done === true)
-    );
+    const filteredSets = (activeWorkout?.sets || []).filter(s => s && s.completed === true);
 
     const sanitizedWorkout = sanitizeForFirebase({
       ...activeWorkout,
@@ -821,6 +804,7 @@ export default function ActiveWorkoutView({
                 const drawerKey = `${exerciseKey}-${sIdx}`;
                 const isDrawerOpen = Boolean(expandedDrawers[drawerKey]);
                 const currentRpe = row.rpe ?? 7;
+                const isDone = Boolean(row.completed ?? row.done);
 
                 const candidateSet = {
                   repsOrHold: Number(row.repsOrHold || prevSet?.repsOrHold || 0),
@@ -829,13 +813,13 @@ export default function ActiveWorkoutView({
                 const { isRepsPR, isWeightPR } = checkIsPR
                   ? checkIsPR(exerciseName, candidateSet, historySource)
                   : { isRepsPR: false, isWeightPR: false };
-                const hasPR = row.done && (isRepsPR || isWeightPR);
+                const hasPR = isDone && (isRepsPR || isWeightPR);
 
                 return (
                   <div key={row.id || sIdx} className="space-y-1.5">
                     <div
                       className={`grid grid-cols-[44px_1fr_84px_76px_58px_54px_38px] gap-2 items-center px-2 py-1.5 rounded-lg border transition ${
-                        row.done
+                        isDone
                           ? 'bg-emerald-500/10 border-emerald-500/40'
                           : 'bg-slate-900/70 border-slate-800/80'
                       }`}
@@ -880,7 +864,7 @@ export default function ActiveWorkoutView({
                               ? 'bg-rose-500/20 text-rose-300 border-rose-500/50'
                               : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-rose-300 hover:border-rose-500/30'
                           }`}
-                          title={row.isFailure ? 'Unmark failure and restore prior RPE' : 'Toggle muscular failure (sets RPE 10)'}
+                          title={row.isFailure ? 'Unmark failure and restore prior RPE' : 'Toggle muscular failure (marks DONE & sets RPE 10)'}
                         >
                           <Flame className="w-3 h-3" />
                           F
@@ -892,11 +876,11 @@ export default function ActiveWorkoutView({
                           type="button"
                           onClick={() => handleToggleDone(item, idx, sIdx)}
                           className={`w-8 h-7 rounded-lg border flex items-center justify-center transition ${
-                            row.done
+                            isDone
                               ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-sm shadow-emerald-500/30'
                               : 'bg-slate-950 border-slate-700 text-slate-400 hover:border-emerald-500/50 hover:text-emerald-400'
                           }`}
-                          title={row.done ? 'Uncheck set' : 'Mark set done and log'}
+                          title={isDone ? 'Uncheck set' : 'Mark set done and log'}
                         >
                           <Check className="w-4 h-4 stroke-[3]" />
                         </button>
@@ -928,12 +912,12 @@ export default function ActiveWorkoutView({
                               RPE / Effort (1–10)
                             </span>
                             <span className="text-[11px] font-mono font-bold text-amber-400">
-                              {Number(currentRpe)}/10
+                              {currentRpe}/10
                             </span>
                           </div>
                           <div className="grid grid-cols-10 gap-1">
                             {RPE_VALUES.map((n) => {
-                              const isSelected = !row.isFailure && Number(currentRpe) === n;
+                              const isSelected = !row.isFailure && currentRpe === n;
                               return (
                                 <button
                                   key={n}
@@ -1151,6 +1135,8 @@ export default function ActiveWorkoutView({
     return sections;
   };
 
+  const finishLabel = `Finish & Save Session (${completedSets.length} ${completedSets.length === 1 ? 'Set' : 'Sets'})`;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl">
@@ -1202,6 +1188,7 @@ export default function ActiveWorkoutView({
           </div>
 
           <button
+            type="button"
             onClick={handleFinish}
             disabled={!canFinishSession}
             className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition ${
@@ -1211,7 +1198,7 @@ export default function ActiveWorkoutView({
             }`}
           >
             <Award className="w-4 h-4" />
-            Finish & Save Session
+            <span>{finishLabel}</span>
           </button>
         </div>
       </div>
@@ -1229,18 +1216,21 @@ export default function ActiveWorkoutView({
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => startTimer(60)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition ${activeWorkout?.restDuration === 60 ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'}`}
           >
             1:00
           </button>
           <button
+            type="button"
             onClick={() => startTimer(90)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition ${activeWorkout?.restDuration === 90 ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'}`}
           >
             1:30
           </button>
           <button
+            type="button"
             onClick={() => startTimer(180)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition ${activeWorkout?.restDuration === 180 ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'}`}
           >
@@ -1250,6 +1240,7 @@ export default function ActiveWorkoutView({
           <div className="h-6 w-px bg-slate-800 mx-1" />
 
           <button
+            type="button"
             onClick={toggleTimer}
             className={`p-2.5 rounded-xl font-bold transition ${
               timerActive ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 text-slate-950'
@@ -1258,6 +1249,7 @@ export default function ActiveWorkoutView({
             {timerActive ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </button>
           <button
+            type="button"
             onClick={resetTimer}
             className="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition"
           >
@@ -1290,6 +1282,7 @@ export default function ActiveWorkoutView({
           ) : (
             <>
               <button
+                type="button"
                 onClick={handleCompleteRoundFastForward}
                 className="w-full py-3 mb-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wider rounded-xl transition shadow-lg shadow-emerald-500/20"
               >
@@ -1330,6 +1323,7 @@ export default function ActiveWorkoutView({
           <div className="flex gap-3 pt-2">
             {!confirmingClearRoutine ? (
               <button
+                type="button"
                 onClick={() => setConfirmingClearRoutine(true)}
                 className="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-rose-400 border border-slate-700 hover:border-rose-500/30 text-xs font-bold rounded-xl transition flex items-center justify-center gap-2"
               >
@@ -1339,6 +1333,7 @@ export default function ActiveWorkoutView({
             ) : (
               <div className="flex items-center gap-2 w-full">
                 <button
+                  type="button"
                   onClick={handleConfirmClearRoutine}
                   className="flex-1 py-2.5 px-4 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5"
                 >
@@ -1346,6 +1341,7 @@ export default function ActiveWorkoutView({
                   Confirm Clear Routine?
                 </button>
                 <button
+                  type="button"
                   onClick={() => setConfirmingClearRoutine(false)}
                   className="py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold rounded-xl transition"
                 >
@@ -1374,6 +1370,7 @@ export default function ActiveWorkoutView({
               hasActiveRoutineItems ? (
                 !confirmingClearRoutine ? (
                   <button
+                    type="button"
                     onClick={() => setConfirmingClearRoutine(true)}
                     className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition self-start sm:self-auto"
                     title="Clear active routine without affecting logged sets or workout cart"
@@ -1383,6 +1380,7 @@ export default function ActiveWorkoutView({
                 ) : (
                   <div className="flex items-center gap-2 self-start sm:self-auto">
                     <button
+                      type="button"
                       onClick={handleConfirmClearRoutine}
                       className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-lg border border-rose-500/40 transition flex items-center gap-1.5"
                     >
@@ -1390,6 +1388,7 @@ export default function ActiveWorkoutView({
                       Confirm Clear Routine?
                     </button>
                     <button
+                      type="button"
                       onClick={() => setConfirmingClearRoutine(false)}
                       className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition"
                     >
@@ -1399,6 +1398,7 @@ export default function ActiveWorkoutView({
                 )
               ) : !confirmingClearCart ? (
                 <button
+                  type="button"
                   onClick={() => setConfirmingClearCart(true)}
                   className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition self-start sm:self-auto"
                   title="Clear remaining workout cart without affecting logged sets"
@@ -1408,6 +1408,7 @@ export default function ActiveWorkoutView({
               ) : (
                 <div className="flex items-center gap-2 self-start sm:self-auto">
                   <button
+                    type="button"
                     onClick={handleConfirmClearCart}
                     className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-lg border border-rose-500/40 transition flex items-center gap-1.5"
                   >
@@ -1415,6 +1416,7 @@ export default function ActiveWorkoutView({
                     Confirm Clear Cart?
                   </button>
                   <button
+                    type="button"
                     onClick={() => setConfirmingClearCart(false)}
                     className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition"
                   >
@@ -1431,6 +1433,7 @@ export default function ActiveWorkoutView({
               <p className="text-slate-300 font-medium text-xs">Your workout cart is empty.</p>
               <p className="text-[11px] text-slate-500 mt-1 mb-4">Go to the Skills Pathway to add exercises!</p>
               <button
+                type="button"
                 onClick={() => setActiveTab && setActiveTab('roadmap')}
                 className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-xl border border-emerald-500/30 transition"
               >
@@ -1445,174 +1448,17 @@ export default function ActiveWorkoutView({
         </div>
       )}
 
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-          <h3 className="font-bold text-slate-200 text-sm">Session Set Log</h3>
-          <span className="text-xs text-slate-400 font-medium">{completedSets.length} checked sets recorded</span>
-        </div>
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+        <input
+          type="text"
+          placeholder="Add session notes (e.g. felt great on scapular pulls, wrist slightly tight)..."
+          value={sessionNotes ?? ''}
+          onChange={(e) => setSessionNotes && setSessionNotes(e.target.value)}
+          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+        />
 
-        {completedSets.length === 0 ? (
-          <div className="p-12 text-center">
-            <Dumbbell className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-            <p className="text-slate-400 font-medium text-sm">No checked sets logged yet today.</p>
-            <p className="text-xs text-slate-500 mt-1">Check DONE on any inline row or head to Skill Pathways to log!</p>
-            <button
-              onClick={() => setActiveTab && setActiveTab('roadmap')}
-              className="mt-4 inline-flex items-center gap-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 px-4 py-2 rounded-xl border border-slate-700 transition"
-            >
-              View Skill Pathways
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        ) : (
-          <div className="divide-y divide-slate-800">
-            {Object.values(derivedGroupedSets).map((group, groupIdx) => {
-              const track = MASTER_PATHWAYS.find(t => t.id === group.trackId);
-              const trackTitle = track ? track.title : 'Circuit Station';
-              const levelData = track ? (track.levels1to5?.find(l => l.name === group.exerciseName) || track.levels6to10?.find(l => l.name === group.exerciseName)) : null;
-              const isExpanded = expandedActiveLogs?.[group.exerciseName];
-
-              return (
-                <div key={groupIdx} className="bg-slate-900/40 transition">
-                  <div
-                    onClick={() => toggleActiveLogGroup(group.exerciseName)}
-                    className="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 transition"
-                  >
-                    <div>
-                      <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">{trackTitle}</span>
-                      <h4 className="font-bold text-slate-100 text-base">{group.exerciseName || 'Unknown Exercise'}</h4>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <span className="bg-slate-800 text-slate-300 text-xs font-bold px-3 py-1 rounded-full border border-slate-700">
-                        {group.sets.length} Sets Logged
-                      </span>
-                      <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
-                    </div>
-                  </div>
-
-                  {isExpanded && (
-                    <div className="px-5 pb-5 space-y-3 pt-2 border-t border-slate-800/50">
-                      {levelData && track && setLoggingExercise && (
-                        <div className="flex justify-end mb-2">
-                          <button
-                            onClick={() => setLoggingExercise({ trackId: track.id, levelData, customRestTime: activeWorkout?.restDuration || 90 })}
-                            className="flex items-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-bold transition"
-                          >
-                            <Plus className="w-3.5 h-3.5 stroke-[3]" /> Add Manual Set
-                          </button>
-                        </div>
-                      )}
-
-                      <div className="space-y-2">
-                        {group.sets.map((set, sIdx) => {
-                          const { isRepsPR, isWeightPR } = checkIsPR(group.exerciseName, set, historySource);
-                          const hasPR = isRepsPR || isWeightPR;
-
-                          return (
-                            <div key={set.id} className="bg-slate-950 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                              <div className="flex items-center gap-3">
-                                <span className="w-6 h-6 rounded-full bg-slate-900 text-slate-400 text-xs font-bold flex items-center justify-center border border-slate-800">
-                                  #{sIdx + 1}
-                                </span>
-                                <div>
-                                  <span className="text-xs text-slate-400">Logged at {set.timestamp}</span>
-                                  {set.isFailure && (
-                                    <span className="ml-2 inline-flex items-center gap-0.5 text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-1.5 py-0.5 rounded">
-                                      Failure
-                                    </span>
-                                  )}
-                                  {set.isAssisted && (
-                                    <span className="ml-1.5 inline-flex items-center text-[10px] font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded">
-                                      {set.assistanceType === 'Machine'
-                                        ? `Machine: ${set.assistanceDetails} lbs`
-                                        : `Band: ${set.assistanceDetails}`}
-                                    </span>
-                                  )}
-                                  {!set.isAssisted && set.bandAssistance && set.bandAssistance !== 'None' && (
-                                    <span className="ml-1.5 inline-flex items-center text-[10px] font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded">
-                                      Band: {set.bandAssistance}
-                                    </span>
-                                  )}
-                                  {set.notes && (
-                                    <p className="text-xs text-amber-300/90 mt-0.5 flex items-center gap-1">
-                                      <MessageSquare className="w-3 h-3" />
-                                      {set.notes}
-                                    </p>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-5">
-                                <div className="text-center flex items-center">
-                                  {hasPR && (
-                                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold rounded shadow-sm animate-pulse mr-2" title="Personal Record!">
-                                      ⭐ PR
-                                    </span>
-                                  )}
-                                  <div>
-                                    <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Reps/Hold</span>
-                                    <span className="text-xs font-bold text-emerald-400">
-                                      {set.repsOrHold}
-                                      {set.addedWeight > 0 && ` (+${set.addedWeight} lbs)`}
-                                    </span>
-                                  </div>
-                                </div>
-
-                                <div className="text-center">
-                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">RPE</span>
-                                  <span className="text-xs font-bold text-amber-400">{set.rpe}/10</span>
-                                </div>
-
-                                <div className="text-center">
-                                  <span className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">Form</span>
-                                  <span className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
-                                    {set.formRating}
-                                  </span>
-                                </div>
-
-                                <div className="flex items-center gap-1">
-                                  <button
-                                    onClick={() => setEditingSet && setEditingSet(set)}
-                                    className="p-1.5 text-slate-400 hover:text-emerald-400 rounded-lg transition"
-                                    title="Edit Set"
-                                  >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    onClick={() => uncommitInlineSet && uncommitInlineSet(set.id)}
-                                    className="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg transition"
-                                    title="Delete Set"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="p-4 bg-slate-950/40">
-              <input
-                type="text"
-                placeholder="Add session notes (e.g. felt great on scapular pulls, wrist slightly tight)..."
-                value={sessionNotes}
-                onChange={(e) => setSessionNotes(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
         <button
+          type="button"
           onClick={handleFinish}
           disabled={!canFinishSession}
           className={`w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-sm transition ${
@@ -1622,7 +1468,7 @@ export default function ActiveWorkoutView({
           }`}
         >
           <Award className="w-5 h-5" />
-          <span>Finish & Save Session</span>
+          <span>{finishLabel}</span>
         </button>
       </div>
     </div>
