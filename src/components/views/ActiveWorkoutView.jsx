@@ -103,6 +103,21 @@ export default function ActiveWorkoutView({
     };
   });
 
+  const normalizeRepsBenchmark = (rawValue) => {
+    if (rawValue === null || rawValue === undefined) return '';
+    const cleaned = String(rawValue)
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replace(/\b(reps?|seconds?|secs?|attempts?)\s+(reps?|seconds?|secs?|attempts?)\b/gi, '$1');
+    return cleaned;
+  };
+
+  const extractNumericReps = (value) => {
+    if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+    const match = String(value ?? '').match(/-?\d+(\.\d+)?/);
+    return match ? Number(match[0]) : 0;
+  };
+
   const getPreviousSetForExercise = (exerciseName, setIdx = 0) => {
     if (!exerciseName || !Array.isArray(historySource)) return null;
     const matches = [];
@@ -122,10 +137,15 @@ export default function ActiveWorkoutView({
 
   const formatPreviousLabel = (prevSet) => {
     if (!prevSet) return '—';
-    const reps = prevSet.repsOrHold ?? prevSet.reps ?? '';
+    const reps = normalizeRepsBenchmark(prevSet.repsOrHold ?? prevSet.reps ?? '');
     const weight = Number(prevSet.addedWeight ?? prevSet.weight ?? 0);
     if (!reps && !weight) return '—';
-    return weight > 0 ? `${reps} × +${weight}` : `${reps} reps`;
+    const hasUnitWord = /\b(attempt|attempts|rep|reps|sec|secs|second|seconds|hold|holds)\b/i.test(reps);
+    const repsText = reps ? (hasUnitWord ? reps : `${reps} reps`) : '';
+    if (weight > 0) {
+      return repsText ? `${repsText} × +${weight}` : `+${weight}`;
+    }
+    return repsText || '—';
   };
 
   const getExerciseKey = (item, idx) => {
@@ -201,7 +221,7 @@ export default function ActiveWorkoutView({
               return {
                 id: logged.id || `logged-${lIdx}`,
                 loggedSetId: logged.id,
-                repsOrHold: String(logged.repsOrHold ?? ''),
+                repsOrHold: normalizeRepsBenchmark(logged.repsOrHold ?? ''),
                 addedWeight: logged.addedWeight ? String(logged.addedWeight) : '',
                 isFailure: isFail,
                 previousRpe: isFail ? 7 : (loggedRpe === 10 ? 7 : loggedRpe),
@@ -225,6 +245,31 @@ export default function ActiveWorkoutView({
     });
   }, [plannedItems.length]);
 
+  const materializeRowForCommit = (exerciseName, setIdx, row) => {
+    const currentReps = normalizeRepsBenchmark(row?.repsOrHold ?? '');
+    if (currentReps.length > 0) {
+      return {
+        repsOrHold: currentReps,
+        addedWeight: row?.addedWeight ?? ''
+      };
+    }
+
+    const prevSet = getPreviousSetForExercise(exerciseName, setIdx);
+    const prevReps = normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '');
+    const materializedReps = prevReps || '0';
+
+    const currentWeight = String(row?.addedWeight ?? '').trim();
+    const prevWeight = prevSet?.addedWeight ?? prevSet?.weight;
+    const materializedWeight = currentWeight.length > 0
+      ? row.addedWeight
+      : (prevWeight !== undefined && prevWeight !== null && Number(prevWeight) > 0 ? String(prevWeight) : '');
+
+    return {
+      repsOrHold: materializedReps,
+      addedWeight: materializedWeight
+    };
+  };
+
   const buildSetPayload = (item, itemIndex, setIdx, row, overridePatch = {}) => {
     const trackIdFallback = item?.trackId || item?.id;
     const track = MASTER_PATHWAYS.find(t => t.id === trackIdFallback);
@@ -234,9 +279,9 @@ export default function ActiveWorkoutView({
 
     const merged = { ...row, ...overridePatch };
 
-    const parsedReps = merged.repsOrHold !== ''
-      ? merged.repsOrHold
-      : (prevSet?.repsOrHold ?? prevSet?.reps ?? 0);
+    const normalizedReps = normalizeRepsBenchmark(merged.repsOrHold ?? '') ||
+      normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '') ||
+      '0';
 
     const parsedWeight = merged.addedWeight !== ''
       ? (Number(merged.addedWeight) || 0)
@@ -258,7 +303,8 @@ export default function ActiveWorkoutView({
       trackId: track?.id || trackIdFallback || 'custom',
       exerciseName,
       level: exerciseLevel,
-      repsOrHold: parsedReps,
+      repsOrHold: normalizedReps,
+      repsNumeric: extractNumericReps(normalizedReps),
       addedWeight: parsedWeight,
       isFailure: Boolean(merged.isFailure),
       done: isCompleted,
@@ -298,6 +344,11 @@ export default function ActiveWorkoutView({
         previousRpe: numericRpe === 10
           ? (currentRow.previousRpe ?? 7)
           : numericRpe
+      };
+    } else if (field === 'repsOrHold') {
+      nextRow = {
+        ...currentRow,
+        repsOrHold: normalizeRepsBenchmark(value)
       };
     } else {
       nextRow = { ...currentRow, [field]: value };
@@ -463,6 +514,7 @@ export default function ActiveWorkoutView({
 
   const handleToggleDone = (item, itemIndex, setIdx) => {
     const exerciseKey = getExerciseKey(item, itemIndex);
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
     const restDuration = item?.restDuration ?? item?.defaultRest ?? activeWorkout?.restDuration ?? 90;
 
     const rows = cardRows[exerciseKey] || [];
@@ -492,8 +544,11 @@ export default function ActiveWorkoutView({
       return;
     }
 
+    const materialized = materializeRowForCommit(exerciseName, setIdx, row);
     const wasAlreadyLogged = Boolean(row.loggedSetId);
     const payload = buildSetPayload(item, itemIndex, setIdx, row, {
+      repsOrHold: materialized.repsOrHold,
+      addedWeight: materialized.addedWeight,
       done: true,
       completed: true
     });
@@ -503,6 +558,8 @@ export default function ActiveWorkoutView({
       if (!currentRows[setIdx]) return prev;
       currentRows[setIdx] = {
         ...currentRows[setIdx],
+        repsOrHold: materialized.repsOrHold,
+        addedWeight: materialized.addedWeight,
         done: true,
         completed: true,
         loggedSetId: payload.id
@@ -519,6 +576,7 @@ export default function ActiveWorkoutView({
 
   const handleToggleFailure = (item, itemIndex, setIdx) => {
     const exerciseKey = getExerciseKey(item, itemIndex);
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
     const rows = cardRows[exerciseKey] || [];
     const row = rows[setIdx];
     if (!row) return;
@@ -555,8 +613,11 @@ export default function ActiveWorkoutView({
         ? Number(row.rpe)
         : (row.previousRpe ?? 7);
 
+      const materialized = materializeRowForCommit(exerciseName, setIdx, row);
       const wasAlreadyLogged = Boolean(row.loggedSetId);
       const payload = buildSetPayload(item, itemIndex, setIdx, row, {
+        repsOrHold: materialized.repsOrHold,
+        addedWeight: materialized.addedWeight,
         isFailure: true,
         previousRpe: priorRpe,
         rpe: 10,
@@ -566,6 +627,8 @@ export default function ActiveWorkoutView({
 
       nextRow = {
         ...row,
+        repsOrHold: materialized.repsOrHold,
+        addedWeight: materialized.addedWeight,
         isFailure: true,
         previousRpe: priorRpe,
         rpe: 10,
@@ -815,8 +878,8 @@ export default function ActiveWorkoutView({
 
           {/* Open Inline Set Table */}
           <div className="overflow-x-auto">
-            <div className="min-w-[540px] space-y-1.5">
-              <div className="grid grid-cols-[44px_1fr_84px_76px_58px_54px_38px] gap-2 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="min-w-[560px] space-y-1.5">
+              <div className="grid grid-cols-[44px_1fr_118px_76px_58px_54px_38px] gap-2 px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 <span className="text-center">SET</span>
                 <span>PREVIOUS</span>
                 <span className="text-center">REPS/SECS</span>
@@ -829,15 +892,17 @@ export default function ActiveWorkoutView({
               {rows.map((row, sIdx) => {
                 const prevSet = getPreviousSetForExercise(exerciseName, sIdx);
                 const prevLabel = formatPreviousLabel(prevSet);
-                const prevRepsPlaceholder = prevSet?.repsOrHold ? String(prevSet.repsOrHold) : '0';
+                const normalizedPrevReps = normalizeRepsBenchmark(prevSet?.repsOrHold ?? '');
+                const prevRepsPlaceholder = normalizedPrevReps || '0';
                 const prevWeightPlaceholder = prevSet?.addedWeight ? String(prevSet.addedWeight) : '0';
                 const drawerKey = `${exerciseKey}-${sIdx}`;
                 const isDrawerOpen = Boolean(expandedDrawers[drawerKey]);
                 const currentRpe = row.rpe ?? 7;
                 const isDone = Boolean(row.completed ?? row.done);
+                const hasMaterializedReps = String(row.repsOrHold ?? '').trim().length > 0;
 
                 const candidateSet = {
-                  repsOrHold: Number(row.repsOrHold || prevSet?.repsOrHold || 0),
+                  repsOrHold: extractNumericReps(row.repsOrHold || prevSet?.repsOrHold || 0),
                   addedWeight: Number(row.addedWeight || prevSet?.addedWeight || 0)
                 };
                 const { isRepsPR, isWeightPR } = checkIsPR
@@ -848,7 +913,7 @@ export default function ActiveWorkoutView({
                 return (
                   <div key={row.id || sIdx} className="space-y-1.5">
                     <div
-                      className={`grid grid-cols-[44px_1fr_84px_76px_58px_54px_38px] gap-2 items-center px-2 py-1.5 rounded-lg border transition ${
+                      className={`grid grid-cols-[44px_1fr_118px_76px_58px_54px_38px] gap-2 items-center px-2 py-1.5 rounded-lg border transition ${
                         isDone
                           ? 'bg-emerald-500/10 border-emerald-500/40'
                           : 'bg-slate-900/70 border-slate-800/80'
@@ -868,12 +933,17 @@ export default function ActiveWorkoutView({
                       </div>
 
                       <input
-                        type="number"
-                        min="0"
+                        type="text"
+                        inputMode="numeric"
                         value={row.repsOrHold}
                         placeholder={prevRepsPlaceholder}
+                        title={row.repsOrHold || prevRepsPlaceholder}
                         onChange={(e) => syncRowField(item, idx, exerciseKey, sIdx, 'repsOrHold', e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-2 py-1.5 text-xs font-mono text-center text-slate-100 placeholder:text-slate-600 focus:outline-none"
+                        className={`w-full bg-slate-950 border rounded-lg px-2 py-1.5 text-xs text-center focus:outline-none transition ${
+                          isDone && hasMaterializedReps
+                            ? 'border-emerald-500/40 text-slate-100 font-semibold font-sans focus:border-emerald-400'
+                            : 'border-slate-800 text-slate-100 font-mono placeholder:text-slate-600 focus:border-emerald-500'
+                        }`}
                       />
 
                       <input
@@ -882,7 +952,11 @@ export default function ActiveWorkoutView({
                         value={row.addedWeight}
                         placeholder={prevWeightPlaceholder}
                         onChange={(e) => syncRowField(item, idx, exerciseKey, sIdx, 'addedWeight', e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-2 py-1.5 text-xs font-mono text-center text-slate-100 placeholder:text-slate-600 focus:outline-none"
+                        className={`w-full bg-slate-950 border rounded-lg px-2 py-1.5 text-xs font-mono text-center focus:outline-none transition ${
+                          isDone && String(row.addedWeight ?? '').trim().length > 0
+                            ? 'border-emerald-500/40 text-slate-100 font-semibold focus:border-emerald-400'
+                            : 'border-slate-800 text-slate-100 placeholder:text-slate-600 focus:border-emerald-500'
+                        }`}
                       />
 
                       <div className="flex justify-center">
