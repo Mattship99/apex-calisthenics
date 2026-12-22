@@ -414,10 +414,19 @@ export default function ActiveWorkoutView({
     const nextIsWarmup = !currentlyWarmup;
     const nextSetType = nextIsWarmup ? 'warmup' : 'working';
 
+    // When switching to warm-up (W), enforce mutual exclusion with FAIL (F) and restore non-10 RPE
+    const restoredRpe = nextIsWarmup && row.isFailure
+      ? (row.previousRpe !== undefined && row.previousRpe !== null && Number(row.previousRpe) !== 10
+        ? Number(row.previousRpe)
+        : 5)
+      : row.rpe;
+
     const nextRow = {
       ...row,
       setType: nextSetType,
-      isWarmup: nextIsWarmup
+      isWarmup: nextIsWarmup,
+      isFailure: nextIsWarmup ? false : row.isFailure,
+      rpe: restoredRpe
     };
 
     setCardRows(prev => {
@@ -427,11 +436,14 @@ export default function ActiveWorkoutView({
       return { ...prev, [exerciseKey]: currentRows };
     });
 
-    if (nextRow.completed || nextRow.done) {
+    const isAlreadyCompleted = Boolean(nextRow.completed || nextRow.done || activeWorkout?.sets?.some(s => s?.id === nextRow.loggedSetId));
+    if (isAlreadyCompleted) {
       const setTypeIdx = getSetTypeIndex(rows, setIdx, nextIsWarmup);
       const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
         setType: nextSetType,
         isWarmup: nextIsWarmup,
+        isFailure: nextRow.isFailure,
+        rpe: nextRow.rpe,
         done: true,
         completed: true
       });
