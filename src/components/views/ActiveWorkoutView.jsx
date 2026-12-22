@@ -75,6 +75,9 @@ export default function ActiveWorkoutView({
   const [confirmingClearRoutine, setConfirmingClearRoutine] = useState(false);
   const [confirmingClearCart, setConfirmingClearCart] = useState(false);
 
+  // Whether warm-up sets count toward total session tonnage/volume (default: excluded)
+  const [countWarmupsInVolume, setCountWarmupsInVolume] = useState(false);
+
   // Local superset override map for on-the-fly pairing when parent doesn't supply onToggleSupersetPair
   const [localSupersetGroups, setLocalSupersetGroups] = useState({});
 
@@ -110,6 +113,8 @@ export default function ActiveWorkoutView({
     };
   });
 
+  const isWarmupSetRecord = (s) => Boolean(s?.setType === 'warmup' || s?.isWarmup === true);
+
   const normalizeRepsBenchmark = (rawValue) => {
     if (rawValue === null || rawValue === undefined) return '';
     const cleaned = String(rawValue)
@@ -125,21 +130,21 @@ export default function ActiveWorkoutView({
     return match ? Number(match[0]) : 0;
   };
 
-  const getPreviousSetForExercise = (exerciseName, setIdx = 0) => {
+  const getPreviousSetForExercise = (exerciseName, workingSetIdx = 0) => {
     if (!exerciseName || !Array.isArray(historySource)) return null;
     const matches = [];
 
     for (const session of historySource) {
       const sets = session?.sets || [];
       for (const s of sets) {
-        if (s?.exerciseName === exerciseName) {
+        if (s?.exerciseName === exerciseName && !isWarmupSetRecord(s)) {
           matches.push(s);
         }
       }
     }
 
     if (matches.length === 0) return null;
-    return matches[Math.min(setIdx, matches.length - 1)] || matches[matches.length - 1];
+    return matches[Math.min(workingSetIdx, matches.length - 1)] || matches[matches.length - 1];
   };
 
   const formatPreviousLabel = (prevSet) => {
@@ -184,13 +189,16 @@ export default function ActiveWorkoutView({
     };
   };
 
-  const createBlankRow = (exerciseName, setIdx, fallbackRest) => {
-    const prev = getPreviousSetForExercise(exerciseName, setIdx);
+  const createBlankRow = (exerciseName, workingSetIdx, fallbackRest, setType = 'working') => {
+    const isWarmup = setType === 'warmup';
+    const prev = isWarmup ? null : getPreviousSetForExercise(exerciseName, workingSetIdx);
     const prevAssist = normalizeAssistanceFromLogged(prev);
     const initialRpe = prev?.rpe !== undefined && prev?.rpe !== null ? Number(prev.rpe) : 7;
     return {
-      id: `draft-${Date.now()}-${setIdx}-${Math.random().toString(36).slice(2, 7)}`,
+      id: `draft-${Date.now()}-${workingSetIdx}-${Math.random().toString(36).slice(2, 7)}`,
       loggedSetId: null,
+      setType: isWarmup ? 'warmup' : 'working',
+      isWarmup,
       repsOrHold: '',
       addedWeight: '',
       isFailure: false,
@@ -225,9 +233,12 @@ export default function ActiveWorkoutView({
               const assist = normalizeAssistanceFromLogged(logged);
               const loggedRpe = logged.rpe !== undefined && logged.rpe !== null ? Number(logged.rpe) : 7;
               const isFail = Boolean(logged.isFailure);
+              const isWarmup = isWarmupSetRecord(logged);
               return {
                 id: logged.id || `logged-${lIdx}`,
                 loggedSetId: logged.id,
+                setType: isWarmup ? 'warmup' : 'working',
+                isWarmup,
                 repsOrHold: normalizeRepsBenchmark(logged.repsOrHold ?? ''),
                 addedWeight: logged.addedWeight ? String(logged.addedWeight) : '',
                 isFailure: isFail,
@@ -244,7 +255,7 @@ export default function ActiveWorkoutView({
               };
             });
           } else {
-            next[key] = [createBlankRow(exerciseName, 0, defaultRest)];
+            next[key] = [createBlankRow(exerciseName, 0, defaultRest, 'working')];
           }
         }
       });
@@ -252,7 +263,7 @@ export default function ActiveWorkoutView({
     });
   }, [plannedItems.length]);
 
-  const materializeRowForCommit = (exerciseName, setIdx, row) => {
+  const materializeRowForCommit = (exerciseName, workingSetIdx, row) => {
     const currentReps = normalizeRepsBenchmark(row?.repsOrHold ?? '');
     if (currentReps.length > 0) {
       return {
@@ -261,7 +272,8 @@ export default function ActiveWorkoutView({
       };
     }
 
-    const prevSet = getPreviousSetForExercise(exerciseName, setIdx);
+    const isWarmup = row?.setType === 'warmup' || row?.isWarmup === true;
+    const prevSet = isWarmup ? null : getPreviousSetForExercise(exerciseName, workingSetIdx);
     const prevReps = normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '');
     const materializedReps = prevReps || '0';
 
@@ -277,14 +289,16 @@ export default function ActiveWorkoutView({
     };
   };
 
-  const buildSetPayload = (item, itemIndex, setIdx, row, overridePatch = {}) => {
+  const buildSetPayload = (item, itemIndex, workingSetIdx, row, overridePatch = {}) => {
     const trackIdFallback = item?.trackId || item?.id;
     const track = MASTER_PATHWAYS.find(t => t.id === trackIdFallback);
     const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
     const exerciseLevel = item?.levelData?.level || item?.level || '-';
-    const prevSet = getPreviousSetForExercise(exerciseName, setIdx);
-
     const merged = { ...row, ...overridePatch };
+
+    const isWarmup = merged.setType === 'warmup' || merged.isWarmup === true;
+    const setType = isWarmup ? 'warmup' : 'working';
+    const prevSet = isWarmup ? null : getPreviousSetForExercise(exerciseName, workingSetIdx);
 
     const normalizedReps = normalizeRepsBenchmark(merged.repsOrHold ?? '') ||
       normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '') ||
@@ -306,10 +320,12 @@ export default function ActiveWorkoutView({
     const isCompleted = merged.completed !== undefined ? Boolean(merged.completed) : Boolean(merged.done);
 
     return {
-      id: merged.loggedSetId || row?.loggedSetId || `set-${Date.now()}-${itemIndex}-${setIdx}`,
+      id: merged.loggedSetId || row?.loggedSetId || `set-${Date.now()}-${itemIndex}-${workingSetIdx}`,
       trackId: track?.id || trackIdFallback || 'custom',
       exerciseName,
       level: exerciseLevel,
+      setType,
+      isWarmup,
       repsOrHold: normalizedReps,
       repsNumeric: extractNumericReps(normalizedReps),
       addedWeight: parsedWeight,
@@ -334,6 +350,17 @@ export default function ActiveWorkoutView({
     } else if (wasAlreadyLogged && onUpdateSet) {
       onUpdateSet(payload);
     }
+  };
+
+  const getWorkingSetIndex = (rows, targetIdx) => {
+    let workingIdx = 0;
+    for (let i = 0; i < targetIdx; i++) {
+      const r = rows[i];
+      if (!(r?.setType === 'warmup' || r?.isWarmup === true)) {
+        workingIdx += 1;
+      }
+    }
+    return workingIdx;
   };
 
   const syncRowField = (item, itemIndex, exerciseKey, setIdx, field, value) => {
@@ -369,7 +396,42 @@ export default function ActiveWorkoutView({
     });
 
     if (nextRow.completed || nextRow.done) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+      const workingSetIdx = getWorkingSetIndex(rows, setIdx);
+      const payload = buildSetPayload(item, itemIndex, workingSetIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+    }
+  };
+
+  const handleToggleSetType = (item, itemIndex, exerciseKey, setIdx) => {
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const currentlyWarmup = row.setType === 'warmup' || row.isWarmup === true;
+    const nextIsWarmup = !currentlyWarmup;
+    const nextSetType = nextIsWarmup ? 'warmup' : 'working';
+
+    const nextRow = {
+      ...row,
+      setType: nextSetType,
+      isWarmup: nextIsWarmup
+    };
+
+    setCardRows(prev => {
+      const currentRows = [...(prev[exerciseKey] || [])];
+      if (!currentRows[setIdx]) return prev;
+      currentRows[setIdx] = nextRow;
+      return { ...prev, [exerciseKey]: currentRows };
+    });
+
+    if (nextRow.completed || nextRow.done) {
+      const workingSetIdx = getWorkingSetIndex(rows, setIdx);
+      const payload = buildSetPayload(item, itemIndex, workingSetIdx, nextRow, {
+        setType: nextSetType,
+        isWarmup: nextIsWarmup,
         done: true,
         completed: true
       });
@@ -401,7 +463,8 @@ export default function ActiveWorkoutView({
     });
 
     if (nextRow.completed || nextRow.done) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+      const workingSetIdx = getWorkingSetIndex(rows, setIdx);
+      const payload = buildSetPayload(item, itemIndex, workingSetIdx, nextRow, {
         done: true,
         completed: true
       });
@@ -430,7 +493,8 @@ export default function ActiveWorkoutView({
     });
 
     if (nextRow.completed || nextRow.done) {
-      const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+      const workingSetIdx = getWorkingSetIndex(rows, setIdx);
+      const payload = buildSetPayload(item, itemIndex, workingSetIdx, nextRow, {
         done: true,
         completed: true
       });
@@ -441,7 +505,8 @@ export default function ActiveWorkoutView({
   const handleAddSetRow = (exerciseKey, exerciseName, restDuration) => {
     setCardRows(prev => {
       const rows = [...(prev[exerciseKey] || [])];
-      rows.push(createBlankRow(exerciseName, rows.length, restDuration));
+      const workingCount = rows.filter(r => !(r?.setType === 'warmup' || r?.isWarmup === true)).length;
+      rows.push(createBlankRow(exerciseName, workingCount, restDuration, 'working'));
       return { ...prev, [exerciseKey]: rows };
     });
   };
@@ -570,9 +635,10 @@ export default function ActiveWorkoutView({
       return;
     }
 
-    const materialized = materializeRowForCommit(exerciseName, setIdx, row);
+    const workingSetIdx = getWorkingSetIndex(rows, setIdx);
+    const materialized = materializeRowForCommit(exerciseName, workingSetIdx, row);
     const wasAlreadyLogged = Boolean(row.loggedSetId);
-    const payload = buildSetPayload(item, itemIndex, setIdx, row, {
+    const payload = buildSetPayload(item, itemIndex, workingSetIdx, row, {
       repsOrHold: materialized.repsOrHold,
       addedWeight: materialized.addedWeight,
       done: true,
@@ -608,6 +674,7 @@ export default function ActiveWorkoutView({
     if (!row) return;
 
     const currentlyFailure = Boolean(row.isFailure);
+    const workingSetIdx = getWorkingSetIndex(rows, setIdx);
     let nextRow;
 
     if (currentlyFailure) {
@@ -628,7 +695,7 @@ export default function ActiveWorkoutView({
       });
 
       if (nextRow.completed || nextRow.done) {
-        const payload = buildSetPayload(item, itemIndex, setIdx, nextRow, {
+        const payload = buildSetPayload(item, itemIndex, workingSetIdx, nextRow, {
           done: true,
           completed: true
         });
@@ -639,9 +706,9 @@ export default function ActiveWorkoutView({
         ? Number(row.rpe)
         : (row.previousRpe ?? 7);
 
-      const materialized = materializeRowForCommit(exerciseName, setIdx, row);
+      const materialized = materializeRowForCommit(exerciseName, workingSetIdx, row);
       const wasAlreadyLogged = Boolean(row.loggedSetId);
-      const payload = buildSetPayload(item, itemIndex, setIdx, row, {
+      const payload = buildSetPayload(item, itemIndex, workingSetIdx, row, {
         repsOrHold: materialized.repsOrHold,
         addedWeight: materialized.addedWeight,
         isFailure: true,
@@ -721,21 +788,34 @@ export default function ActiveWorkoutView({
 
     hydratedSets.forEach((s, i) => {
       const key = s.id || `hydrated-${i}`;
-      byId.set(key, { ...s, completed: true });
+      const isWarmup = isWarmupSetRecord(s);
+      byId.set(key, {
+        ...s,
+        setType: isWarmup ? 'warmup' : 'working',
+        isWarmup,
+        completed: true
+      });
     });
 
     plannedItems.forEach((item, itemIdx) => {
       const exerciseKey = getExerciseKey(item, itemIdx);
       const rows = cardRows[exerciseKey] || [];
-      rows.forEach((row, setIdx) => {
+      let workingSetIdx = 0;
+      rows.forEach((row) => {
+        const isWarmup = row?.setType === 'warmup' || row?.isWarmup === true;
         if (row && (row.completed === true || row.done === true)) {
-          const payload = buildSetPayload(item, itemIdx, setIdx, row, {
+          const payload = buildSetPayload(item, itemIdx, workingSetIdx, row, {
+            setType: isWarmup ? 'warmup' : 'working',
+            isWarmup,
             done: true,
             completed: true
           });
           if (!byId.has(payload.id)) {
             byId.set(payload.id, payload);
           }
+        }
+        if (!isWarmup) {
+          workingSetIdx += 1;
         }
       });
     });
@@ -744,6 +824,11 @@ export default function ActiveWorkoutView({
   }, [activeWorkout?.sets, cardRows, plannedItems]);
 
   const completedSetsCount = completedSets.length;
+  const workingSetsCount = useMemo(
+    () => completedSets.filter(s => !isWarmupSetRecord(s)).length,
+    [completedSets]
+  );
+  const countedSetsCount = countWarmupsInVolume ? completedSetsCount : workingSetsCount;
 
   const handleFinish = () => {
     let targetDate;
@@ -772,6 +857,7 @@ export default function ActiveWorkoutView({
 
     const sanitizedWorkout = sanitizeForFirebase({
       ...activeWorkout,
+      includeWarmupsInVolume: countWarmupsInVolume,
       sets: filteredSets
     });
     finishWorkout(targetDate, sanitizedWorkout);
@@ -813,7 +899,7 @@ export default function ActiveWorkoutView({
         ? item.restDuration
         : (item?.defaultRest !== undefined ? item.defaultRest : (activeWorkout?.restDuration || 90));
 
-    const rows = cardRows[exerciseKey] || [createBlankRow(exerciseName, 0, currentRest)];
+    const rows = cardRows[exerciseKey] || [createBlankRow(exerciseName, 0, currentRest, 'working')];
     const isInSuperset = Boolean(item?.supersetGroupId);
     const nextItem = plannedItems[idx + 1];
     const canPairWithNext = idx < plannedItems.length - 1;
@@ -825,6 +911,8 @@ export default function ActiveWorkoutView({
 
     const pinnedCue = (exerciseNotes && exerciseNotes[exerciseName]) || '';
     const isEditingCue = editingCueKey === exerciseKey;
+
+    let runningWorkingSetNumber = 0;
 
     return (
       <div key={exerciseKey} className="space-y-2">
@@ -985,11 +1073,15 @@ export default function ActiveWorkoutView({
               </div>
 
               {rows.map((row, sIdx) => {
-                const prevSet = getPreviousSetForExercise(exerciseName, sIdx);
-                const prevLabel = formatPreviousLabel(prevSet);
-                const normalizedPrevReps = normalizeRepsBenchmark(prevSet?.repsOrHold ?? '');
-                const prevRepsPlaceholder = normalizedPrevReps || '0';
-                const prevWeightPlaceholder = prevSet?.addedWeight ? String(prevSet.addedWeight) : '0';
+                const isWarmup = row?.setType === 'warmup' || row?.isWarmup === true;
+                const workingSetNumber = isWarmup ? null : ++runningWorkingSetNumber;
+                const workingIdxForPrev = isWarmup ? 0 : workingSetNumber - 1;
+
+                const prevSet = isWarmup ? null : getPreviousSetForExercise(exerciseName, workingIdxForPrev);
+                const prevLabel = isWarmup ? 'Warm-up' : formatPreviousLabel(prevSet);
+                const normalizedPrevReps = isWarmup ? '' : normalizeRepsBenchmark(prevSet?.repsOrHold ?? '');
+                const prevRepsPlaceholder = isWarmup ? 'Warm-up' : (normalizedPrevReps || '0');
+                const prevWeightPlaceholder = isWarmup ? '0' : (prevSet?.addedWeight ? String(prevSet.addedWeight) : '0');
                 const drawerKey = `${exerciseKey}-${sIdx}`;
                 const isDrawerOpen = Boolean(expandedDrawers[drawerKey]);
                 const currentRpe = row.rpe ?? 7;
@@ -1000,10 +1092,10 @@ export default function ActiveWorkoutView({
                   repsOrHold: extractNumericReps(row.repsOrHold || prevSet?.repsOrHold || 0),
                   addedWeight: Number(row.addedWeight || prevSet?.addedWeight || 0)
                 };
-                const { isRepsPR, isWeightPR } = checkIsPR
+                const { isRepsPR, isWeightPR } = !isWarmup && checkIsPR
                   ? checkIsPR(exerciseName, candidateSet, historySource)
                   : { isRepsPR: false, isWeightPR: false };
-                const hasPR = isDone && (isRepsPR || isWeightPR);
+                const hasPR = isDone && !isWarmup && (isRepsPR || isWeightPR);
 
                 return (
                   <div key={row.id || sIdx} className="space-y-1.5">
@@ -1011,11 +1103,24 @@ export default function ActiveWorkoutView({
                       className={`grid grid-cols-[44px_1fr_118px_76px_58px_54px_38px] gap-2 items-center px-2 py-1.5 rounded-lg border transition ${
                         isDone
                           ? 'bg-emerald-500/10 border-emerald-500/40'
-                          : 'bg-slate-900/70 border-slate-800/80'
+                          : isWarmup
+                            ? 'bg-amber-500/5 border-amber-500/20'
+                            : 'bg-slate-900/70 border-slate-800/80'
                       }`}
                     >
                       <div className="flex items-center justify-center gap-1">
-                        <span className="text-xs font-bold text-slate-300">{sIdx + 1}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSetType(item, idx, exerciseKey, sIdx)}
+                          className={`min-w-[28px] h-6 px-1.5 rounded-md text-xs font-bold border transition flex items-center justify-center ${
+                            isWarmup
+                              ? 'bg-amber-500/15 text-amber-400 border-amber-500/30 hover:bg-amber-500/25'
+                              : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-amber-500/40 hover:text-amber-300'
+                          }`}
+                          title={isWarmup ? 'Warm-up set (click to switch to working set)' : 'Working set (click to switch to warm-up W)'}
+                        >
+                          {isWarmup ? 'W' : workingSetNumber}
+                        </button>
                         {hasPR && (
                           <span className="text-[10px] text-amber-400" title="Personal Record!">
                             ⭐
@@ -1023,7 +1128,7 @@ export default function ActiveWorkoutView({
                         )}
                       </div>
 
-                      <div className="text-xs text-slate-500 truncate" title={prevLabel}>
+                      <div className={`text-xs truncate ${isWarmup ? 'text-amber-400/70 italic' : 'text-slate-500'}`} title={prevLabel}>
                         {prevLabel}
                       </div>
 
@@ -1226,7 +1331,7 @@ export default function ActiveWorkoutView({
                         {/* Set Note (tied to this specific set) */}
                         <div className="space-y-1">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                            Set Note (Set #{sIdx + 1})
+                            Set Note ({isWarmup ? 'Warm-up W' : `Working Set #${workingSetNumber}`})
                           </span>
                           <input
                             type="text"
@@ -1337,7 +1442,7 @@ export default function ActiveWorkoutView({
     return sections;
   };
 
-  const finishLabel = `Finish & Save Session (${completedSetsCount} ${completedSetsCount === 1 ? 'Set' : 'Sets'})`;
+  const finishLabel = `Finish & Save Session (${countedSetsCount} ${countedSetsCount === 1 ? 'Set' : 'Sets'})`;
 
   return (
     <div className="space-y-6">
@@ -1564,69 +1669,84 @@ export default function ActiveWorkoutView({
                 {hasActiveRoutineItems ? 'Active Routine Checklist' : 'Workout Cart'}
               </div>
               <span className="text-[11px] text-slate-400 mt-1">
-                Inline sets open—log directly with DONE, toggle F for failure, expand ••• for RPE/assistance/set notes, or pin form cues in each header.
+                Inline sets open—tap SET badge for W/working, log with DONE, toggle F for failure, expand ••• for RPE/assistance/set notes, or pin form cues in each header.
               </span>
             </div>
 
-            {plannedItems.length > 0 && (
-              hasActiveRoutineItems ? (
-                !confirmingClearRoutine ? (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmingClearRoutine(true)}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition self-start sm:self-auto"
-                    title="Clear active routine without affecting logged sets or workout cart"
-                  >
-                    Clear Routine
-                  </button>
-                ) : (
-                  <div className="flex items-center gap-2 self-start sm:self-auto">
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setCountWarmupsInVolume(prev => !prev)}
+                className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                  countWarmupsInVolume
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                    : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-amber-300 hover:border-amber-500/30'
+                }`}
+                title="Toggle whether warm-up (W) sets count toward session volume/set totals"
+              >
+                Warm-ups in Volume: {countWarmupsInVolume ? 'ON' : 'OFF'}
+              </button>
+
+              {plannedItems.length > 0 && (
+                hasActiveRoutineItems ? (
+                  !confirmingClearRoutine ? (
                     <button
                       type="button"
-                      onClick={handleConfirmClearRoutine}
+                      onClick={() => setConfirmingClearRoutine(true)}
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition"
+                      title="Clear active routine without affecting logged sets or workout cart"
+                    >
+                      Clear Routine
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleConfirmClearRoutine}
+                        className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-lg border border-rose-500/40 transition flex items-center gap-1.5"
+                      >
+                        <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                        Confirm Clear Routine?
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmingClearRoutine(false)}
+                        className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  )
+                ) : !confirmingClearCart ? (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingClearCart(true)}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition"
+                    title="Clear remaining workout cart without affecting logged sets"
+                  >
+                    Clear Cart
+                  </button>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleConfirmClearCart}
                       className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-lg border border-rose-500/40 transition flex items-center gap-1.5"
                     >
                       <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
-                      Confirm Clear Routine?
+                      Confirm Clear Cart?
                     </button>
                     <button
                       type="button"
-                      onClick={() => setConfirmingClearRoutine(false)}
+                      onClick={() => setConfirmingClearCart(false)}
                       className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition"
                     >
                       Cancel
                     </button>
                   </div>
                 )
-              ) : !confirmingClearCart ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmingClearCart(true)}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-bold rounded-lg border border-slate-700 transition self-start sm:self-auto"
-                  title="Clear remaining workout cart without affecting logged sets"
-                >
-                  Clear Cart
-                </button>
-              ) : (
-                <div className="flex items-center gap-2 self-start sm:self-auto">
-                  <button
-                    type="button"
-                    onClick={handleConfirmClearCart}
-                    className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-lg border border-rose-500/40 transition flex items-center gap-1.5"
-                  >
-                    <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
-                    Confirm Clear Cart?
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmingClearCart(false)}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg border border-slate-700 transition"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )
-            )}
+              )}
+            </div>
           </div>
 
           {plannedItems.length === 0 ? (
