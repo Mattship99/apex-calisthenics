@@ -45,7 +45,8 @@ const STORAGE_KEYS = {
   ACTIVE_TAB: 'apex_active_tab',
   ACTIVE_WORKOUT: 'apex_active_workout',
   DRAFT_WORKOUT: 'apex_draft_workout',
-  SESSION_NOTES: 'apex_session_notes'
+  SESSION_NOTES: 'apex_session_notes',
+  EXERCISE_NOTES: 'apex_exercise_notes'
 };
 
 const DEFAULT_WORKOUT_STATE = {
@@ -67,6 +68,16 @@ const readLocalJson = (key, fallback) => {
     console.warn(`Failed to parse localStorage key "${key}":`, err);
     return fallback;
   }
+};
+
+const normalizeExerciseNotesMap = (raw) => {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  return Object.entries(raw).reduce((acc, [key, value]) => {
+    if (typeof key === 'string' && key.trim() && typeof value === 'string') {
+      acc[key.trim()] = value;
+    }
+    return acc;
+  }, {});
 };
 
 const isCompletedSet = (setItem) => {
@@ -131,9 +142,14 @@ export default function App() {
     return readLocalJson(STORAGE_KEYS.DRAFT_WORKOUT, null);
   });
 
-  // Session notes hydrated from localStorage
+  // Level 2: Ephemeral session notes hydrated from localStorage
   const [sessionNotes, setSessionNotes] = useState(() => {
     return localStorage.getItem(STORAGE_KEYS.SESSION_NOTES) || '';
+  });
+
+  // Level 1: Persistent pinned form cues keyed by exercise name/ID
+  const [exerciseNotes, setExerciseNotes] = useState(() => {
+    return normalizeExerciseNotesMap(readLocalJson(STORAGE_KEYS.EXERCISE_NOTES, {}));
   });
 
   const [workoutHistory, setWorkoutHistory] = useState([]);
@@ -168,7 +184,7 @@ export default function App() {
     localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, activeTab);
   }, [activeTab]);
 
-  // Auto-save activeWorkout, draftWorkout, and sessionNotes to localStorage on every change
+  // Auto-save activeWorkout, draftWorkout, sessionNotes, and Level 1 exerciseNotes to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.ACTIVE_WORKOUT, JSON.stringify(activeWorkout));
@@ -196,6 +212,14 @@ export default function App() {
       console.error('Failed to write sessionNotes to localStorage:', err);
     }
   }, [sessionNotes]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(exerciseNotes));
+    } catch (err) {
+      console.error('Failed to write exerciseNotes to localStorage:', err);
+    }
+  }, [exerciseNotes]);
 
   // Debounced 1.5s backup to users/${user.uid}/activeSession/current whenever session state changes
   useEffect(() => {
@@ -240,7 +264,7 @@ export default function App() {
   useEffect(() => {
     if (!user) return;
 
-    // On initial login/auth load, if localStorage is empty, check users/${user.uid}/activeSession/current
+    // On initial login/auth load, hydrate Level 1 exerciseNotes and (if local is empty) active session
     if (hydratedUserRef.current !== user.uid) {
       hydratedUserRef.current = user.uid;
 
@@ -252,8 +276,27 @@ export default function App() {
         Boolean(draftWorkout?.queuedExercises && draftWorkout.queuedExercises.length > 0);
       const localHasNotes = Boolean(sessionNotes && sessionNotes.trim().length > 0);
 
-      if (!localHasActiveWorkout && !localHasDraftWorkout && !localHasNotes) {
-        (async () => {
+      (async () => {
+        try {
+          const exerciseNotesRef = doc(db, 'users', user.uid, 'metadata', 'exerciseNotes');
+          const notesSnap = await getDoc(exerciseNotesRef);
+          if (notesSnap.exists()) {
+            const cloudNotes = normalizeExerciseNotesMap(notesSnap.data());
+            setExerciseNotes(prev => {
+              const merged = { ...cloudNotes, ...prev };
+              try {
+                localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(merged));
+              } catch (err) {
+                console.error('Failed to cache merged exerciseNotes to localStorage:', err);
+              }
+              return merged;
+            });
+          }
+        } catch (err) {
+          console.error('Failed to hydrate exerciseNotes from Firestore:', err);
+        }
+
+        if (!localHasActiveWorkout && !localHasDraftWorkout && !localHasNotes) {
           try {
             const currentSessionRef = doc(db, 'users', user.uid, 'activeSession', 'current');
             const snap = await getDoc(currentSessionRef);
@@ -282,9 +325,23 @@ export default function App() {
           } catch (err) {
             console.error('Failed to hydrate active session from Firestore:', err);
           }
-        })();
-      }
+        }
+      })();
     }
+
+    // Live sync for Level 1 persistent pinned form cues
+    const exerciseNotesRef = doc(db, 'users', user.uid, 'metadata', 'exerciseNotes');
+    const unsubscribeExerciseNotes = onSnapshot(exerciseNotesRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const cloudNotes = normalizeExerciseNotesMap(docSnap.data());
+        setExerciseNotes(cloudNotes);
+        try {
+          localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(cloudNotes));
+        } catch (err) {
+          console.error('Failed to sync exerciseNotes to localStorage:', err);
+        }
+      }
+    });
 
     // Load History safely with robust timestamp and backdated date handling
     const sessionsRef = collection(db, 'users', user.uid, 'sessions');
@@ -360,6 +417,7 @@ export default function App() {
     });
 
     return () => {
+      unsubscribeExerciseNotes();
       unsubscribeSessions();
       unsubscribeLevels();
       unsubscribePhases();
@@ -368,6 +426,33 @@ export default function App() {
       unsubscribeDraftWorkout();
     };
   }, [user]);
+
+  // Level 1 handler: update local state immediately and persist pinned cue to Firestore
+  const handleUpdateExerciseNote = async (exerciseName, cueText) => {
+    const key = typeof exerciseName === 'string' ? exerciseName.trim() : '';
+    if (!key) return;
+
+    const normalizedCue = typeof cueText === 'string' ? cueText : '';
+
+    setExerciseNotes(prev => {
+      const next = { ...prev, [key]: normalizedCue };
+      try {
+        localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(next));
+      } catch (err) {
+        console.error('Failed to write exerciseNotes to localStorage:', err);
+      }
+      return next;
+    });
+
+    if (user) {
+      try {
+        const exerciseNotesRef = doc(db, 'users', user.uid, 'metadata', 'exerciseNotes');
+        await setDoc(exerciseNotesRef, { [key]: normalizedCue }, { merge: true });
+      } catch (err) {
+        console.error('Failed to sync pinned exercise note to Firestore:', err);
+      }
+    }
+  };
 
   // Handle adding an exercise to the Workout Cart (Draft Workout)
   const handleAddToCart = async (exercise) => {
@@ -1018,6 +1103,7 @@ export default function App() {
       date: new Date().toISOString().split('T')[0]
     };
 
+    // Intentionally leave STORAGE_KEYS.EXERCISE_NOTES and exerciseNotes untouched
     localStorage.removeItem(STORAGE_KEYS.ACTIVE_WORKOUT);
     localStorage.removeItem(STORAGE_KEYS.DRAFT_WORKOUT);
     localStorage.removeItem(STORAGE_KEYS.SESSION_NOTES);
@@ -1302,6 +1388,8 @@ export default function App() {
             toggleActiveLogGroup={toggleActiveLogGroup}
             sessionNotes={sessionNotes}
             setSessionNotes={setSessionNotes}
+            exerciseNotes={exerciseNotes}
+            onUpdateExerciseNote={handleUpdateExerciseNote}
             setEditingSet={setEditingSet}
             removeSet={removeSet}
             setActiveTab={setActiveTab}
