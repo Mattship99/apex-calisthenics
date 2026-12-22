@@ -80,6 +80,7 @@ const normalizeExerciseNotesMap = (raw) => {
   }, {});
 };
 
+// Includes completed warm-up sets (setType === 'warmup' / isWarmup === true) in session set counts
 const isCompletedSet = (setItem) => {
   if (!setItem || typeof setItem !== 'object') return false;
   return setItem.completed === true || setItem.isDone === true;
@@ -351,11 +352,12 @@ export default function App() {
         const workoutDate = data.date || new Date().toISOString().split('T')[0];
         const createdAt = data.createdAt || `${workoutDate}T00:00:00.000Z`;
         const sets = Array.isArray(data.sets) ? data.sets : [];
+        const completedSetsCount = sets.filter(isCompletedSet).length;
         return {
           id: d.id,
           ...data,
           sets,
-          setsCount: typeof data.setsCount === 'number' ? data.setsCount : sets.length,
+          setsCount: typeof data.setsCount === 'number' ? data.setsCount : completedSetsCount,
           date: workoutDate,
           createdAt: createdAt
         };
