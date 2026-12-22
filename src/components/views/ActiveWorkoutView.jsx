@@ -3,7 +3,8 @@ import {
   Timer as TimerIcon, CheckCircle, ChevronRight,
   Play, Pause, RotateCcw, Plus, Minus, Trash2, Award,
   Check, ChevronDown, X, ShieldAlert, Calendar, Clock,
-  MoreHorizontal, Link2, Unlink, Flame, Layers, CheckSquare, ChevronUp
+  MoreHorizontal, Link2, Unlink, Flame, Layers, CheckSquare, ChevronUp,
+  Pin
 } from 'lucide-react';
 import { LADDER_RUNGS, MASTER_PATHWAYS } from '../../data/constants';
 import { checkIsPR } from '../../utils/prCalculator';
@@ -47,6 +48,8 @@ export default function ActiveWorkoutView({
   setLoggingExercise,
   sessionNotes,
   setSessionNotes,
+  exerciseNotes = {},
+  onUpdateExerciseNote,
   removeSet,
   setActiveTab,
   pastWorkouts = [],
@@ -77,6 +80,10 @@ export default function ActiveWorkoutView({
 
   // Track expanded `•••` drawer per row: key `${exerciseKey}-${setIdx}`
   const [expandedDrawers, setExpandedDrawers] = useState({});
+
+  // Track inline Pinned Form Cue editing per exerciseKey
+  const [editingCueKey, setEditingCueKey] = useState(null);
+  const [cueDraft, setCueDraft] = useState('');
 
   // Inline card drafts keyed by exerciseKey -> array of row draft objects
   const [cardRows, setCardRows] = useState({});
@@ -450,6 +457,25 @@ export default function ActiveWorkoutView({
     });
   };
 
+  const startEditingCue = (exerciseKey, currentCue) => {
+    setEditingCueKey(exerciseKey);
+    setCueDraft(currentCue || '');
+  };
+
+  const cancelEditingCue = () => {
+    setEditingCueKey(null);
+    setCueDraft('');
+  };
+
+  const commitExerciseCue = (exerciseName, valueOverride) => {
+    const nextText = (valueOverride !== undefined ? valueOverride : cueDraft).trim();
+    if (onUpdateExerciseNote && exerciseName) {
+      onUpdateExerciseNote(exerciseName, nextText);
+    }
+    setEditingCueKey(null);
+    setCueDraft('');
+  };
+
   const handleToggleSupersetWithNext = (idx) => {
     if (idx >= plannedItems.length - 1) return;
     const current = plannedItems[idx];
@@ -797,6 +823,9 @@ export default function ActiveWorkoutView({
       nextItem?.supersetGroupId &&
       item.supersetGroupId === nextItem.supersetGroupId;
 
+    const pinnedCue = (exerciseNotes && exerciseNotes[exerciseName]) || '';
+    const isEditingCue = editingCueKey === exerciseKey;
+
     return (
       <div key={exerciseKey} className="space-y-2">
         <div
@@ -874,6 +903,72 @@ export default function ActiveWorkoutView({
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
+          </div>
+
+          {/* Pinned Form Cue Banner (Persistent across sessions) */}
+          <div className="px-1">
+            {isEditingCue ? (
+              <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-1.5">
+                <Pin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 shrink-0">
+                  Pinned Cue:
+                </span>
+                <input
+                  type="text"
+                  autoFocus
+                  value={cueDraft}
+                  onChange={(e) => setCueDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      commitExerciseCue(exerciseName, e.currentTarget.value);
+                    } else if (e.key === 'Escape') {
+                      e.preventDefault();
+                      cancelEditingCue();
+                    }
+                  }}
+                  onBlur={(e) => commitExerciseCue(exerciseName, e.currentTarget.value)}
+                  placeholder="Hollow body, depressed scapula..."
+                  className="flex-1 bg-slate-950/90 border border-amber-500/40 focus:border-amber-400 rounded-md px-2 py-1 text-xs text-slate-100 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    commitExerciseCue(exerciseName, cueDraft);
+                  }}
+                  className="p-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition"
+                  title="Save pinned cue"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : pinnedCue ? (
+              <button
+                type="button"
+                onClick={() => startEditingCue(exerciseKey, pinnedCue)}
+                className="w-full text-left flex items-center gap-2 bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/25 rounded-lg px-3 py-1.5 transition group"
+                title="Click to edit pinned form cue"
+              >
+                <Pin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="text-[11px] text-amber-200/95 truncate">
+                  <span className="font-bold text-amber-300">Pinned Cue:</span> {pinnedCue}
+                </span>
+                <span className="ml-auto text-[10px] font-semibold text-amber-400/75 group-hover:text-amber-300 shrink-0">
+                  Edit
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => startEditingCue(exerciseKey, '')}
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-400/80 hover:text-amber-300 px-1 py-0.5 transition"
+                title="Add a permanent form cue for this exercise"
+              >
+                <Pin className="w-3 h-3" />
+                <span>+ Add pinned form cue</span>
+              </button>
+            )}
           </div>
 
           {/* Open Inline Set Table */}
@@ -1128,13 +1223,16 @@ export default function ActiveWorkoutView({
                           </div>
                         )}
 
-                        {/* Set Notes */}
-                        <div>
+                        {/* Set Note (tied to this specific set) */}
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                            Set Note (Set #{sIdx + 1})
+                          </span>
                           <input
                             type="text"
                             value={row.notes}
                             onChange={(e) => syncRowField(item, idx, exerciseKey, sIdx, 'notes', e.target.value)}
-                            placeholder="Set notes (cues, elbow/wrist feedback, tempo)..."
+                            placeholder="Set note (cues, elbow/wrist feedback, tempo)..."
                             className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none"
                           />
                         </div>
@@ -1466,7 +1564,7 @@ export default function ActiveWorkoutView({
                 {hasActiveRoutineItems ? 'Active Routine Checklist' : 'Workout Cart'}
               </div>
               <span className="text-[11px] text-slate-400 mt-1">
-                Inline sets open—log directly with DONE, toggle F for failure, expand ••• for RPE/assistance/notes, or link supersets.
+                Inline sets open—log directly with DONE, toggle F for failure, expand ••• for RPE/assistance/set notes, or pin form cues in each header.
               </span>
             </div>
 
@@ -1552,14 +1650,24 @@ export default function ActiveWorkoutView({
         </div>
       )}
 
+      {/* Session Note (Ephemeral, saved with finished workout) */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-        <input
-          type="text"
-          placeholder="Add session notes (e.g. felt great on scapular pulls, wrist slightly tight)..."
-          value={sessionNotes ?? ''}
-          onChange={(e) => setSessionNotes && setSessionNotes(e.target.value)}
-          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
-        />
+        <div className="space-y-1.5">
+          <label
+            htmlFor="session-note-input"
+            className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block"
+          >
+            Session Note (Ephemeral — Saved With This Workout)
+          </label>
+          <input
+            id="session-note-input"
+            type="text"
+            placeholder="Add session notes (e.g. felt great on scapular pulls, wrist slightly tight)..."
+            value={sessionNotes ?? ''}
+            onChange={(e) => setSessionNotes && setSessionNotes(e.target.value)}
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
 
         <button
           type="button"
