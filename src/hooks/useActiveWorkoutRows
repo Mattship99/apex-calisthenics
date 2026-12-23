@@ -1,0 +1,594 @@
+import { useState, useEffect, useMemo } from 'react';
+import { MASTER_PATHWAYS } from '../data/constants';
+import { BAND_RESISTANCE_RANGES } from '../components/views/activeWorkout/InlineSetRow';
+import {
+  isWarmupSetRecord,
+  filterCompletedSets,
+  normalizeRepsBenchmark,
+  extractNumericReps,
+  getPreviousSetForExercise,
+  getSetTypeIndex,
+  getExerciseKey,
+  shouldStartSupersetTimer
+} from '../utils/workoutHistoryHelpers';
+
+const normalizeAssistanceFromLogged = (logged) => {
+  const hasAssistance = Boolean(
+    logged?.isAssisted ||
+    logged?.assistanceType ||
+    (logged?.bandAssistance && logged.bandAssistance !== 'None')
+  );
+  if (!hasAssistance) {
+    return {
+      isAssisted: false,
+      assistanceType: 'Band',
+      assistanceDetails: BAND_RESISTANCE_RANGES[0]
+    };
+  }
+  const type = logged?.assistanceType === 'Machine' ? 'Machine' : 'Band';
+  const details =
+    logged?.assistanceDetails ??
+    (type === 'Machine' ? '' : (logged?.bandAssistance || BAND_RESISTANCE_RANGES[0]));
+  return {
+    isAssisted: true,
+    assistanceType: type,
+    assistanceDetails: details
+  };
+};
+
+export function useActiveWorkoutRows({
+  activeWorkout,
+  plannedItems,
+  historySource,
+  commitInlineSet,
+  uncommitInlineSet,
+  onUpdateSet,
+  startTimer
+}) {
+  // Inline card drafts keyed by exerciseKey -> array of row draft objects
+  const [cardRows, setCardRows] = useState({});
+
+  const createBlankRow = (exerciseName, setIdx, fallbackRest, setType = 'working') => {
+    const isWarmup = setType === 'warmup';
+    const prev = getPreviousSetForExercise(historySource, exerciseName, setIdx, isWarmup);
+    const prevAssist = normalizeAssistanceFromLogged(prev);
+    const initialRpe = prev?.rpe !== undefined && prev?.rpe !== null ? Number(prev.rpe) : 7;
+    return {
+      id: `draft-${Date.now()}-${setIdx}-${Math.random().toString(36).slice(2, 7)}`,
+      loggedSetId: null,
+      setType: isWarmup ? 'warmup' : 'working',
+      isWarmup,
+      repsOrHold: '',
+      addedWeight: '',
+      isFailure: false,
+      previousRpe: initialRpe === 10 ? 7 : initialRpe,
+      done: false,
+      completed: false,
+      isAssisted: prevAssist.isAssisted,
+      assistanceType: prevAssist.assistanceType,
+      assistanceDetails: prevAssist.assistanceDetails,
+      formRating: prev?.formRating || 'Clean',
+      rpe: initialRpe,
+      notes: '',
+      restDuration: fallbackRest
+    };
+  };
+
+  // Sync draft rows when plannedItems changes (adding a blank row if none exist)
+  useEffect(() => {
+    setCardRows(prev => {
+      const next = { ...prev };
+      plannedItems.forEach((item, idx) => {
+        const key = getExerciseKey(item, idx);
+        const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+        const defaultRest = item?.restDuration ?? item?.defaultRest ?? activeWorkout?.restDuration ?? 90;
+
+        if (!next[key] || next[key].length === 0) {
+          const existingLoggedForExercise = (activeWorkout?.sets || []).filter(
+            s => s && s.exerciseName === exerciseName && (s.completed === true || s.isDone === true || s.done === true)
+          );
+          if (existingLoggedForExercise.length > 0) {
+            next[key] = existingLoggedForExercise.map((logged, lIdx) => {
+              const assist = normalizeAssistanceFromLogged(logged);
+              const loggedRpe = logged.rpe !== undefined && logged.rpe !== null ? Number(logged.rpe) : 7;
+              const isFail = Boolean(logged.isFailure);
+              const isWarmup = isWarmupSetRecord(logged);
+              return {
+                id: logged.id || `logged-${lIdx}`,
+                loggedSetId: logged.id,
+                setType: isWarmup ? 'warmup' : 'working',
+                isWarmup,
+                repsOrHold: normalizeRepsBenchmark(logged.repsOrHold ?? ''),
+                addedWeight: logged.addedWeight ? String(logged.addedWeight) : '',
+                isFailure: isFail,
+                previousRpe: isFail ? 7 : (loggedRpe === 10 ? 7 : loggedRpe),
+                done: true,
+                completed: true,
+                isAssisted: assist.isAssisted,
+                assistanceType: assist.assistanceType,
+                assistanceDetails: assist.assistanceDetails,
+                formRating: logged.formRating || 'Clean',
+                rpe: loggedRpe,
+                notes: logged.notes || '',
+                restDuration: defaultRest
+              };
+            });
+          } else {
+            next[key] = [createBlankRow(exerciseName, 0, defaultRest, 'working')];
+          }
+        }
+      });
+      return next;
+    });
+  }, [plannedItems.length]);
+
+  const materializeRowForCommit = (exerciseName, setTypeIdx, row, isWarmup) => {
+    const currentReps = normalizeRepsBenchmark(row?.repsOrHold ?? '');
+    if (currentReps.length > 0) {
+      return {
+        repsOrHold: currentReps,
+        addedWeight: row?.addedWeight ?? ''
+      };
+    }
+
+    const prevSet = getPreviousSetForExercise(historySource, exerciseName, setTypeIdx, isWarmup);
+    const prevReps = normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '');
+    const materializedReps = prevReps || (isWarmup ? '1' : '0');
+
+    const currentWeight = String(row?.addedWeight ?? '').trim();
+    const prevWeight = prevSet?.addedWeight ?? prevSet?.weight;
+    const materializedWeight = currentWeight.length > 0
+      ? row.addedWeight
+      : (prevWeight !== undefined && prevWeight !== null && Number(prevWeight) > 0 ? String(prevWeight) : '');
+
+    return {
+      repsOrHold: materializedReps,
+      addedWeight: materializedWeight
+    };
+  };
+
+  const buildSetPayload = (item, itemIndex, setTypeIdx, row, overridePatch = {}) => {
+    const trackIdFallback = item?.trackId || item?.id;
+    const track = MASTER_PATHWAYS.find(t => t.id === trackIdFallback);
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+    const exerciseLevel = item?.levelData?.level || item?.level || '-';
+    const merged = { ...row, ...overridePatch };
+
+    const isWarmup = isWarmupSetRecord(merged);
+    const setType = isWarmup ? 'warmup' : 'working';
+    const prevSet = getPreviousSetForExercise(historySource, exerciseName, setTypeIdx, isWarmup);
+
+    const normalizedReps = normalizeRepsBenchmark(merged.repsOrHold ?? '') ||
+      normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '') ||
+      (isWarmup ? '1' : '0');
+
+    const parsedWeight = merged.addedWeight !== ''
+      ? (Number(merged.addedWeight) || 0)
+      : (Number(prevSet?.addedWeight ?? prevSet?.weight ?? 0) || 0);
+
+    const isAssisted = Boolean(merged.isAssisted);
+    const assistanceType = isAssisted ? (merged.assistanceType || 'Band') : null;
+    const assistanceDetails = isAssisted
+      ? (assistanceType === 'Machine'
+        ? (Number(merged.assistanceDetails) || 0)
+        : (merged.assistanceDetails || BAND_RESISTANCE_RANGES[0]))
+      : null;
+
+    const rpeValue = merged.rpe !== undefined && merged.rpe !== null ? Number(merged.rpe) : 7;
+    const isCompleted = merged.completed !== undefined ? Boolean(merged.completed) : Boolean(merged.done);
+
+    return {
+      id: merged.loggedSetId || row?.loggedSetId || `set-${Date.now()}-${itemIndex}-${setTypeIdx}`,
+      trackId: track?.id || trackIdFallback || 'custom',
+      exerciseName,
+      level: exerciseLevel,
+      setType,
+      isWarmup,
+      repsOrHold: normalizedReps,
+      repsNumeric: extractNumericReps(normalizedReps),
+      addedWeight: parsedWeight,
+      isFailure: Boolean(merged.isFailure),
+      done: isCompleted,
+      completed: isCompleted,
+      isDone: isCompleted,
+      isAssisted,
+      assistanceType,
+      assistanceDetails,
+      bandAssistance: isAssisted && assistanceType === 'Band' ? String(assistanceDetails) : 'None',
+      formRating: merged.formRating || 'Clean',
+      rpe: rpeValue,
+      notes: merged.notes || '',
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+  };
+
+  const upsertLoggedSet = (payload, wasAlreadyLogged) => {
+    if (commitInlineSet) {
+      commitInlineSet(payload);
+    } else if (wasAlreadyLogged && onUpdateSet) {
+      onUpdateSet(payload);
+    }
+  };
+
+  const syncRowField = (item, itemIndex, exerciseKey, setIdx, field, value) => {
+    const rows = cardRows[exerciseKey] || [];
+    const currentRow = rows[setIdx];
+    if (!currentRow) return;
+
+    let nextRow;
+    if (field === 'rpe') {
+      const numericRpe = Number(value);
+      nextRow = {
+        ...currentRow,
+        rpe: numericRpe,
+        isFailure: false,
+        previousRpe: numericRpe === 10
+          ? (currentRow.previousRpe ?? 7)
+          : numericRpe
+      };
+    } else if (field === 'repsOrHold') {
+      nextRow = {
+        ...currentRow,
+        repsOrHold: normalizeRepsBenchmark(value)
+      };
+    } else {
+      nextRow = { ...currentRow, [field]: value };
+    }
+
+    setCardRows(prev => {
+      const nextRows = [...(prev[exerciseKey] || [])];
+      if (!nextRows[setIdx]) return prev;
+      nextRows[setIdx] = nextRow;
+      return { ...prev, [exerciseKey]: nextRows };
+    });
+
+    if (nextRow.completed || nextRow.done) {
+      const isWarmup = isWarmupSetRecord(nextRow);
+      const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
+      const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+    }
+  };
+
+  const handleToggleSetType = (item, itemIndex, exerciseKey, setIdx) => {
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const currentlyWarmup = isWarmupSetRecord(row);
+    const nextIsWarmup = !currentlyWarmup;
+    const nextSetType = nextIsWarmup ? 'warmup' : 'working';
+
+    const restoredRpe = nextIsWarmup && row.isFailure
+      ? (row.previousRpe !== undefined && row.previousRpe !== null && Number(row.previousRpe) !== 10
+        ? Number(row.previousRpe)
+        : 5)
+      : row.rpe;
+
+    const nextRow = {
+      ...row,
+      setType: nextSetType,
+      isWarmup: nextIsWarmup,
+      isFailure: nextIsWarmup ? false : row.isFailure,
+      rpe: restoredRpe
+    };
+
+    setCardRows(prev => {
+      const currentRows = [...(prev[exerciseKey] || [])];
+      if (!currentRows[setIdx]) return prev;
+      currentRows[setIdx] = nextRow;
+      return { ...prev, [exerciseKey]: currentRows };
+    });
+
+    const isAlreadyCompleted = Boolean(
+      nextRow.completed ||
+      nextRow.done ||
+      activeWorkout?.sets?.some(s => s?.id === nextRow.loggedSetId)
+    );
+    if (isAlreadyCompleted) {
+      const setTypeIdx = getSetTypeIndex(rows, setIdx, nextIsWarmup);
+      const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
+        setType: nextSetType,
+        isWarmup: nextIsWarmup,
+        isFailure: nextRow.isFailure,
+        rpe: nextRow.rpe,
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+    }
+  };
+
+  const handleToggleAssisted = (item, itemIndex, exerciseKey, setIdx) => {
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const nextAssisted = !row.isAssisted;
+    const nextType = row.assistanceType || 'Band';
+    const nextDetails = row.assistanceDetails || (nextType === 'Machine' ? '' : BAND_RESISTANCE_RANGES[0]);
+
+    const nextRow = {
+      ...row,
+      isAssisted: nextAssisted,
+      assistanceType: nextType,
+      assistanceDetails: nextDetails
+    };
+
+    setCardRows(prev => {
+      const currentRows = [...(prev[exerciseKey] || [])];
+      if (!currentRows[setIdx]) return prev;
+      currentRows[setIdx] = nextRow;
+      return { ...prev, [exerciseKey]: currentRows };
+    });
+
+    if (nextRow.completed || nextRow.done) {
+      const isWarmup = isWarmupSetRecord(nextRow);
+      const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
+      const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+    }
+  };
+
+  const handleChangeAssistanceType = (item, itemIndex, exerciseKey, setIdx, nextType) => {
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const nextDetails = nextType === 'Machine' ? '' : BAND_RESISTANCE_RANGES[0];
+    const nextRow = {
+      ...row,
+      isAssisted: true,
+      assistanceType: nextType,
+      assistanceDetails: nextDetails
+    };
+
+    setCardRows(prev => {
+      const currentRows = [...(prev[exerciseKey] || [])];
+      if (!currentRows[setIdx]) return prev;
+      currentRows[setIdx] = nextRow;
+      return { ...prev, [exerciseKey]: currentRows };
+    });
+
+    if (nextRow.completed || nextRow.done) {
+      const isWarmup = isWarmupSetRecord(nextRow);
+      const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
+      const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
+        done: true,
+        completed: true
+      });
+      upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+    }
+  };
+
+  const handleAddSetRow = (exerciseKey, exerciseName, restDuration) => {
+    setCardRows(prev => {
+      const rows = [...(prev[exerciseKey] || [])];
+      const workingCount = rows.filter(r => !isWarmupSetRecord(r)).length;
+      rows.push(createBlankRow(exerciseName, workingCount, restDuration, 'working'));
+      return { ...prev, [exerciseKey]: rows };
+    });
+  };
+
+  const handleToggleDone = (item, itemIndex, setIdx) => {
+    const exerciseKey = getExerciseKey(item, itemIndex);
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+    const restDuration = item?.restDuration ?? item?.defaultRest ?? activeWorkout?.restDuration ?? 90;
+
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const isCurrentlyDone = Boolean(row.completed ?? row.done);
+    const nextDone = !isCurrentlyDone;
+
+    if (!nextDone) {
+      const targetId = row.loggedSetId || row.id;
+      setCardRows(prev => {
+        const currentRows = [...(prev[exerciseKey] || [])];
+        if (!currentRows[setIdx]) return prev;
+        currentRows[setIdx] = {
+          ...currentRows[setIdx],
+          done: false,
+          completed: false,
+          loggedSetId: null
+        };
+        return { ...prev, [exerciseKey]: currentRows };
+      });
+
+      if (targetId && uncommitInlineSet) {
+        uncommitInlineSet(targetId);
+      }
+      return;
+    }
+
+    const isWarmup = isWarmupSetRecord(row);
+    const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
+    const materialized = materializeRowForCommit(exerciseName, setTypeIdx, row, isWarmup);
+    const wasAlreadyLogged = Boolean(row.loggedSetId);
+    const payload = buildSetPayload(item, itemIndex, setTypeIdx, row, {
+      setType: isWarmup ? 'warmup' : 'working',
+      isWarmup,
+      repsOrHold: materialized.repsOrHold,
+      addedWeight: materialized.addedWeight,
+      done: true,
+      completed: true
+    });
+
+    setCardRows(prev => {
+      const currentRows = [...(prev[exerciseKey] || [])];
+      if (!currentRows[setIdx]) return prev;
+      currentRows[setIdx] = {
+        ...currentRows[setIdx],
+        repsOrHold: materialized.repsOrHold,
+        addedWeight: materialized.addedWeight,
+        done: true,
+        completed: true,
+        loggedSetId: payload.id
+      };
+      return { ...prev, [exerciseKey]: currentRows };
+    });
+
+    upsertLoggedSet(payload, wasAlreadyLogged);
+
+    if (
+      startTimer &&
+      shouldStartSupersetTimer(plannedItems, cardRows, itemIndex, setIdx, { [`${exerciseKey}-${setIdx}`]: true })
+    ) {
+      startTimer(restDuration);
+    }
+  };
+
+  const handleToggleFailure = (item, itemIndex, setIdx) => {
+    const exerciseKey = getExerciseKey(item, itemIndex);
+    const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
+    const rows = cardRows[exerciseKey] || [];
+    const row = rows[setIdx];
+    if (!row) return;
+
+    const currentlyFailure = Boolean(row.isFailure);
+    let nextRow;
+
+    if (currentlyFailure) {
+      const isWarmup = isWarmupSetRecord(row);
+      const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
+      const restoredRpe = row.previousRpe !== undefined && row.previousRpe !== null && Number(row.previousRpe) !== 10
+        ? Number(row.previousRpe)
+        : 7;
+      nextRow = {
+        ...row,
+        isFailure: false,
+        rpe: restoredRpe
+      };
+
+      setCardRows(prev => {
+        const currentRows = [...(prev[exerciseKey] || [])];
+        if (!currentRows[setIdx]) return prev;
+        currentRows[setIdx] = nextRow;
+        return { ...prev, [exerciseKey]: currentRows };
+      });
+
+      if (nextRow.completed || nextRow.done) {
+        const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
+          done: true,
+          completed: true
+        });
+        upsertLoggedSet(payload, Boolean(nextRow.loggedSetId));
+      }
+    } else {
+      const setTypeIdx = getSetTypeIndex(rows, setIdx, false);
+      const priorRpe = row.rpe !== undefined && row.rpe !== null && Number(row.rpe) !== 10
+        ? Number(row.rpe)
+        : (row.previousRpe ?? 7);
+
+      const materialized = materializeRowForCommit(exerciseName, setTypeIdx, row, false);
+      const wasAlreadyLogged = Boolean(row.loggedSetId);
+      const payload = buildSetPayload(item, itemIndex, setTypeIdx, row, {
+        setType: 'working',
+        isWarmup: false,
+        repsOrHold: materialized.repsOrHold,
+        addedWeight: materialized.addedWeight,
+        isFailure: true,
+        previousRpe: priorRpe,
+        rpe: 10,
+        done: true,
+        completed: true
+      });
+
+      nextRow = {
+        ...row,
+        setType: 'working',
+        isWarmup: false,
+        repsOrHold: materialized.repsOrHold,
+        addedWeight: materialized.addedWeight,
+        isFailure: true,
+        previousRpe: priorRpe,
+        rpe: 10,
+        done: true,
+        completed: true,
+        loggedSetId: payload.id
+      };
+
+      setCardRows(prev => {
+        const currentRows = [...(prev[exerciseKey] || [])];
+        if (!currentRows[setIdx]) return prev;
+        currentRows[setIdx] = nextRow;
+        return { ...prev, [exerciseKey]: currentRows };
+      });
+
+      upsertLoggedSet(payload, wasAlreadyLogged);
+    }
+  };
+
+  // Single source of truth for display: activeWorkout.sets (completed !== false) + optimistic inline-completed rows
+  const completedSets = useMemo(() => {
+    const rawSets = Array.isArray(activeWorkout?.sets) ? activeWorkout.sets : [];
+    const hydratedSets = filterCompletedSets(rawSets);
+    const byId = new Map();
+
+    hydratedSets.forEach((s, i) => {
+      const key = s.id || `hydrated-${i}`;
+      const isWarmup = isWarmupSetRecord(s);
+      byId.set(key, {
+        ...s,
+        setType: isWarmup ? 'warmup' : 'working',
+        isWarmup,
+        completed: true
+      });
+    });
+
+    plannedItems.forEach((item, itemIdx) => {
+      const exerciseKey = getExerciseKey(item, itemIdx);
+      const rows = cardRows[exerciseKey] || [];
+      let workingSetIdx = 0;
+      let warmupSetIdx = 0;
+      rows.forEach((row) => {
+        const isWarmup = isWarmupSetRecord(row);
+        const setTypeIdx = isWarmup ? warmupSetIdx : workingSetIdx;
+        if (row && (row.completed === true || row.done === true)) {
+          const payload = buildSetPayload(item, itemIdx, setTypeIdx, row, {
+            setType: isWarmup ? 'warmup' : 'working',
+            isWarmup,
+            done: true,
+            completed: true
+          });
+          if (!byId.has(payload.id)) {
+            byId.set(payload.id, payload);
+          }
+        }
+        if (isWarmup) {
+          warmupSetIdx += 1;
+        } else {
+          workingSetIdx += 1;
+        }
+      });
+    });
+
+    return Array.from(byId.values());
+  }, [activeWorkout?.sets, cardRows, plannedItems]);
+
+  const completedSetsCount = completedSets.length;
+
+  return {
+    cardRows,
+    createBlankRow,
+    materializeRowForCommit,
+    buildSetPayload,
+    upsertLoggedSet,
+    syncRowField,
+    handleToggleSetType,
+    handleToggleAssisted,
+    handleChangeAssistanceType,
+    handleAddSetRow,
+    handleToggleDone,
+    handleToggleFailure,
+    completedSets,
+    completedSetsCount
+  };
+}
