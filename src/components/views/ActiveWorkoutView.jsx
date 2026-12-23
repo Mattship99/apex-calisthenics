@@ -24,7 +24,7 @@ import {
   formatFriendlyTime,
   formatSecondsToMSS,
   sanitizeForFirebase
-} from '../../utils/workoutHistoryHelpers';
+} from '../../../utils/workoutHistoryHelpers';
 
 export default function ActiveWorkoutView({
   activeWorkout,
