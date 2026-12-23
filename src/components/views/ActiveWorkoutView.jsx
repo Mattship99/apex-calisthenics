@@ -8,6 +8,23 @@ import {
 import { LADDER_RUNGS, MASTER_PATHWAYS } from '../../data/constants';
 import { BAND_RESISTANCE_RANGES } from './activeWorkout/InlineSetRow';
 import ExerciseCartCard from './activeWorkout/ExerciseCartCard';
+import {
+  isWarmupSetRecord,
+  isCompletedSet,
+  filterCompletedSets,
+  normalizeRepsBenchmark,
+  extractNumericReps,
+  getPreviousSetForExercise,
+  formatPreviousLabel,
+  getSetTypeIndex,
+  getExerciseKey,
+  getSupersetGroupIndices,
+  shouldStartSupersetTimer,
+  formatFriendlyDate,
+  formatFriendlyTime,
+  formatSecondsToMSS,
+  sanitizeForFirebase
+} from '../../utils/workoutHistoryHelpers';
 
 export default function ActiveWorkoutView({
   activeWorkout,
@@ -104,58 +121,6 @@ export default function ActiveWorkoutView({
     };
   });
 
-  const isWarmupSetRecord = (s) => Boolean(s?.setType === 'warmup' || s?.isWarmup === true);
-
-  const normalizeRepsBenchmark = (rawValue) => {
-    if (rawValue === null || rawValue === undefined) return '';
-    const cleaned = String(rawValue)
-      .trim()
-      .replace(/\s+/g, ' ')
-      .replace(/\b(reps?|seconds?|secs?|attempts?)\s+(reps?|seconds?|secs?|attempts?)\b/gi, '$1');
-    return cleaned;
-  };
-
-  const extractNumericReps = (value) => {
-    if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
-    const match = String(value ?? '').match(/-?\d+(\.\d+)?/);
-    return match ? Number(match[0]) : 0;
-  };
-
-  const getPreviousSetForExercise = (exerciseName, setIdx = 0, isWarmup = false) => {
-    if (!exerciseName || !Array.isArray(historySource)) return null;
-    const matches = [];
-
-    for (const session of historySource) {
-      const sets = session?.sets || [];
-      for (const s of sets) {
-        if (s?.exerciseName === exerciseName && isWarmupSetRecord(s) === isWarmup) {
-          matches.push(s);
-        }
-      }
-    }
-
-    if (matches.length === 0) return null;
-    return matches[Math.min(setIdx, matches.length - 1)] || matches[matches.length - 1];
-  };
-
-  const formatPreviousLabel = (prevSet, isWarmup = false) => {
-    if (!prevSet) return isWarmup ? 'Warm-up' : '—';
-    const reps = normalizeRepsBenchmark(prevSet.repsOrHold ?? prevSet.reps ?? '');
-    const weight = Number(prevSet.addedWeight ?? prevSet.weight ?? 0);
-    if (!reps && !weight) return isWarmup ? 'Warm-up' : '—';
-    const hasUnitWord = /\b(attempt|attempts|rep|reps|sec|secs|second|seconds|hold|holds)\b/i.test(reps);
-    const repsText = reps ? (hasUnitWord ? reps : `${reps} reps`) : '';
-    if (weight > 0) {
-      return repsText ? `${repsText} × +${weight}` : `+${weight}`;
-    }
-    return repsText || (isWarmup ? 'Warm-up' : '—');
-  };
-
-  const getExerciseKey = (item, idx) => {
-    const baseName = item?.levelData?.name || item?.name || 'exercise';
-    return item?.cartId || `${item?.trackId || item?.id || baseName}-${idx}`;
-  };
-
   const normalizeAssistanceFromLogged = (logged) => {
     const hasAssistance = Boolean(
       logged?.isAssisted ||
@@ -182,7 +147,7 @@ export default function ActiveWorkoutView({
 
   const createBlankRow = (exerciseName, setIdx, fallbackRest, setType = 'working') => {
     const isWarmup = setType === 'warmup';
-    const prev = getPreviousSetForExercise(exerciseName, setIdx, isWarmup);
+    const prev = getPreviousSetForExercise(historySource, exerciseName, setIdx, isWarmup);
     const prevAssist = normalizeAssistanceFromLogged(prev);
     const initialRpe = prev?.rpe !== undefined && prev?.rpe !== null ? Number(prev.rpe) : 7;
     return {
@@ -254,17 +219,6 @@ export default function ActiveWorkoutView({
     });
   }, [plannedItems.length]);
 
-  const getSetTypeIndex = (rows, targetIdx, isWarmup) => {
-    let count = 0;
-    for (let i = 0; i < targetIdx; i++) {
-      const r = rows[i];
-      if (Boolean(r?.setType === 'warmup' || r?.isWarmup === true) === isWarmup) {
-        count += 1;
-      }
-    }
-    return count;
-  };
-
   const materializeRowForCommit = (exerciseName, setTypeIdx, row, isWarmup) => {
     const currentReps = normalizeRepsBenchmark(row?.repsOrHold ?? '');
     if (currentReps.length > 0) {
@@ -274,7 +228,7 @@ export default function ActiveWorkoutView({
       };
     }
 
-    const prevSet = getPreviousSetForExercise(exerciseName, setTypeIdx, isWarmup);
+    const prevSet = getPreviousSetForExercise(historySource, exerciseName, setTypeIdx, isWarmup);
     const prevReps = normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '');
     const materializedReps = prevReps || (isWarmup ? '1' : '0');
 
@@ -297,9 +251,9 @@ export default function ActiveWorkoutView({
     const exerciseLevel = item?.levelData?.level || item?.level || '-';
     const merged = { ...row, ...overridePatch };
 
-    const isWarmup = merged.setType === 'warmup' || merged.isWarmup === true;
+    const isWarmup = isWarmupSetRecord(merged);
     const setType = isWarmup ? 'warmup' : 'working';
-    const prevSet = getPreviousSetForExercise(exerciseName, setTypeIdx, isWarmup);
+    const prevSet = getPreviousSetForExercise(historySource, exerciseName, setTypeIdx, isWarmup);
 
     const normalizedReps = normalizeRepsBenchmark(merged.repsOrHold ?? '') ||
       normalizeRepsBenchmark(prevSet?.repsOrHold ?? prevSet?.reps ?? '') ||
@@ -386,7 +340,7 @@ export default function ActiveWorkoutView({
     });
 
     if (nextRow.completed || nextRow.done) {
-      const isWarmup = nextRow.setType === 'warmup' || nextRow.isWarmup === true;
+      const isWarmup = isWarmupSetRecord(nextRow);
       const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
       const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
         done: true,
@@ -401,7 +355,7 @@ export default function ActiveWorkoutView({
     const row = rows[setIdx];
     if (!row) return;
 
-    const currentlyWarmup = row.setType === 'warmup' || row.isWarmup === true;
+    const currentlyWarmup = isWarmupSetRecord(row);
     const nextIsWarmup = !currentlyWarmup;
     const nextSetType = nextIsWarmup ? 'warmup' : 'working';
 
@@ -465,7 +419,7 @@ export default function ActiveWorkoutView({
     });
 
     if (nextRow.completed || nextRow.done) {
-      const isWarmup = nextRow.setType === 'warmup' || nextRow.isWarmup === true;
+      const isWarmup = isWarmupSetRecord(nextRow);
       const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
       const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
         done: true,
@@ -496,7 +450,7 @@ export default function ActiveWorkoutView({
     });
 
     if (nextRow.completed || nextRow.done) {
-      const isWarmup = nextRow.setType === 'warmup' || nextRow.isWarmup === true;
+      const isWarmup = isWarmupSetRecord(nextRow);
       const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
       const payload = buildSetPayload(item, itemIndex, setTypeIdx, nextRow, {
         done: true,
@@ -509,7 +463,7 @@ export default function ActiveWorkoutView({
   const handleAddSetRow = (exerciseKey, exerciseName, restDuration) => {
     setCardRows(prev => {
       const rows = [...(prev[exerciseKey] || [])];
-      const workingCount = rows.filter(r => !(r?.setType === 'warmup' || r?.isWarmup === true)).length;
+      const workingCount = rows.filter(r => !isWarmupSetRecord(r)).length;
       rows.push(createBlankRow(exerciseName, workingCount, restDuration, 'working'));
       return { ...prev, [exerciseKey]: rows };
     });
@@ -578,35 +532,6 @@ export default function ActiveWorkoutView({
     });
   };
 
-  const shouldStartSupersetTimer = (itemIndex, setIdx, completedOverrides = {}) => {
-    const item = plannedItems[itemIndex];
-    const groupId = item?.supersetGroupId;
-    if (!groupId) return true;
-
-    const groupIndices = plannedItems
-      .map((it, i) => (it.supersetGroupId === groupId ? i : -1))
-      .filter(i => i !== -1);
-
-    const lastIndexInGroup = groupIndices[groupIndices.length - 1];
-    if (itemIndex !== lastIndexInGroup) {
-      return false;
-    }
-
-    const earlierComplete = groupIndices.slice(0, -1).every(gIdx => {
-      const gItem = plannedItems[gIdx];
-      const gKey = getExerciseKey(gItem, gIdx);
-      const gRows = cardRows[gKey] || [];
-      const completedCount = gRows.filter((r, rIdx) => {
-        const overrideKey = `${gKey}-${rIdx}`;
-        if (overrideKey in completedOverrides) return completedOverrides[overrideKey];
-        return Boolean(r.completed ?? r.done);
-      }).length;
-      return completedCount > setIdx;
-    });
-
-    return earlierComplete;
-  };
-
   const handleToggleDone = (item, itemIndex, setIdx) => {
     const exerciseKey = getExerciseKey(item, itemIndex);
     const exerciseName = item?.levelData?.name || item?.name || 'Unknown Exercise';
@@ -639,7 +564,7 @@ export default function ActiveWorkoutView({
       return;
     }
 
-    const isWarmup = row.setType === 'warmup' || row.isWarmup === true;
+    const isWarmup = isWarmupSetRecord(row);
     const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
     const materialized = materializeRowForCommit(exerciseName, setTypeIdx, row, isWarmup);
     const wasAlreadyLogged = Boolean(row.loggedSetId);
@@ -668,7 +593,10 @@ export default function ActiveWorkoutView({
 
     upsertLoggedSet(payload, wasAlreadyLogged);
 
-    if (startTimer && shouldStartSupersetTimer(itemIndex, setIdx, { [`${exerciseKey}-${setIdx}`]: true })) {
+    if (
+      startTimer &&
+      shouldStartSupersetTimer(plannedItems, cardRows, itemIndex, setIdx, { [`${exerciseKey}-${setIdx}`]: true })
+    ) {
       startTimer(restDuration);
     }
   };
@@ -684,7 +612,7 @@ export default function ActiveWorkoutView({
     let nextRow;
 
     if (currentlyFailure) {
-      const isWarmup = row.setType === 'warmup' || row.isWarmup === true;
+      const isWarmup = isWarmupSetRecord(row);
       const setTypeIdx = getSetTypeIndex(rows, setIdx, isWarmup);
       const restoredRpe = row.previousRpe !== undefined && row.previousRpe !== null && Number(row.previousRpe) !== 10
         ? Number(row.previousRpe)
@@ -754,49 +682,10 @@ export default function ActiveWorkoutView({
     }
   };
 
-  const formatFriendlyDate = (dateString) => {
-    if (!dateString) return '';
-    const [year, month, day] = dateString.split('-').map(Number);
-    if (!year || !month || !day) return dateString;
-    const date = new Date(year, month - 1, day);
-    if (isNaN(date.getTime())) return dateString;
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  };
-
-  const formatFriendlyTime = (timeString) => {
-    if (!timeString) return 'Select Time';
-    const [hStr, mStr] = timeString.split(':');
-    let hours = parseInt(hStr, 10);
-    const minutes = mStr || '00';
-    if (isNaN(hours)) return timeString;
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12;
-    hours = hours ? hours : 12;
-    return `${hours}:${minutes} ${ampm}`;
-  };
-
-  const formatSecondsToMSS = (totalSeconds) => {
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-  };
-
-  const sanitizeForFirebase = (data) => {
-    if (data === undefined) return null;
-    if (data === null || typeof data !== 'object') return data;
-    if (Array.isArray(data)) return data.map(item => sanitizeForFirebase(item));
-    const sanitized = {};
-    for (const key of Object.keys(data)) {
-      const val = data[key];
-      sanitized[key] = val === undefined ? null : sanitizeForFirebase(val);
-    }
-    return sanitized;
-  };
-
   // Single source of truth for display: activeWorkout.sets (completed !== false) + optimistic inline-completed rows
   const completedSets = useMemo(() => {
     const rawSets = Array.isArray(activeWorkout?.sets) ? activeWorkout.sets : [];
-    const hydratedSets = rawSets.filter(s => s && s.completed !== false);
+    const hydratedSets = filterCompletedSets(rawSets);
     const byId = new Map();
 
     hydratedSets.forEach((s, i) => {
@@ -816,7 +705,7 @@ export default function ActiveWorkoutView({
       let workingSetIdx = 0;
       let warmupSetIdx = 0;
       rows.forEach((row) => {
-        const isWarmup = row?.setType === 'warmup' || row?.isWarmup === true;
+        const isWarmup = isWarmupSetRecord(row);
         const setTypeIdx = isWarmup ? warmupSetIdx : workingSetIdx;
         if (row && (row.completed === true || row.done === true)) {
           const payload = buildSetPayload(item, itemIdx, setTypeIdx, row, {
@@ -842,6 +731,9 @@ export default function ActiveWorkoutView({
 
   const completedSetsCount = completedSets.length;
 
+  const handleGetPreviousSet = (exerciseName, setIdx = 0, isWarmup = false) =>
+    getPreviousSetForExercise(historySource, exerciseName, setIdx, isWarmup);
+
   const handleFinish = () => {
     let targetDate;
     if (workoutDate) {
@@ -865,7 +757,7 @@ export default function ActiveWorkoutView({
       targetDate = new Date();
     }
 
-    const filteredSets = completedSets.filter(s => s && s.completed !== false);
+    const filteredSets = completedSets.filter(isCompletedSet);
 
     const sanitizedWorkout = sanitizeForFirebase({
       ...activeWorkout,
@@ -927,7 +819,7 @@ export default function ActiveWorkoutView({
           historySource={historySource}
           activeWorkout={activeWorkout}
           setLoggingExercise={setLoggingExercise}
-          getPreviousSetForExercise={getPreviousSetForExercise}
+          getPreviousSetForExercise={handleGetPreviousSet}
           formatPreviousLabel={formatPreviousLabel}
           normalizeRepsBenchmark={normalizeRepsBenchmark}
           extractNumericReps={extractNumericReps}
@@ -987,12 +879,8 @@ export default function ActiveWorkoutView({
       const groupId = current?.supersetGroupId;
 
       if (groupId) {
-        const groupIndices = [i];
-        let j = i + 1;
-        while (j < plannedItems.length && plannedItems[j]?.supersetGroupId === groupId) {
-          groupIndices.push(j);
-          j++;
-        }
+        const groupIndices = getSupersetGroupIndices(plannedItems, groupId);
+        const lastIdx = groupIndices[groupIndices.length - 1];
 
         sections.push(
           <div
@@ -1011,7 +899,7 @@ export default function ActiveWorkoutView({
           </div>
         );
 
-        i = j;
+        i = lastIdx + 1;
       } else {
         sections.push(renderExerciseCard(current, i));
         i++;
