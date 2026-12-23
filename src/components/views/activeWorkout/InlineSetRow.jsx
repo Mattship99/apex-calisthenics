@@ -11,6 +11,19 @@ export const BAND_RESISTANCE_RANGES = [
 const FORM_RATINGS = ['Clean', 'Good', 'Struggled'];
 const RPE_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
+function formatMidpointPreview(minVal, maxVal) {
+  const minNum = Number(minVal);
+  const maxNum = Number(maxVal);
+  const hasMin = minVal !== '' && minVal !== null && minVal !== undefined && Number.isFinite(minNum);
+  const hasMax = maxVal !== '' && maxVal !== null && maxVal !== undefined && Number.isFinite(maxNum);
+
+  if (!hasMin || !hasMax) return null;
+
+  const midpoint = (minNum + maxNum) / 2;
+  const formatted = Number.isInteger(midpoint) ? midpoint : midpoint.toFixed(1);
+  return `Est. assist: ${formatted} lbs midpoint`;
+}
+
 export default function InlineSetRow({
   item,
   itemIndex,
@@ -36,6 +49,7 @@ export default function InlineSetRow({
 }) {
   const drawerKey = `${exerciseKey}-${setIdx}`;
   const currentRpe = row.rpe ?? 7;
+  const bandMidpointPreview = formatMidpointPreview(row.bandMinLbs, row.bandMaxLbs);
 
   return (
     <div className="space-y-1.5">
@@ -227,7 +241,7 @@ export default function InlineSetRow({
           </div>
 
           {row.isAssisted && (
-            <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 space-y-2">
+            <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 space-y-2.5">
               <div className="flex items-center gap-1.5">
                 {['Band', 'Machine'].map((mode) => (
                   <button
@@ -256,20 +270,85 @@ export default function InlineSetRow({
                   className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none"
                 />
               ) : (
-                <select
-                  value={row.assistanceDetails || BAND_RESISTANCE_RANGES[0]}
-                  onChange={(e) => onSyncRowField(item, itemIndex, exerciseKey, setIdx, 'assistanceDetails', e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none"
-                >
-                  {BAND_RESISTANCE_RANGES.map((range) => (
-                    <option key={range} value={range}>
-                      {range}
-                    </option>
-                  ))}
-                </select>
+                <div className="space-y-2">
+                  <select
+                    value={row.assistanceDetails || BAND_RESISTANCE_RANGES[0]}
+                    onChange={(e) => onSyncRowField(item, itemIndex, exerciseKey, setIdx, 'assistanceDetails', e.target.value)}
+                    className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none"
+                  >
+                    {BAND_RESISTANCE_RANGES.map((range) => (
+                      <option key={range} value={range}>
+                        {range}
+                      </option>
+                    ))}
+                  </select>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label
+                        htmlFor={`${drawerKey}-band-min`}
+                        className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1"
+                      >
+                        Min (lbs)
+                      </label>
+                      <input
+                        id={`${drawerKey}-band-min`}
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={row.bandMinLbs ?? ''}
+                        onChange={(e) => onSyncRowField(item, itemIndex, exerciseKey, setIdx, 'bandMinLbs', e.target.value)}
+                        placeholder="e.g. 50"
+                        className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor={`${drawerKey}-band-max`}
+                        className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1"
+                      >
+                        Max (lbs)
+                      </label>
+                      <input
+                        id={`${drawerKey}-band-max`}
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={row.bandMaxLbs ?? ''}
+                        onChange={(e) => onSyncRowField(item, itemIndex, exerciseKey, setIdx, 'bandMaxLbs', e.target.value)}
+                        placeholder="e.g. 100"
+                        className="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {bandMidpointPreview && (
+                    <div className="text-[11px] font-mono text-cyan-300/90">
+                      {bandMidpointPreview}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
           )}
+
+          {/* Tempo / Pause */}
+          <div className="space-y-1">
+            <label
+              htmlFor={`${drawerKey}-tempo`}
+              className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block"
+            >
+              Tempo / Pause
+            </label>
+            <input
+              id={`${drawerKey}-tempo`}
+              type="text"
+              value={row.tempo ?? ''}
+              onChange={(e) => onSyncRowField(item, itemIndex, exerciseKey, setIdx, 'tempo', e.target.value)}
+              placeholder="3-1-1-0 or 2s pause"
+              className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none"
+            />
+          </div>
 
           {/* Set Note (tied to this specific set) */}
           <div className="space-y-1">
