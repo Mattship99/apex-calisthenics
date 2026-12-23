@@ -13,6 +13,7 @@ const PILLARS = [
   'Core'
 ];
 
+const MAX_RECENT_WORKOUT_DAYS = 7;
 const PATHWAYS_TAB_KEY = 'roadmap';
 const DEEP_LINK_STORAGE_KEY = 'calisthenics_pathway_deeplink';
 const ACTIVE_TAB_STORAGE_KEY = 'calisthenics_active_tab';
@@ -36,6 +37,36 @@ const categorizeExercise = (name) => {
   if (/core|ab|plank/.test(n)) return 'Core';
 
   return 'Horizontal Push';
+};
+
+const isWarmupSet = (set) => {
+  if (!set || typeof set !== 'object') return false;
+  const tag = String(set.type ?? set.setType ?? set.tag ?? '').toUpperCase();
+  return Boolean(set.isWarmup || set.warmup || tag === 'W' || tag === 'WARMUP' || tag === 'WARM-UP');
+};
+
+const isFailureOrMaxRpeSet = (set) => {
+  if (!set || typeof set !== 'object') return false;
+  const tag = String(set.type ?? set.setType ?? set.tag ?? '').toUpperCase();
+  const rpe = Number(set.rpe ?? set.RPE);
+  return tag === 'F' || tag === 'FAILURE' || (!Number.isNaN(rpe) && rpe >= 10);
+};
+
+const getWorkoutDate = (w) => {
+  const raw = w?.date ?? w?.timestamp ?? w?.createdAt;
+  if (!raw) return new Date(0);
+  if (typeof raw?.toDate === 'function') return raw.toDate();
+  if (raw instanceof Date) return raw;
+  if (typeof raw === 'number') return new Date(raw);
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? new Date(0) : parsed;
+};
+
+const toLocalDayKey = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 };
 
 const getPathwayLevels = (pathway) => {
@@ -186,12 +217,14 @@ const persistPathwayNavigation = (payload) => {
 
 export default function VolumeSuggestions({ onJumpToPathway }) {
   const [weeklySuggestions, setWeeklySuggestions] = useState([]);
+  const [activeWorkoutDaysCount, setActiveWorkoutDaysCount] = useState(0);
   const [userProfileData, setUserProfileData] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchVolumeData = async (user) => {
       if (!user) {
+        setActiveWorkoutDaysCount(0);
         setLoading(false);
         return;
       }
@@ -210,25 +243,46 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
         setUserProfileData(userData);
 
         if (rawWorkouts.length === 0) {
+          setActiveWorkoutDaysCount(0);
           setWeeklySuggestions([]);
           setLoading(false);
           return;
         }
 
-        const now = Date.now();
-        const sevenDaysAgoTime = now - 7 * 24 * 60 * 60 * 1000;
-
-        const getWorkoutDate = (w) => {
-          if (w.date?.toDate) return w.date.toDate();
-          if (w.date instanceof Date) return w.date;
-          return new Date(w.createdAt || w.date || Date.now());
-        };
-
-        const filteredWorkouts = rawWorkouts.filter(
-          (w) => getWorkoutDate(w).getTime() >= sevenDaysAgoTime
+        // Sort newest-first, then keep workouts from the 7 most recent unique logged days.
+        const sortedWorkouts = [...rawWorkouts].sort(
+          (a, b) => getWorkoutDate(b).getTime() - getWorkoutDate(a).getTime()
         );
 
+        const recentDayKeys = [];
+        const recentDaySet = new Set();
+
+        for (const workout of sortedWorkouts) {
+          const dayKey = toLocalDayKey(getWorkoutDate(workout));
+          if (!recentDaySet.has(dayKey)) {
+            recentDaySet.add(dayKey);
+            recentDayKeys.push(dayKey);
+            if (recentDayKeys.length === MAX_RECENT_WORKOUT_DAYS) {
+              break;
+            }
+          }
+        }
+
+        const filteredWorkouts = sortedWorkouts.filter((w) =>
+          recentDaySet.has(toLocalDayKey(getWorkoutDate(w)))
+        );
+        setActiveWorkoutDaysCount(recentDayKeys.length);
+
         const pillarVolume = {
+          'Vertical Pull': 0,
+          'Horizontal Pull': 0,
+          'Vertical Push': 0,
+          'Horizontal Push': 0,
+          'Leg Power': 0,
+          Core: 0
+        };
+
+        const pillarFatigueCount = {
           'Vertical Pull': 0,
           'Horizontal Pull': 0,
           'Vertical Push': 0,
@@ -245,25 +299,40 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           exercisesArr.forEach((ex) => {
             const exName = typeof ex === 'string' ? ex : ex.name || ex.exerciseName || '';
             const pillar = categorizeExercise(exName);
-            const setCount =
-              typeof ex === 'object' && Array.isArray(ex.sets)
-                ? ex.sets.length
-                : ex.setCount || 1;
-            pillarVolume[pillar] = (pillarVolume[pillar] || 0) + setCount;
+
+            if (typeof ex === 'object' && Array.isArray(ex.sets)) {
+              const workingSets = ex.sets.filter((s) => !isWarmupSet(s));
+              pillarVolume[pillar] = (pillarVolume[pillar] || 0) + workingSets.length;
+              const fatigueSets = ex.sets.filter((s) => isFailureOrMaxRpeSet(s)).length;
+              pillarFatigueCount[pillar] = (pillarFatigueCount[pillar] || 0) + fatigueSets;
+            } else if (!isWarmupSet(ex)) {
+              const setCount = typeof ex === 'object' ? ex.setCount || 1 : 1;
+              pillarVolume[pillar] = (pillarVolume[pillar] || 0) + setCount;
+              if (isFailureOrMaxRpeSet(ex)) {
+                pillarFatigueCount[pillar] = (pillarFatigueCount[pillar] || 0) + 1;
+              }
+            }
             countedForWorkout = true;
           });
 
           setsArr.forEach((set) => {
+            if (isWarmupSet(set)) return;
             const setName =
               typeof set === 'string' ? set : set.exerciseName || set.name || set.trackId || '';
             const pillar = categorizeExercise(setName);
             pillarVolume[pillar] = (pillarVolume[pillar] || 0) + 1;
+            if (isFailureOrMaxRpeSet(set)) {
+              pillarFatigueCount[pillar] = (pillarFatigueCount[pillar] || 0) + 1;
+            }
             countedForWorkout = true;
           });
 
-          if (!countedForWorkout) {
+          if (!countedForWorkout && !isWarmupSet(w)) {
             const pillar = categorizeExercise(w.category || 'Push');
             pillarVolume[pillar] = (pillarVolume[pillar] || 0) + (w.setCount || 1);
+            if (isFailureOrMaxRpeSet(w)) {
+              pillarFatigueCount[pillar] = (pillarFatigueCount[pillar] || 0) + 1;
+            }
           }
         });
 
@@ -328,6 +397,19 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           }
         }
 
+        Object.entries(pillarFatigueCount).forEach(([pillar, count]) => {
+          if (count >= 2) {
+            const deepLink = resolvePathwayDeepLink(pillar, userData, null, 1);
+            generatedWeekly.push({
+              type: 'fatigue_warning',
+              pillar,
+              pathwayId: deepLink.pathwayId,
+              level: deepLink.level,
+              text: `Repeated failure / RPE 10 sets detected on ${pillar} (${count} sets). Consider deloading or dialing back intensity.`
+            });
+          }
+        });
+
         setWeeklySuggestions(generatedWeekly);
         setLoading(false);
       } catch (error) {
@@ -369,6 +451,11 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
   if (loading) return null;
   if (weeklySuggestions.length === 0) return null;
 
+  const dayWindowLabel =
+    activeWorkoutDaysCount === 1
+      ? 'last 1 workout day'
+      : `last ${activeWorkoutDaysCount} workout days`;
+
   return (
     <div className="space-y-4 my-4">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
@@ -379,7 +466,7 @@ export default function VolumeSuggestions({ onJumpToPathway }) {
           <div>
             <h3 className="text-sm font-bold text-slate-100">Weekly Volume Balance</h3>
             <p className="text-[11px] text-slate-400">
-              Proactive coaching insights based on your past 7 days
+              Proactive coaching insights based on your {dayWindowLabel}
             </p>
           </div>
         </div>
