@@ -12,6 +12,45 @@ import {
   shouldStartSupersetTimer
 } from '../utils/workoutHistoryHelpers';
 
+const isValidNumericField = (value) => {
+  if (value === null || value === undefined) return false;
+  if (typeof value === 'string' && value.trim() === '') return false;
+  return Number.isFinite(Number(value));
+};
+
+const parseBandRangeMidpoint = (details) => {
+  if (typeof details !== 'string') return null;
+  const match = details.match(/(-?\d+(?:\.\d+)?)\s*[-–—to]+\s*(-?\d+(?:\.\d+)?)/i);
+  if (!match) return null;
+  const min = Number(match[1]);
+  const max = Number(match[2]);
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return null;
+  return (min + max) / 2;
+};
+
+const calculateEffectiveAssistanceLbs = ({
+  isAssisted,
+  assistanceType,
+  assistanceDetails,
+  bandMinLbs,
+  bandMaxLbs
+}) => {
+  if (!isAssisted) return 0;
+
+  if (assistanceType === 'Machine') {
+    return Number(assistanceDetails) || 0;
+  }
+
+  if (assistanceType === 'Band') {
+    if (isValidNumericField(bandMinLbs) && isValidNumericField(bandMaxLbs)) {
+      return (Number(bandMinLbs) + Number(bandMaxLbs)) / 2;
+    }
+    return parseBandRangeMidpoint(assistanceDetails);
+  }
+
+  return 0;
+};
+
 const normalizeAssistanceFromLogged = (logged) => {
   const hasAssistance = Boolean(
     logged?.isAssisted ||
@@ -60,6 +99,7 @@ export function useActiveWorkoutRows({
       isWarmup,
       repsOrHold: '',
       addedWeight: '',
+      tempo: '',
       isFailure: false,
       previousRpe: initialRpe === 10 ? 7 : initialRpe,
       done: false,
@@ -67,6 +107,8 @@ export function useActiveWorkoutRows({
       isAssisted: prevAssist.isAssisted,
       assistanceType: prevAssist.assistanceType,
       assistanceDetails: prevAssist.assistanceDetails,
+      bandMinLbs: '',
+      bandMaxLbs: '',
       formRating: prev?.formRating || 'Clean',
       rpe: initialRpe,
       notes: '',
@@ -100,6 +142,7 @@ export function useActiveWorkoutRows({
                 isWarmup,
                 repsOrHold: normalizeRepsBenchmark(logged.repsOrHold ?? ''),
                 addedWeight: logged.addedWeight ? String(logged.addedWeight) : '',
+                tempo: logged.tempo ?? '',
                 isFailure: isFail,
                 previousRpe: isFail ? 7 : (loggedRpe === 10 ? 7 : loggedRpe),
                 done: true,
@@ -107,6 +150,8 @@ export function useActiveWorkoutRows({
                 isAssisted: assist.isAssisted,
                 assistanceType: assist.assistanceType,
                 assistanceDetails: assist.assistanceDetails,
+                bandMinLbs: isValidNumericField(logged.bandMinLbs) ? String(logged.bandMinLbs) : '',
+                bandMaxLbs: isValidNumericField(logged.bandMaxLbs) ? String(logged.bandMaxLbs) : '',
                 formRating: logged.formRating || 'Clean',
                 rpe: loggedRpe,
                 notes: logged.notes || '',
@@ -174,6 +219,18 @@ export function useActiveWorkoutRows({
         : (merged.assistanceDetails || BAND_RESISTANCE_RANGES[0]))
       : null;
 
+    const bandMinLbs = merged.bandMinLbs ?? '';
+    const bandMaxLbs = merged.bandMaxLbs ?? '';
+    const tempo = merged.tempo ?? '';
+
+    const effectiveAssistanceLbs = calculateEffectiveAssistanceLbs({
+      isAssisted,
+      assistanceType,
+      assistanceDetails,
+      bandMinLbs,
+      bandMaxLbs
+    });
+
     const rpeValue = merged.rpe !== undefined && merged.rpe !== null ? Number(merged.rpe) : 7;
     const isCompleted = merged.completed !== undefined ? Boolean(merged.completed) : Boolean(merged.done);
 
@@ -187,6 +244,7 @@ export function useActiveWorkoutRows({
       repsOrHold: normalizedReps,
       repsNumeric: extractNumericReps(normalizedReps),
       addedWeight: parsedWeight,
+      tempo,
       isFailure: Boolean(merged.isFailure),
       done: isCompleted,
       completed: isCompleted,
@@ -194,6 +252,9 @@ export function useActiveWorkoutRows({
       isAssisted,
       assistanceType,
       assistanceDetails,
+      bandMinLbs,
+      bandMaxLbs,
+      effectiveAssistanceLbs,
       bandAssistance: isAssisted && assistanceType === 'Band' ? String(assistanceDetails) : 'None',
       formRating: merged.formRating || 'Clean',
       rpe: rpeValue,
@@ -346,7 +407,9 @@ export function useActiveWorkoutRows({
       ...row,
       isAssisted: true,
       assistanceType: nextType,
-      assistanceDetails: nextDetails
+      assistanceDetails: nextDetails,
+      bandMinLbs: nextType === 'Machine' ? '' : (row.bandMinLbs ?? ''),
+      bandMaxLbs: nextType === 'Machine' ? '' : (row.bandMaxLbs ?? '')
     };
 
     setCardRows(prev => {
