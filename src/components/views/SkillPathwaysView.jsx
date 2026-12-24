@@ -253,35 +253,37 @@ export default function SkillPathwaysView({
                                   track.levels6to10?.find(l => l.level === currentLevel) ||
                                   track.levels1to5?.[0];
 
-          const isTrunk = Boolean(track.isTrunk || (track.branchIds && track.branchIds.length > 0));
-          const isBranch = Boolean(track.isBranch);
-          const parentTrack = isBranch && track.parentTrackId
-            ? MASTER_PATHWAYS.find((t) => t.id === track.parentTrackId)
+          const dynamicBranchTracks = MASTER_PATHWAYS.filter((t) => t.parentTrackId === track.id);
+          const fallbackBranchIds = Array.isArray(track.branchIds) ? track.branchIds : [];
+          const branchIdSet = new Set([
+            ...dynamicBranchTracks.map((t) => t.id),
+            ...fallbackBranchIds
+          ]);
+          const branchTracks = Array.from(branchIdSet).map((branchId) => {
+            const found = MASTER_PATHWAYS.find((t) => t.id === branchId);
+            return {
+              id: branchId,
+              title: found?.title || branchId,
+              requiredParentLevel: found?.requiredParentLevel || 5
+            };
+          });
+
+          const isTrunk = Boolean(track.isTrunk || branchTracks.length > 0);
+          const parentTrackId = track.parentTrackId || null;
+          const isBranch = Boolean(parentTrackId || track.isBranch);
+          const parentTrack = parentTrackId
+            ? MASTER_PATHWAYS.find((t) => t.id === parentTrackId)
             : null;
-          const parentLevel = isBranch && track.parentTrackId
-            ? (userLevels || {})[track.parentTrackId] || 1
+          const parentLevel = parentTrackId
+            ? (userLevels || {})[parentTrackId] || 1
             : null;
           const requiredParentLevel = track.requiredParentLevel || 5;
-          const isBranchUnlocked = !isBranch ||
+          const isBranchUnlocked = !parentTrackId ||
             parentLevel >= requiredParentLevel ||
             Boolean((unlockedPhases || {})[track.id]);
 
-          const branchTracks = isTrunk
-            ? (track.branchIds || []).map((branchId) => {
-                const found = MASTER_PATHWAYS.find((t) => t.id === branchId);
-                const fallbackTitles = {
-                  one_arm_pushup: 'One-Arm Push-Up',
-                  planche_pushup: 'Planche Push-Up'
-                };
-                return {
-                  id: branchId,
-                  title: found?.title || fallbackTitles[branchId] || branchId
-                };
-              })
-            : [];
-
           const handleBranchGateClick = (e) => {
-            if (isBranch && !isBranchUnlocked) {
+            if (parentTrackId && !isBranchUnlocked) {
               e.stopPropagation();
               setPendingUnlockTrack?.(track);
             }
@@ -303,7 +305,7 @@ export default function SkillPathwaysView({
               {/* Collapsible Header */}
               <div
                 onClick={(e) => {
-                  if (isBranch && !isBranchUnlocked) {
+                  if (parentTrackId && !isBranchUnlocked) {
                     handleBranchGateClick(e);
                     return;
                   }
@@ -319,17 +321,17 @@ export default function SkillPathwaysView({
                     {isBranch && (
                       <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
                         <GitBranch className="w-3 h-3" />
-                        Branch of {parentTrack?.title || 'Push-Up Foundation'}
+                        Branch of {parentTrack?.title || parentTrackId || 'Parent Pathway'}
                       </span>
                     )}
-                    {isBranch && !isBranchUnlocked && (
+                    {parentTrackId && !isBranchUnlocked && (
                       <button
                         type="button"
                         onClick={handleBranchGateClick}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition"
                       >
                         <LockIcon className="w-3 h-3" />
-                        Requires Level {requiredParentLevel} in {parentTrack?.title || 'Push-Up & Pushing Variations'} (currently Lvl {parentLevel})
+                        Requires Level {requiredParentLevel} in {parentTrack?.title || parentTrackId} (currently Lvl {parentLevel})
                       </button>
                     )}
                     <span className="text-xs text-slate-400 font-medium">Level {currentLevel} of {has10Levels ? 10 : 5}</span>
@@ -343,13 +345,13 @@ export default function SkillPathwaysView({
                     <span className="text-xs font-semibold text-slate-400 px-2 hidden md:inline">Set Level:</span>
                     {activeList?.map((lvl) => {
                       const isPhaseLocked = has10Levels && lvl.level > 5 && !isPhase2Unlocked;
-                      const isLocked = isPhaseLocked || (isBranch && !isBranchUnlocked);
+                      const isLocked = isPhaseLocked || (parentTrackId && !isBranchUnlocked);
                       return (
                         <button
                           key={lvl.level}
                           onClick={() => {
                             if (!isLocked) updateLevel(track.id, lvl.level, has10Levels);
-                            else setPendingUnlockTrack(track);
+                            else setPendingUnlockTrack?.(track);
                           }}
                           className={`w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ${
                             (userLevels || {})[track.id] === lvl.level && !isLocked
@@ -385,7 +387,7 @@ export default function SkillPathwaysView({
                       <button
                         onClick={() => {
                           if (!isPhase2Unlocked) {
-                            setPendingUnlockTrack(track);
+                            setPendingUnlockTrack?.(track);
                           } else {
                             setActivePhaseTab('6-10');
                           }
@@ -443,7 +445,7 @@ export default function SkillPathwaysView({
 
                       <button
                         onClick={() => {
-                          if (isBranch && !isBranchUnlocked) {
+                          if (parentTrackId && !isBranchUnlocked) {
                             setPendingUnlockTrack?.(track);
                             return;
                           }
@@ -495,7 +497,7 @@ export default function SkillPathwaysView({
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       {activeList?.map((lvl) => {
                         const isPhaseLocked = has10Levels && lvl.level > 5 && !isPhase2Unlocked;
-                        const isLocked = isPhaseLocked || (isBranch && !isBranchUnlocked);
+                        const isLocked = isPhaseLocked || (parentTrackId && !isBranchUnlocked);
                         const isCurrent = lvl.level === currentLevel && !isLocked;
                         const isPassed = lvl.level < currentLevel && !isLocked;
 
@@ -504,7 +506,7 @@ export default function SkillPathwaysView({
                             key={lvl.level}
                             onClick={() => {
                               if (!isLocked) updateLevel(track.id, lvl.level, has10Levels);
-                              else setPendingUnlockTrack(track);
+                              else setPendingUnlockTrack?.(track);
                             }}
                             className={`p-2.5 rounded-xl border cursor-pointer transition relative flex flex-col justify-between ${
                               isLocked
@@ -579,7 +581,7 @@ export default function SkillPathwaysView({
                   </span>
                   {branchTracks.map((branch) => {
                     const branchTrackDef = MASTER_PATHWAYS.find((t) => t.id === branch.id);
-                    const reqLvl = branchTrackDef?.requiredParentLevel || 5;
+                    const reqLvl = branchTrackDef?.requiredParentLevel || branch.requiredParentLevel || 5;
                     const unlocked = currentLevel >= reqLvl || Boolean((unlockedPhases || {})[branch.id]);
 
                     return (
