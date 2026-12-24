@@ -625,6 +625,9 @@ export default function App() {
     setTimerActive(false);
     setTimerSeconds(timerInitial);
   };
+  const adjustTimer = (deltaSeconds) => {
+    setTimerSeconds(prev => Math.max(0, prev + deltaSeconds));
+  };
 
   const formatTime = (totalSecs) => {
     const mins = Math.floor(totalSecs / 60);
@@ -1371,6 +1374,7 @@ export default function App() {
             startTimer={startTimer}
             toggleTimer={toggleTimer}
             resetTimer={resetTimer}
+            adjustTimer={adjustTimer}
             timerActive={timerActive}
             activeCircuit={activeCircuit}
             roundTally={roundTally}
