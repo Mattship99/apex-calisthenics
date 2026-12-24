@@ -24,14 +24,8 @@ import {
   LADDER_RUNGS
 } from './data/constants';
 
-// IMPORTING MODALS & DASHBOARD COMPONENTS
-import AuthModal from './components/ui/AuthModal';
-import AccountSettingsModal from './components/ui/AccountSettingsModal';
-import UnlockConfirmModal from './components/workout/UnlockConfirmModal';
-import LogSetModal from './components/workout/LogSetModal';
-import ExerciseFormVisualizer from './components/workout/ExerciseFormVisualizer';
-import RoutineBuilderModal from './components/workout/RoutineBuilderModal';
-import GlobalFeedback from './components/ui/GlobalFeedback';
+// IMPORTING LAYOUT, VIEWS & ICON IMPORTS
+import AppModals from './components/layout/AppModals';
 import ActiveWorkoutView from './components/views/ActiveWorkoutView';
 import SkillPathwaysView from './components/views/SkillPathwaysView';
 import RoutinesView from './components/views/RoutinesView';
@@ -40,7 +34,7 @@ import HistoryView from './components/views/HistoryView';
 
 import {
   Dumbbell, Zap, BarChart3, Activity, Layers, LogIn, LogOut,
-  User as UserIcon, HeartPulse, ShoppingCart, Target
+  User as UserIcon, HeartPulse, Target
 } from 'lucide-react';
 
 export default function App() {
@@ -367,7 +361,7 @@ export default function App() {
         completed,
         isDone: completed,
         isFailure,
-        rpe: isFailure ? 1 : newSet.rpe,
+        rpe: isFailure ? 10 : newSet.rpe,
         timestamp: newSet.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
@@ -428,7 +422,7 @@ export default function App() {
       completed,
       isDone: completed,
       isFailure,
-      rpe: isFailure ? 1 : setData.rpe,
+      rpe: isFailure ? 10 : setData.rpe,
       timestamp: setData.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
@@ -922,8 +916,6 @@ export default function App() {
 
       {/* MAIN CONTAINER */}
       <main className="max-w-5xl mx-auto px-4 py-6">
-
-        {/* --- TAB 1: ROADMAP & SKILL PATHWAYS --- */}
         {activeTab === 'roadmap' && (
           <SkillPathwaysView
             workoutHistory={workoutHistory}
@@ -946,12 +938,8 @@ export default function App() {
           />
         )}
 
-        {/* --- TAB: MOBILITY & RECOVERY --- */}
-        {activeTab === 'mobility' && (
-          <MobilityView />
-        )}
+        {activeTab === 'mobility' && <MobilityView />}
 
-        {/* --- TAB 2: ROUTINES --- */}
         {activeTab === 'routines' && (
           <RoutinesView
             routines={routines}
@@ -963,7 +951,6 @@ export default function App() {
           />
         )}
 
-        {/* --- TAB 3: ACTIVE WORKOUT LOGGER --- */}
         {activeTab === 'workout' && (
           <ActiveWorkoutView
             activeWorkout={activeWorkout}
@@ -1004,7 +991,6 @@ export default function App() {
           />
         )}
 
-        {/* --- TAB 4: LOG HISTORY --- */}
         {activeTab === 'history' && (
           <HistoryView
             workoutHistory={workoutHistory}
@@ -1014,75 +1000,34 @@ export default function App() {
             handleUpdateSessionDate={handleUpdateSessionDate}
           />
         )}
-
       </main>
 
-      {/* FLOATING WORKOUT CART PILL */}
-      {draftWorkout && draftWorkout.queuedExercises && draftWorkout.queuedExercises.length > 0 && activeTab !== 'workout' && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-bottom-4">
-          <button
-            onClick={() => setActiveTab('workout')}
-            className="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 px-5 py-3 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all font-bold group"
-          >
-            <ShoppingCart className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            <span>Workout Cart</span>
-            <span className="bg-slate-950 text-emerald-400 w-6 h-6 rounded-full flex items-center justify-center text-xs ml-1">
-              {draftWorkout.queuedExercises.length}
-            </span>
-          </button>
-        </div>
-      )}
-
-      {/* MODALS */}
-      {pendingUnlockTrack && <UnlockConfirmModal trackTitle={pendingUnlockTrack.title} onConfirm={handleConfirmUnlock} onClose={() => setPendingUnlockTrack(null)} />}
-
-      {showAuthModal && (
-        <AuthModal onClose={() => setShowAuthModal(false)} />
-      )}
-
-      {showAccountModal && user && (
-        <AccountSettingsModal user={user} onClose={() => setShowAccountModal(false)} />
-      )}
-
-      {selectedExerciseDemo && (
-        <ExerciseFormVisualizer
-          exercise={selectedExerciseDemo}
-          onClose={() => setSelectedExerciseDemo(null)}
-        />
-      )}
-
-      {isBuildingRoutine && (
-        <RoutineBuilderModal
-          onClose={() => setIsBuildingRoutine(false)}
-          onSave={(newRoutine) => saveRoutinesToFirebase([...routines, newRoutine])}
-        />
-      )}
-
-      {loggingExercise && (
-        <LogSetModal
-          levelData={loggingExercise.levelData}
-          trackId={loggingExercise.trackId}
-          restDuration={loggingExercise.customRestTime || activeWorkout.restDuration || 90}
-          onClose={() => setLoggingExercise(null)}
-          onSave={handleSaveSet}
-          onStartTimer={startTimer}
-          onAdjustTimer={adjustTimer}
-        />
-      )}
-
-      {editingSet && (
-        <LogSetModal
-          initialSetData={editingSet}
-          trackId={editingSet.trackId}
-          restDuration={activeWorkout.restDuration || 90}
-          onClose={() => setEditingSet(null)}
-          onSave={handleSaveSet}
-          onStartTimer={startTimer}
-          onAdjustTimer={adjustTimer}
-        />
-      )}
-
-      <GlobalFeedback />
+      <AppModals
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        draftWorkout={draftWorkout}
+        user={user}
+        pendingUnlockTrack={pendingUnlockTrack}
+        onConfirmUnlock={handleConfirmUnlock}
+        onCloseUnlock={() => setPendingUnlockTrack(null)}
+        showAuthModal={showAuthModal}
+        onCloseAuthModal={() => setShowAuthModal(false)}
+        showAccountModal={showAccountModal}
+        onCloseAccountModal={() => setShowAccountModal(false)}
+        selectedExerciseDemo={selectedExerciseDemo}
+        onCloseExerciseDemo={() => setSelectedExerciseDemo(null)}
+        isBuildingRoutine={isBuildingRoutine}
+        onCloseRoutineBuilder={() => setIsBuildingRoutine(false)}
+        onSaveRoutine={(newRoutine) => saveRoutinesToFirebase([...routines, newRoutine])}
+        loggingExercise={loggingExercise}
+        onCloseLoggingExercise={() => setLoggingExercise(null)}
+        editingSet={editingSet}
+        onCloseEditingSet={() => setEditingSet(null)}
+        activeWorkoutRestDuration={activeWorkout.restDuration}
+        onSaveSet={handleSaveSet}
+        onStartTimer={startTimer}
+        onAdjustTimer={adjustTimer}
+      />
     </div>
   );
 }
