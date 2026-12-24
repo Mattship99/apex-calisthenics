@@ -23,6 +23,7 @@ import {
   MASTER_PATHWAYS,
   LADDER_RUNGS
 } from './data/constants';
+import { EQUIPMENT_OPTIONS } from './utils/workoutGenerator';
 
 // IMPORTING LAYOUT, VIEWS & ICON IMPORTS
 import AppModals from './components/layout/AppModals';
@@ -37,9 +38,26 @@ import {
   User as UserIcon, HeartPulse, Target
 } from 'lucide-react';
 
+const AVAILABLE_GEAR_STORAGE_KEY = 'apex_available_gear_v1';
+const DEFAULT_AVAILABLE_GEAR = EQUIPMENT_OPTIONS.map((opt) => opt.id);
+
 export default function App() {
   const [activeTab, setActiveTab] = useState(() => {
     return localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB) || 'roadmap';
+  });
+
+  const [availableGear, setAvailableGear] = useState(() => {
+    try {
+      const raw = localStorage.getItem(AVAILABLE_GEAR_STORAGE_KEY);
+      if (!raw) return DEFAULT_AVAILABLE_GEAR;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return DEFAULT_AVAILABLE_GEAR;
+      const validIds = new Set(DEFAULT_AVAILABLE_GEAR);
+      return parsed.filter((id) => validIds.has(id));
+    } catch (err) {
+      console.error('Failed to read availableGear from localStorage:', err);
+      return DEFAULT_AVAILABLE_GEAR;
+    }
   });
 
   const {
@@ -88,6 +106,33 @@ export default function App() {
   // Circuit Tracking State
   const [activeCircuit, setActiveCircuit] = useState(null);
   const [roundTally, setRoundTally] = useState(0);
+
+  const persistAvailableGear = (nextGear) => {
+    try {
+      localStorage.setItem(AVAILABLE_GEAR_STORAGE_KEY, JSON.stringify(nextGear));
+    } catch (err) {
+      console.error('Failed to write availableGear to localStorage:', err);
+    }
+  };
+
+  const handleToggleGear = (gearId) => {
+    if (!gearId) return;
+    setAvailableGear((prev) => {
+      const exists = prev.includes(gearId);
+      const next = exists ? prev.filter((id) => id !== gearId) : [...prev, gearId];
+      persistAvailableGear(next);
+      return next;
+    });
+  };
+
+  const handleSetGearPreset = (gearIds) => {
+    const validIds = new Set(DEFAULT_AVAILABLE_GEAR);
+    const next = Array.isArray(gearIds)
+      ? Array.from(new Set(gearIds.filter((id) => validIds.has(id))))
+      : [];
+    setAvailableGear(next);
+    persistAvailableGear(next);
+  };
 
   const updateActiveWorkoutInCloud = async (newWorkoutState) => {
     setActiveWorkout(newWorkoutState);
@@ -161,11 +206,21 @@ export default function App() {
       cartId: Date.now() + Math.random().toString(36).substr(2, 9)
     });
 
-    setDraftWorkout((prev) => ({
-      ...prev,
-      status: 'draft',
-      queuedExercises: [...(prev?.queuedExercises || []), queuedExercise]
-    }));
+    setDraftWorkout((prev) => {
+      const nextDraft = {
+        ...(prev || {}),
+        status: 'draft',
+        queuedExercises: [...(prev?.queuedExercises || []), queuedExercise]
+      };
+      try {
+        if (STORAGE_KEYS.DRAFT_WORKOUT) {
+          localStorage.setItem(STORAGE_KEYS.DRAFT_WORKOUT, JSON.stringify(nextDraft));
+        }
+      } catch (err) {
+        console.error('Failed to write draft workout to localStorage:', err);
+      }
+      return nextDraft;
+    });
 
     try {
       const draftRef = doc(db, 'users', user.uid, 'workouts', 'draft');
@@ -187,6 +242,58 @@ export default function App() {
       }
     } catch (err) {
       console.error('Error adding to workout cart:', err);
+    }
+  };
+
+  // Handle bulk-adding auto-built exercises to the Workout Cart in a single Firestore write
+  const handleBulkAddToCart = async (exercises) => {
+    if (!Array.isArray(exercises) || exercises.length === 0) return;
+
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    const queuedBatch = exercises.map((exercise, index) => sanitizeForFirebase({
+      ...exercise,
+      defaultRest: exercise.defaultRest || exercise.restDuration || 90,
+      restDuration: exercise.restDuration || exercise.defaultRest || 90,
+      addedAt: nowIso,
+      cartId: `${Date.now()}-${index}-${Math.random().toString(36).slice(2, 9)}`
+    }));
+
+    const existingDraftQueued = Array.isArray(draftWorkout?.queuedExercises)
+      ? draftWorkout.queuedExercises
+      : [];
+    const mergedQueued = [...existingDraftQueued, ...queuedBatch];
+
+    const nextDraft = {
+      ...(draftWorkout || {}),
+      status: 'draft',
+      queuedExercises: mergedQueued,
+      updatedAt: nowIso
+    };
+
+    setDraftWorkout(nextDraft);
+    try {
+      if (STORAGE_KEYS.DRAFT_WORKOUT) {
+        localStorage.setItem(STORAGE_KEYS.DRAFT_WORKOUT, JSON.stringify(nextDraft));
+      }
+    } catch (err) {
+      console.error('Failed to write bulk draft workout to localStorage:', err);
+    }
+
+    try {
+      const draftRef = doc(db, 'users', user.uid, 'workouts', 'draft');
+      await setDoc(draftRef, {
+        status: 'draft',
+        queuedExercises: sanitizeForFirebase(mergedQueued),
+        createdAt: draftWorkout?.createdAt || nowIso,
+        updatedAt: nowIso
+      }, { merge: true });
+    } catch (err) {
+      console.error('Error bulk-adding exercises to workout cart:', err);
     }
   };
 
@@ -975,6 +1082,10 @@ export default function App() {
             adjustPlannedItemLevel={adjustPlannedItemLevel}
             updatePlannedItemRest={updatePlannedItemRest}
             onRemoveFromCart={handleRemoveFromCart}
+            onBulkAddToCart={handleBulkAddToCart}
+            availableGear={availableGear}
+            onToggleGear={handleToggleGear}
+            onSetGearPreset={handleSetGearPreset}
             setLoggingExercise={setLoggingExercise}
             onLogInlineSet={handleLogInlineSet}
             onRemoveInlineSet={handleRemoveInlineSet}
