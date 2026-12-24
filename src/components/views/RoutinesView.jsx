@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Plus, Play, Trash2, ChevronDown } from 'lucide-react';
+import { Layers, Plus, Play, Pencil, Trash2, ChevronDown } from 'lucide-react';
 
 export default function RoutinesView({
   routines,
@@ -7,7 +7,8 @@ export default function RoutinesView({
   setExpandedRoutine,
   startRoutineSession,
   deleteRoutine,
-  setIsBuildingRoutine
+  setIsBuildingRoutine,
+  onEditRoutine
 }) {
   return (
     <div className="space-y-6">
@@ -31,6 +32,9 @@ export default function RoutinesView({
       <div className="grid md:grid-cols-2 gap-6">
         {routines.map((routine) => {
           const isExpanded = expandedRoutine === routine.id;
+          const isCustomRoutine =
+            Boolean(routine.isCustom) ||
+            (typeof routine.id === 'number' && routine.id > 1000000);
 
           return (
             <div key={routine.id} className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
@@ -51,14 +55,32 @@ export default function RoutinesView({
                     Start
                   </button>
                   
-                  {typeof routine.id === 'number' && routine.id > 1000000 && (
-                    <button
-                      onClick={(e) => { e.stopPropagation(); deleteRoutine(routine.id); }}
-                      className="p-1.5 text-slate-500 hover:text-rose-400 transition rounded-lg hover:bg-slate-800"
-                      title="Delete Routine"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                  {isCustomRoutine && (
+                    <>
+                      {typeof onEditRoutine === 'function' && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onEditRoutine(routine);
+                          }}
+                          className="p-1.5 text-slate-500 hover:text-emerald-400 transition rounded-lg hover:bg-slate-800"
+                          title="Edit Routine"
+                          aria-label="Edit Routine"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); deleteRoutine(routine.id); }}
+                        className="p-1.5 text-slate-500 hover:text-rose-400 transition rounded-lg hover:bg-slate-800"
+                        title="Delete Routine"
+                        aria-label="Delete Routine"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </>
                   )}
                   <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
                 </div>
