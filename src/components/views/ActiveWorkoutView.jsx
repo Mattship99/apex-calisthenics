@@ -31,6 +31,7 @@ export default function ActiveWorkoutView({
   startTimer,
   toggleTimer,
   resetTimer,
+  adjustTimer,
   timerActive,
   activeCircuit,
   roundTally,
@@ -251,6 +252,15 @@ export default function ActiveWorkoutView({
     setConfirmingClearCart(false);
   };
 
+  const handleAdjustTimer = (deltaSeconds) => {
+    if (typeof adjustTimer === 'function') {
+      adjustTimer(deltaSeconds);
+    }
+  };
+
+  const isTimerAtZero = (timerSeconds ?? 0) <= 0;
+  const canAdjustTimer = typeof adjustTimer === 'function';
+
   const canFinishSession = completedSetsCount > 0 || roundTally > 0;
 
   const renderExerciseCard = (item, idx) => {
@@ -456,7 +466,7 @@ export default function ActiveWorkoutView({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => startTimer(60)}
@@ -477,6 +487,35 @@ export default function ActiveWorkoutView({
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition ${activeWorkout?.restDuration === 180 ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'}`}
           >
             3:00
+          </button>
+
+          <div className="h-6 w-px bg-slate-800 mx-1" />
+
+          <button
+            type="button"
+            onClick={() => handleAdjustTimer(-15)}
+            disabled={!canAdjustTimer || isTimerAtZero}
+            title="Subtract 15 seconds from active rest timer"
+            className={`px-2.5 py-1.5 text-xs font-mono font-semibold rounded-lg border transition ${
+              !canAdjustTimer || isTimerAtZero
+                ? 'bg-slate-900 text-slate-600 border-slate-800/80 opacity-50 cursor-not-allowed'
+                : 'bg-slate-800 hover:bg-slate-700 hover:border-amber-500/40 hover:text-amber-300 text-slate-200 border-slate-700'
+            }`}
+          >
+            -15s
+          </button>
+          <button
+            type="button"
+            onClick={() => handleAdjustTimer(15)}
+            disabled={!canAdjustTimer}
+            title="Add 15 seconds to active rest timer"
+            className={`px-2.5 py-1.5 text-xs font-mono font-semibold rounded-lg border transition ${
+              !canAdjustTimer
+                ? 'bg-slate-900 text-slate-600 border-slate-800/80 opacity-50 cursor-not-allowed'
+                : 'bg-slate-800 hover:bg-slate-700 hover:border-amber-500/40 hover:text-amber-300 text-slate-200 border-slate-700'
+            }`}
+          >
+            +15s
           </button>
 
           <div className="h-6 w-px bg-slate-800 mx-1" />
