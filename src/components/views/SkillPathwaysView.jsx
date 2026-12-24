@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Trophy, Search, X, Lock as LockIcon, Target, Eye, Plus,
-  CheckCircle, ShieldAlert, ChevronDown, Info
+  CheckCircle, ShieldAlert, ChevronDown, Info, GitBranch, ArrowUpRight
 } from 'lucide-react';
 import { MASTER_PATHWAYS, PILLAR_MAPPINGS } from '../../data/constants';
 import TendonWarningPill from '../dashboard/TendonWarningPill';
@@ -42,10 +42,38 @@ export default function SkillPathwaysView({
   setPendingUnlockTrack,
   updateLevel,
   setSelectedExerciseDemo,
-  onAddToCart
+  onAddToCart,
+  setLoggingExercise
 }) {
   // State for the Exercise Guide Modal
   const [guideExercise, setGuideExercise] = useState(null);
+
+  const scrollToTrack = (trackId, targetLevel) => {
+    const targetTrack = MASTER_PATHWAYS.find((t) => t.id === trackId);
+    const has10Levels = targetTrack?.levels6to10 && targetTrack.levels6to10.length > 0;
+
+    setExpandedPathway(trackId);
+    setSelectedCategory('All');
+
+    if (targetLevel) {
+      if (updateLevel) {
+        updateLevel(trackId, targetLevel, has10Levels);
+      }
+      setActivePhaseTab(targetLevel > 5 ? '6-10' : '1-5');
+    } else {
+      const currentLevel = (userLevels || {})[trackId] || 1;
+      if (setActivePhaseTab) {
+        setActivePhaseTab(currentLevel > 5 ? '6-10' : '1-5');
+      }
+    }
+
+    setTimeout(() => {
+      const element = document.getElementById(trackId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 150);
+  };
 
   // Jump to and expand a specific pathway card and force-update to the target level
   const handleJumpToPathway = (pillarName, targetLevel) => {
@@ -225,19 +253,85 @@ export default function SkillPathwaysView({
                                   track.levels6to10?.find(l => l.level === currentLevel) ||
                                   track.levels1to5?.[0];
 
+          const isTrunk = Boolean(track.isTrunk || (track.branchIds && track.branchIds.length > 0));
+          const isBranch = Boolean(track.isBranch);
+          const parentTrack = isBranch && track.parentTrackId
+            ? MASTER_PATHWAYS.find((t) => t.id === track.parentTrackId)
+            : null;
+          const parentLevel = isBranch && track.parentTrackId
+            ? (userLevels || {})[track.parentTrackId] || 1
+            : null;
+          const requiredParentLevel = track.requiredParentLevel || 5;
+          const isBranchUnlocked = !isBranch ||
+            parentLevel >= requiredParentLevel ||
+            Boolean((unlockedPhases || {})[track.id]);
+
+          const branchTracks = isTrunk
+            ? (track.branchIds || []).map((branchId) => {
+                const found = MASTER_PATHWAYS.find((t) => t.id === branchId);
+                const fallbackTitles = {
+                  one_arm_pushup: 'One-Arm Push-Up',
+                  planche_pushup: 'Planche Push-Up'
+                };
+                return {
+                  id: branchId,
+                  title: found?.title || fallbackTitles[branchId] || branchId
+                };
+              })
+            : [];
+
+          const handleBranchGateClick = (e) => {
+            if (isBranch && !isBranchUnlocked) {
+              e.stopPropagation();
+              setPendingUnlockTrack?.(track);
+            }
+          };
+
           return (
-            <div key={track.id} id={track.id} className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl scroll-mt-6">
+            <div
+              key={track.id}
+              id={track.id}
+              className={`bg-slate-900 border rounded-2xl overflow-hidden shadow-xl scroll-mt-6 ${
+                isBranch
+                  ? isBranchUnlocked
+                    ? 'border-cyan-500/30 ml-0 md:ml-6'
+                    : 'border-amber-500/30 ml-0 md:ml-6'
+                  : 'border-slate-800'
+              }`}
+            >
 
               {/* Collapsible Header */}
               <div
-                onClick={() => setExpandedPathway(isExpanded ? null : track.id)}
+                onClick={(e) => {
+                  if (isBranch && !isBranchUnlocked) {
+                    handleBranchGateClick(e);
+                    return;
+                  }
+                  setExpandedPathway(isExpanded ? null : track.id);
+                }}
                 className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/80 cursor-pointer hover:bg-slate-800/50 transition"
               >
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
                       {track.badge || track.category}
                     </span>
+                    {isBranch && (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                        <GitBranch className="w-3 h-3" />
+                        Branch of {parentTrack?.title || 'Push-Up Foundation'}
+                      </span>
+                    )}
+                    {isBranch && !isBranchUnlocked && (
+                      <button
+                        type="button"
+                        onClick={handleBranchGateClick}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition"
+                      >
+                        <LockIcon className="w-3 h-3" />
+                        Requires Level {requiredParentLevel} in {parentTrack?.title || 'Push-Up & Pushing Variations'} (currently Lvl {parentLevel})
+                      </button>
+                    )}
                     <span className="text-xs text-slate-400 font-medium">Level {currentLevel} of {has10Levels ? 10 : 5}</span>
                   </div>
                   <h3 className="text-xl font-bold text-slate-100 mt-2">{track.title}</h3>
@@ -248,7 +342,8 @@ export default function SkillPathwaysView({
                   <div className="flex items-center gap-1 bg-slate-950 p-1.5 rounded-xl border border-slate-800" onClick={(e) => e.stopPropagation()}>
                     <span className="text-xs font-semibold text-slate-400 px-2 hidden md:inline">Set Level:</span>
                     {activeList?.map((lvl) => {
-                      const isLocked = has10Levels && lvl.level > 5 && !isPhase2Unlocked;
+                      const isPhaseLocked = has10Levels && lvl.level > 5 && !isPhase2Unlocked;
+                      const isLocked = isPhaseLocked || (isBranch && !isBranchUnlocked);
                       return (
                         <button
                           key={lvl.level}
@@ -257,7 +352,7 @@ export default function SkillPathwaysView({
                             else setPendingUnlockTrack(track);
                           }}
                           className={`w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ${
-                            (userLevels || {})[track.id] === lvl.level
+                            (userLevels || {})[track.id] === lvl.level && !isLocked
                               ? 'bg-emerald-500 text-slate-950 font-black shadow-md shadow-emerald-500/20'
                               : isLocked
                                 ? 'bg-slate-950/50 text-slate-600 cursor-not-allowed'
@@ -347,7 +442,14 @@ export default function SkillPathwaysView({
                       </button>
 
                       <button
-                        onClick={() => onAddToCart({ trackId: track.id, levelData: activeLevelData })}
+                        onClick={() => {
+                          if (isBranch && !isBranchUnlocked) {
+                            setPendingUnlockTrack?.(track);
+                            return;
+                          }
+                          setLoggingExercise?.({ trackId: track.id, levelData: activeLevelData });
+                          onAddToCart({ trackId: track.id, levelData: activeLevelData });
+                        }}
                         className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/10 text-sm whitespace-nowrap"
                       >
                         <Plus className="w-4 h-4 stroke-[3]" />
@@ -392,9 +494,10 @@ export default function SkillPathwaysView({
                     <div className="text-xs font-semibold text-slate-400 mb-3">Progression Continuum (Phase {activePhaseTab}):</div>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       {activeList?.map((lvl) => {
-                        const isLocked = has10Levels && lvl.level > 5 && !isPhase2Unlocked;
-                        const isCurrent = lvl.level === currentLevel;
-                        const isPassed = lvl.level < currentLevel;
+                        const isPhaseLocked = has10Levels && lvl.level > 5 && !isPhase2Unlocked;
+                        const isLocked = isPhaseLocked || (isBranch && !isBranchUnlocked);
+                        const isCurrent = lvl.level === currentLevel && !isLocked;
+                        const isPassed = lvl.level < currentLevel && !isLocked;
 
                         return (
                           <div
@@ -464,6 +567,38 @@ export default function SkillPathwaysView({
                       })}
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* Trunk Footer Row: Unlocks */}
+              {isTrunk && branchTracks.length > 0 && (
+                <div className="px-6 py-3 bg-slate-950/70 border-t border-slate-800/80 flex items-center gap-2 flex-wrap">
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mr-1">
+                    <GitBranch className="w-3.5 h-3.5 text-cyan-400" />
+                    Unlocks:
+                  </span>
+                  {branchTracks.map((branch) => {
+                    const branchTrackDef = MASTER_PATHWAYS.find((t) => t.id === branch.id);
+                    const reqLvl = branchTrackDef?.requiredParentLevel || 5;
+                    const unlocked = currentLevel >= reqLvl || Boolean((unlockedPhases || {})[branch.id]);
+
+                    return (
+                      <button
+                        key={branch.id}
+                        type="button"
+                        onClick={() => scrollToTrack(branch.id)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition ${
+                          unlocked
+                            ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20'
+                            : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500/40 hover:text-amber-200'
+                        }`}
+                      >
+                        {!unlocked && <LockIcon className="w-3 h-3 text-amber-400" />}
+                        <span>{branch.title}</span>
+                        <ArrowUpRight className="w-3 h-3 opacity-75" />
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
