@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import ExerciseCartCard from './activeWorkout/ExerciseCartCard';
 import CircuitTrackerCard from './activeWorkout/CircuitTrackerCard';
+import ExerciseGuideModal from '../workout/ExerciseGuideModal';
 import { useActiveWorkoutRows } from '../../hooks/useActiveWorkoutRows';
 import {
   isCompletedSet,
@@ -93,6 +94,7 @@ export default function ActiveWorkoutView({
   const [workoutTime, setWorkoutTime] = useState(getCurrentLocalTime());
   const [confirmingClearRoutine, setConfirmingClearRoutine] = useState(false);
   const [confirmingClearCart, setConfirmingClearCart] = useState(false);
+  const [guideExercise, setGuideExercise] = useState(null);
 
   // Whether warm-up sets count toward total session tonnage/volume (default: excluded)
   const [countWarmupsInVolume, setCountWarmupsInVolume] = useState(false);
@@ -396,6 +398,7 @@ export default function ActiveWorkoutView({
           onToggleAssisted={handleToggleAssisted}
           onChangeAssistanceType={handleChangeAssistanceType}
           onAddSetRow={handleAddSetRow}
+          onOpenGuide={(ex) => setGuideExercise(ex)}
         />
 
         {/* Pair as Superset Toggle Between Adjacent Cards */}
@@ -873,6 +876,13 @@ export default function ActiveWorkoutView({
           <span>{finishLabel}</span>
         </button>
       </div>
+
+      {guideExercise && (
+        <ExerciseGuideModal
+          exercise={guideExercise}
+          onClose={() => setGuideExercise(null)}
+        />
+      )}
     </div>
   );
 }
