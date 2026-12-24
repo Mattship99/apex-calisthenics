@@ -3,7 +3,8 @@ import {
   Timer as TimerIcon, ChevronRight,
   Play, Pause, RotateCcw, Award,
   ShieldAlert, Calendar, Clock,
-  Link2, Unlink, Layers, CheckSquare
+  Link2, Unlink, Layers, CheckSquare,
+  Sparkles, SlidersHorizontal, ChevronDown, ChevronUp, Check
 } from 'lucide-react';
 import ExerciseCartCard from './activeWorkout/ExerciseCartCard';
 import CircuitTrackerCard from './activeWorkout/CircuitTrackerCard';
@@ -21,6 +22,13 @@ import {
   formatSecondsToMSS,
   sanitizeForFirebase
 } from '../../utils/workoutHistoryHelpers';
+import {
+  EQUIPMENT_OPTIONS,
+  generateBalancedWorkout
+} from '../../utils/workoutGenerator';
+import { MASTER_PATHWAYS } from '../../data/constants';
+
+const DEFAULT_GEAR_IDS = ['pullup_bar', 'dip_bars', 'bench', 'rings', 'wall', 'bands'];
 
 export default function ActiveWorkoutView({
   activeWorkout,
@@ -58,7 +66,13 @@ export default function ActiveWorkoutView({
   removeSet,
   setActiveTab,
   pastWorkouts = [],
-  workoutHistory = []
+  workoutHistory = [],
+  availableGear,
+  onToggleGear,
+  onSetGearPreset,
+  onBulkAddToCart,
+  userLevels = {},
+  unlockedPhases = {}
 }) {
   const getCurrentLocalDate = () => {
     const now = new Date();
@@ -83,6 +97,15 @@ export default function ActiveWorkoutView({
   // Whether warm-up sets count toward total session tonnage/volume (default: excluded)
   const [countWarmupsInVolume, setCountWarmupsInVolume] = useState(false);
 
+  // Collapsible "My Gear" bar & safe local fallback when parent props aren't passed
+  const [showGearBar, setShowGearBar] = useState(false);
+  const [localGear, setLocalGear] = useState(() =>
+    Array.isArray(availableGear) ? availableGear : DEFAULT_GEAR_IDS
+  );
+
+  // Optional brief status message after generating a workout
+  const [generatorFeedback, setGeneratorFeedback] = useState('');
+
   // Local superset override map for on-the-fly pairing when parent doesn't supply onToggleSupersetPair
   const [localSupersetGroups, setLocalSupersetGroups] = useState({});
 
@@ -99,6 +122,61 @@ export default function ActiveWorkoutView({
   const historySource = Array.isArray(workoutHistory) && workoutHistory.length > 0
     ? workoutHistory
     : (Array.isArray(pastWorkouts) ? pastWorkouts : []);
+
+  const effectiveGear = Array.isArray(availableGear) ? availableGear : localGear;
+  const isFloorOnly = effectiveGear.length === 0;
+
+  const handleToggleGearItem = (gearId) => {
+    if (typeof onToggleGear === 'function') {
+      onToggleGear(gearId);
+      return;
+    }
+    setLocalGear(prev =>
+      prev.includes(gearId) ? prev.filter(id => id !== gearId) : [...prev, gearId]
+    );
+  };
+
+  const handleQuickGearPreset = (preset) => {
+    if (typeof onSetGearPreset === 'function') {
+      onSetGearPreset(preset);
+      return;
+    }
+    if (preset === 'floor_only' || preset === 'none') {
+      setLocalGear([]);
+    } else if (preset === 'all') {
+      setLocalGear(
+        Array.isArray(EQUIPMENT_OPTIONS) && EQUIPMENT_OPTIONS.length > 0
+          ? EQUIPMENT_OPTIONS.map(opt => opt.id)
+          : DEFAULT_GEAR_IDS
+      );
+    }
+  };
+
+  const handleGenerateBalancedWorkout = () => {
+    const result = generateBalancedWorkout({
+      workoutHistory: historySource,
+      userLevels,
+      unlockedPhases,
+      masterPathways: MASTER_PATHWAYS,
+      availableGear: effectiveGear,
+      lookbackDays: 7
+    });
+
+    const itemsToAdd = Array.isArray(result)
+      ? result
+      : (result?.items || result?.plannedItems || result?.exercises || []);
+
+    if (itemsToAdd.length > 0 && typeof onBulkAddToCart === 'function') {
+      onBulkAddToCart(itemsToAdd);
+      setGeneratorFeedback(`Added ${itemsToAdd.length} balanced movements${isFloorOnly ? ' (Floor Only)' : ''}.`);
+    } else if (itemsToAdd.length === 0) {
+      setGeneratorFeedback('No matching movements found for your current gear.');
+    } else {
+      setGeneratorFeedback('Unable to add generated workout right now.');
+    }
+
+    setTimeout(() => setGeneratorFeedback(''), 4000);
+  };
 
   const hasActiveRoutineItems = Boolean(activeWorkout?.plannedItems && activeWorkout.plannedItems.length > 0);
   const rawPlannedItems = hasActiveRoutineItems
@@ -565,6 +643,31 @@ export default function ActiveWorkoutView({
             <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
               <button
                 type="button"
+                onClick={handleGenerateBalancedWorkout}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition"
+                title="Generate a balanced 4–5 movement session from your last 7 logged workout days and available gear"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Auto-Build
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowGearBar(prev => !prev)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                  showGearBar || isFloorOnly
+                    ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40'
+                    : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-cyan-300 hover:border-cyan-500/30'
+                }`}
+                title="Override available equipment for this session"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                My Gear ({isFloorOnly ? 'Floor Only' : effectiveGear.length})
+                {showGearBar ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setCountWarmupsInVolume(prev => !prev)}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
                   countWarmupsInVolume
@@ -638,18 +741,96 @@ export default function ActiveWorkoutView({
             </div>
           </div>
 
+          {/* Collapsible "My Gear" Quick-Override Bar */}
+          {showGearBar && (
+            <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                  Available Equipment for Auto-Build
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleQuickGearPreset('floor_only')}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
+                      isFloorOnly
+                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                        : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-amber-300 hover:border-amber-500/30'
+                    }`}
+                  >
+                    Floor Only
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleQuickGearPreset('all')}
+                    className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 text-slate-400 border border-slate-700 hover:text-emerald-300 hover:border-emerald-500/30 transition"
+                  >
+                    Select All
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {(EQUIPMENT_OPTIONS || []).map((opt) => {
+                  const isChecked = effectiveGear.includes(opt.id);
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleToggleGearItem(opt.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                        isChecked
+                          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                          : 'bg-slate-900/80 text-slate-500 border-slate-800 hover:border-slate-700 hover:text-slate-300'
+                      }`}
+                    >
+                      <span
+                        className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
+                          isChecked
+                            ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                            : 'border-slate-600 bg-slate-950'
+                        }`}
+                      >
+                        {isChecked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                      </span>
+                      {opt.label || opt.name || opt.id}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {generatorFeedback && (
+            <div className="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+              {generatorFeedback}
+            </div>
+          )}
+
           {plannedItems.length === 0 ? (
             <div className="p-8 text-center bg-slate-950/50 rounded-xl border border-slate-800/80 mt-2">
               <CheckSquare className="w-8 h-8 text-slate-600 mx-auto mb-2" />
               <p className="text-slate-300 font-medium text-xs">Your workout cart is empty.</p>
-              <p className="text-[11px] text-slate-500 mt-1 mb-4">Go to the Skills Pathway to add exercises!</p>
-              <button
-                type="button"
-                onClick={() => setActiveTab && setActiveTab('roadmap')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-xl border border-emerald-500/30 transition"
-              >
-                View Skill Pathways <ChevronRight className="w-3.5 h-3.5" />
-              </button>
+              <p className="text-[11px] text-slate-500 mt-1 mb-4">
+                Generate a balanced session from your recent training or browse Skill Pathways.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleGenerateBalancedWorkout}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-4 py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Generate Balanced Workout
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab && setActiveTab('roadmap')}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-xl border border-emerald-500/30 transition"
+                >
+                  View Skill Pathways <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           ) : (
             <div className="space-y-4 pt-1">
