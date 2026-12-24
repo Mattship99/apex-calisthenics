@@ -26,6 +26,9 @@ export default function AppModals({
   isBuildingRoutine,
   onCloseRoutineBuilder,
   onSaveRoutine,
+  editingRoutine,
+  onCloseEditRoutine,
+  onUpdateRoutine,
   loggingExercise,
   onCloseLoggingExercise,
   editingSet,
@@ -82,6 +85,17 @@ export default function AppModals({
         <RoutineBuilderModal
           onClose={onCloseRoutineBuilder}
           onSave={onSaveRoutine}
+        />
+      )}
+
+      {Boolean(editingRoutine) && (
+        <RoutineBuilderModal
+          initialRoutine={editingRoutine}
+          onUpdate={(updated) => {
+            onUpdateRoutine?.(updated);
+            onCloseEditRoutine?.();
+          }}
+          onClose={onCloseEditRoutine}
         />
       )}
 
