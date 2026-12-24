@@ -99,6 +99,7 @@ export default function App() {
   const [editingSet, setEditingSet] = useState(null);
 
   const [isBuildingRoutine, setIsBuildingRoutine] = useState(false);
+  const [editingRoutine, setEditingRoutine] = useState(null);
   const [pathwaySearch, setPathwaySearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePhaseTab, setActivePhaseTab] = useState('1-5');
@@ -336,11 +337,20 @@ export default function App() {
       try {
         const routinesDocRef = doc(db, 'users', user.uid, 'settings', 'customRoutines');
         const customOnly = newRoutines.filter((r) => typeof r.id === 'number' && r.id > 1000000);
-        await setDoc(routinesDocRef, { routines: customOnly }, { merge: true });
+        await setDoc(routinesDocRef, { routines: sanitizeForFirebase(customOnly) }, { merge: true });
       } catch (err) {
         console.error('Failed to sync routines:', err);
       }
     }
+  };
+
+  const handleUpdateRoutine = async (updatedRoutine) => {
+    if (!updatedRoutine || updatedRoutine.id === undefined || updatedRoutine.id === null) return;
+    const updatedRoutines = (routines || []).map((r) =>
+      r.id === updatedRoutine.id ? { ...r, ...updatedRoutine } : r
+    );
+    await saveRoutinesToFirebase(updatedRoutines);
+    setEditingRoutine(null);
   };
 
   const deleteRoutine = (routineId) => {
@@ -1054,6 +1064,7 @@ export default function App() {
             setExpandedRoutine={setExpandedRoutine}
             startRoutineSession={startRoutineSession}
             deleteRoutine={deleteRoutine}
+            onEditRoutine={(routine) => setEditingRoutine(routine)}
             setIsBuildingRoutine={setIsBuildingRoutine}
           />
         )}
@@ -1130,6 +1141,9 @@ export default function App() {
         isBuildingRoutine={isBuildingRoutine}
         onCloseRoutineBuilder={() => setIsBuildingRoutine(false)}
         onSaveRoutine={(newRoutine) => saveRoutinesToFirebase([...routines, newRoutine])}
+        editingRoutine={editingRoutine}
+        onCloseEditRoutine={() => setEditingRoutine(null)}
+        onUpdateRoutine={handleUpdateRoutine}
         loggingExercise={loggingExercise}
         onCloseLoggingExercise={() => setLoggingExercise(null)}
         editingSet={editingSet}
