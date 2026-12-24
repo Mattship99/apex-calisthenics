@@ -277,6 +277,28 @@ function getUnlockedLevelForPathway(pathway, userLevels = {}, unlockedPhases = {
   return Math.max(1, numericLevel);
 }
 
+function isBranchPathwayLocked(pathway, userLevels = {}, unlockedPhases = {}) {
+  const isBranch = Boolean(pathway?.isBranch || pathway?.parentTrackId);
+  if (!isBranch) return false;
+
+  const parentTrackId = pathway?.parentTrackId;
+  if (!parentTrackId) return false;
+
+  const rawParentLevel = userLevels?.[parentTrackId] ?? 1;
+  const parentLevel = Number.isFinite(Number(rawParentLevel)) ? Number(rawParentLevel) : 1;
+
+  const rawRequiredLevel = pathway?.requiredParentLevel ?? 5;
+  const requiredParentLevel = Number.isFinite(Number(rawRequiredLevel))
+    ? Number(rawRequiredLevel)
+    : 5;
+
+  const explicitlyUnlocked = Boolean(
+    unlockedPhases?.[pathway.id] ?? (pathway.trackId && unlockedPhases?.[pathway.trackId])
+  );
+
+  return parentLevel < requiredParentLevel && !explicitlyUnlocked;
+}
+
 function collectCandidateExercises(pathway, maxLevel, availableGear) {
   const rawExercises = Array.isArray(pathway.exercises)
     ? pathway.exercises
@@ -327,7 +349,7 @@ function toCartItem(candidate, index) {
 
 /**
  * Generates a balanced 4-5 exercise session based on the last 7 unique logged workout days,
- * recent straight-arm/grip tendon fatigue, unlocked levels/phases, and available equipment.
+ * recent straight-arm/grip tendon fatigue, unlocked levels/phases, branch gating, and available equipment.
  */
 export function generateBalancedWorkout({
   workoutHistory = [],
@@ -398,6 +420,10 @@ export function generateBalancedWorkout({
   const poolsByCategory = { Push: [], Pull: [], Legs: [], Core: [] };
 
   for (const pathway of pathways) {
+    if (isBranchPathwayLocked(pathway, userLevels, unlockedPhases)) {
+      continue;
+    }
+
     const cat =
       normalizeCategory(pathway.category) ||
       normalizeCategory(pathway.trackId) ||
