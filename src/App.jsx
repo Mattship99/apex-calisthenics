@@ -1,25 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  signOut, 
-  onAuthStateChanged,
-  signInAnonymously
-} from 'firebase/auth';
-import { 
-  collection, 
-  doc, 
-  setDoc, 
-  onSnapshot, 
-  addDoc, 
+import { signOut } from 'firebase/auth';
+import {
+  collection,
+  doc,
+  setDoc,
+  addDoc,
   deleteDoc,
   getDoc
 } from 'firebase/firestore';
 
-// IMPORTING FIREBASE AND CONSTANTS
+// IMPORTING FIREBASE, HOOKS, AND CONSTANTS
 import { auth, db } from './services/firebase';
-import { 
-  MASTER_PATHWAYS, 
-  DEFAULT_CIRCUITS, 
-  LADDER_RUNGS 
+import {
+  STORAGE_KEYS,
+  DEFAULT_WORKOUT_STATE,
+  sanitizeForFirebase,
+  isCompletedSet,
+  useFirestoreWorkoutSync
+} from './hooks/useFirestoreWorkoutSync';
+import {
+  MASTER_PATHWAYS,
+  LADDER_RUNGS
 } from './data/constants';
 
 // IMPORTING MODALS & DASHBOARD COMPONENTS
@@ -36,129 +37,53 @@ import RoutinesView from './components/views/RoutinesView';
 import MobilityView from './components/views/MobilityView';
 import HistoryView from './components/views/HistoryView';
 
-import { 
-  Dumbbell, Zap, BarChart3, Activity, Layers, LogIn, LogOut, 
+import {
+  Dumbbell, Zap, BarChart3, Activity, Layers, LogIn, LogOut,
   User as UserIcon, HeartPulse, ShoppingCart, Target
 } from 'lucide-react';
 
-const STORAGE_KEYS = {
-  ACTIVE_TAB: 'apex_active_tab',
-  ACTIVE_WORKOUT: 'apex_active_workout',
-  DRAFT_WORKOUT: 'apex_draft_workout',
-  SESSION_NOTES: 'apex_session_notes',
-  EXERCISE_NOTES: 'apex_exercise_notes'
-};
-
-const DEFAULT_WORKOUT_STATE = {
-  sessionId: null,
-  date: new Date().toISOString().split('T')[0],
-  title: 'Calisthenics Progression Session',
-  sets: [],
-  plannedItems: null,
-  restDuration: 90
-};
-
-const readLocalJson = (key, fallback) => {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    return parsed ?? fallback;
-  } catch (err) {
-    console.warn(`Failed to parse localStorage key "${key}":`, err);
-    return fallback;
-  }
-};
-
-const normalizeExerciseNotesMap = (raw) => {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
-  return Object.entries(raw).reduce((acc, [key, value]) => {
-    if (typeof key === 'string' && key.trim() && typeof value === 'string') {
-      acc[key.trim()] = value;
-    }
-    return acc;
-  }, {});
-};
-
-// Includes completed warm-up sets (setType === 'warmup' / isWarmup === true) in session set counts
-const isCompletedSet = (setItem) => {
-  if (!setItem || typeof setItem !== 'object') return false;
-  return setItem.completed === true || setItem.isDone === true;
-};
-
 export default function App() {
-  // Helper utility to recursively sanitize objects/arrays for Firebase (converts undefined to null)
-  const sanitizeForFirebase = (data) => {
-    if (data === undefined) return null;
-    if (data === null || typeof data !== 'object') return data;
-
-    if (Array.isArray(data)) {
-      return data.map(item => sanitizeForFirebase(item));
-    }
-
-    const sanitized = {};
-    for (const key of Object.keys(data)) {
-      const val = data[key];
-      sanitized[key] = val === undefined ? null : sanitizeForFirebase(val);
-    }
-    return sanitized;
-  };
-
   const [activeTab, setActiveTab] = useState(() => {
     return localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB) || 'roadmap';
   });
-  const [user, setUser] = useState(null);
+
+  const {
+    user,
+    workoutHistory,
+    userLevels,
+    setUserLevels,
+    unlockedPhases,
+    setUnlockedPhases,
+    routines,
+    setRoutines,
+    activeWorkout,
+    setActiveWorkout,
+    draftWorkout,
+    setDraftWorkout,
+    sessionNotes,
+    setSessionNotes,
+    exerciseNotes,
+    setExerciseNotes,
+    expandedActiveLogs,
+    setExpandedActiveLogs,
+    toggleActiveLogGroup,
+    skipNextBackupRef
+  } = useFirestoreWorkoutSync({ activeTab });
+
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
 
   // Accordion UI States for Menus
   const [expandedPathway, setExpandedPathway] = useState(null);
   const [expandedRoutine, setExpandedRoutine] = useState(null);
-    
-  // Accordion UI States for Logs (De-Clutter Feature)
-  const [expandedActiveLogs, setExpandedActiveLogs] = useState({});
-  const [expandedHistoryLogs, setExpandedHistoryLogs] = useState({});
 
-  const [userLevels, setUserLevels] = useState({});
-  const [unlockedPhases, setUnlockedPhases] = useState({});
+  // Accordion UI States for Logs (De-Clutter Feature)
+  const [expandedHistoryLogs, setExpandedHistoryLogs] = useState({});
   const [pendingUnlockTrack, setPendingUnlockTrack] = useState(null);
 
-  // Hydrate immediately from localStorage before Firebase connects
-  const [activeWorkout, setActiveWorkout] = useState(() => {
-    const saved = readLocalJson(STORAGE_KEYS.ACTIVE_WORKOUT, null);
-    if (!saved || typeof saved !== 'object') {
-      return { ...DEFAULT_WORKOUT_STATE };
-    }
-    return {
-      ...DEFAULT_WORKOUT_STATE,
-      ...saved,
-      sets: Array.isArray(saved.sets) ? saved.sets : [],
-      plannedItems: saved.plannedItems || null,
-      restDuration: saved.restDuration || 90
-    };
-  });
-  
-  // Workout Cart / Draft Workout State hydrated from localStorage
-  const [draftWorkout, setDraftWorkout] = useState(() => {
-    return readLocalJson(STORAGE_KEYS.DRAFT_WORKOUT, null);
-  });
-
-  // Level 2: Ephemeral session notes hydrated from localStorage
-  const [sessionNotes, setSessionNotes] = useState(() => {
-    return localStorage.getItem(STORAGE_KEYS.SESSION_NOTES) || '';
-  });
-
-  // Level 1: Persistent pinned form cues keyed by exercise name/ID
-  const [exerciseNotes, setExerciseNotes] = useState(() => {
-    return normalizeExerciseNotesMap(readLocalJson(STORAGE_KEYS.EXERCISE_NOTES, {}));
-  });
-
-  const [workoutHistory, setWorkoutHistory] = useState([]);
   const [selectedExerciseDemo, setSelectedExerciseDemo] = useState(null);
   const [loggingExercise, setLoggingExercise] = useState(null);
   const [editingSet, setEditingSet] = useState(null);
-
-  const [routines, setRoutines] = useState(DEFAULT_CIRCUITS);
 
   const [isBuildingRoutine, setIsBuildingRoutine] = useState(false);
   const [pathwaySearch, setPathwaySearch] = useState('');
@@ -175,260 +100,6 @@ export default function App() {
   const [activeCircuit, setActiveCircuit] = useState(null);
   const [roundTally, setRoundTally] = useState(0);
 
-  // Tracks whether initial hydration check completed for the current user
-  const hydratedUserRef = useRef(null);
-  // Prevents debounced backup from re-writing right after a teardown/finish
-  const skipNextBackupRef = useRef(false);
-
-  // Save active tab to localStorage whenever it changes
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, activeTab);
-  }, [activeTab]);
-
-  // Auto-save activeWorkout, draftWorkout, sessionNotes, and Level 1 exerciseNotes to localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.ACTIVE_WORKOUT, JSON.stringify(activeWorkout));
-    } catch (err) {
-      console.error('Failed to write activeWorkout to localStorage:', err);
-    }
-  }, [activeWorkout]);
-
-  useEffect(() => {
-    try {
-      if (draftWorkout) {
-        localStorage.setItem(STORAGE_KEYS.DRAFT_WORKOUT, JSON.stringify(draftWorkout));
-      } else {
-        localStorage.removeItem(STORAGE_KEYS.DRAFT_WORKOUT);
-      }
-    } catch (err) {
-      console.error('Failed to write draftWorkout to localStorage:', err);
-    }
-  }, [draftWorkout]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.SESSION_NOTES, sessionNotes);
-    } catch (err) {
-      console.error('Failed to write sessionNotes to localStorage:', err);
-    }
-  }, [sessionNotes]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(exerciseNotes));
-    } catch (err) {
-      console.error('Failed to write exerciseNotes to localStorage:', err);
-    }
-  }, [exerciseNotes]);
-
-  // Debounced 1.5s backup to users/${user.uid}/activeSession/current whenever session state changes
-  useEffect(() => {
-    if (!user) return;
-    if (skipNextBackupRef.current) {
-      skipNextBackupRef.current = false;
-      return;
-    }
-
-    const timeoutId = setTimeout(async () => {
-      try {
-        const currentSessionRef = doc(db, 'users', user.uid, 'activeSession', 'current');
-        const payload = sanitizeForFirebase({
-          activeWorkout,
-          draftWorkout,
-          sessionNotes,
-          updatedAt: new Date().toISOString()
-        });
-        await setDoc(currentSessionRef, payload, { merge: true });
-      } catch (err) {
-        console.error('Failed to sync real-time active session backup:', err);
-      }
-    }, 1500);
-
-    return () => clearTimeout(timeoutId);
-  }, [user, activeWorkout, draftWorkout, sessionNotes]);
-
-  // Auth observer
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-      } else {
-        hydratedUserRef.current = null;
-        signInAnonymously(auth).catch(() => {});
-      }
-    });
-    return () => unsubscribe();
-  }, []);
-
-  // Sync with Firestore per authenticated user + cross-device hydration fallback
-  useEffect(() => {
-    if (!user) return;
-
-    // On initial login/auth load, hydrate Level 1 exerciseNotes and (if local is empty) active session
-    if (hydratedUserRef.current !== user.uid) {
-      hydratedUserRef.current = user.uid;
-
-      const localHasActiveWorkout =
-        (Array.isArray(activeWorkout.sets) && activeWorkout.sets.length > 0) ||
-        (Array.isArray(activeWorkout.plannedItems) && activeWorkout.plannedItems.length > 0) ||
-        Boolean(activeWorkout.sessionId);
-      const localHasDraftWorkout =
-        Boolean(draftWorkout?.queuedExercises && draftWorkout.queuedExercises.length > 0);
-      const localHasNotes = Boolean(sessionNotes && sessionNotes.trim().length > 0);
-
-      (async () => {
-        try {
-          const exerciseNotesRef = doc(db, 'users', user.uid, 'metadata', 'exerciseNotes');
-          const notesSnap = await getDoc(exerciseNotesRef);
-          if (notesSnap.exists()) {
-            const cloudNotes = normalizeExerciseNotesMap(notesSnap.data());
-            setExerciseNotes(prev => {
-              const merged = { ...cloudNotes, ...prev };
-              try {
-                localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(merged));
-              } catch (err) {
-                console.error('Failed to cache merged exerciseNotes to localStorage:', err);
-              }
-              return merged;
-            });
-          }
-        } catch (err) {
-          console.error('Failed to hydrate exerciseNotes from Firestore:', err);
-        }
-
-        if (!localHasActiveWorkout && !localHasDraftWorkout && !localHasNotes) {
-          try {
-            const currentSessionRef = doc(db, 'users', user.uid, 'activeSession', 'current');
-            const snap = await getDoc(currentSessionRef);
-            if (snap.exists()) {
-              const cloudData = snap.data() || {};
-              if (cloudData.activeWorkout) {
-                const hydratedWorkout = {
-                  ...DEFAULT_WORKOUT_STATE,
-                  ...cloudData.activeWorkout,
-                  sets: Array.isArray(cloudData.activeWorkout.sets) ? cloudData.activeWorkout.sets : [],
-                  plannedItems: cloudData.activeWorkout.plannedItems || null,
-                  restDuration: cloudData.activeWorkout.restDuration || 90
-                };
-                setActiveWorkout(hydratedWorkout);
-                localStorage.setItem(STORAGE_KEYS.ACTIVE_WORKOUT, JSON.stringify(hydratedWorkout));
-              }
-              if (cloudData.draftWorkout) {
-                setDraftWorkout(cloudData.draftWorkout);
-                localStorage.setItem(STORAGE_KEYS.DRAFT_WORKOUT, JSON.stringify(cloudData.draftWorkout));
-              }
-              if (typeof cloudData.sessionNotes === 'string' && cloudData.sessionNotes.length > 0) {
-                setSessionNotes(cloudData.sessionNotes);
-                localStorage.setItem(STORAGE_KEYS.SESSION_NOTES, cloudData.sessionNotes);
-              }
-            }
-          } catch (err) {
-            console.error('Failed to hydrate active session from Firestore:', err);
-          }
-        }
-      })();
-    }
-
-    // Live sync for Level 1 persistent pinned form cues
-    const exerciseNotesRef = doc(db, 'users', user.uid, 'metadata', 'exerciseNotes');
-    const unsubscribeExerciseNotes = onSnapshot(exerciseNotesRef, (docSnap) => {
-      if (docSnap.exists()) {
-        const cloudNotes = normalizeExerciseNotesMap(docSnap.data());
-        setExerciseNotes(cloudNotes);
-        try {
-          localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(cloudNotes));
-        } catch (err) {
-          console.error('Failed to sync exerciseNotes to localStorage:', err);
-        }
-      }
-    });
-
-    // Load History safely with robust timestamp and backdated date handling
-    const sessionsRef = collection(db, 'users', user.uid, 'sessions');
-    const unsubscribeSessions = onSnapshot(sessionsRef, (snapshot) => {
-      const docs = snapshot.docs.map(d => {
-        const data = d.data();
-        const workoutDate = data.date || new Date().toISOString().split('T')[0];
-        const createdAt = data.createdAt || `${workoutDate}T00:00:00.000Z`;
-        const sets = Array.isArray(data.sets) ? data.sets : [];
-        const completedSetsCount = sets.filter(isCompletedSet).length;
-        return {
-          id: d.id,
-          ...data,
-          sets,
-          setsCount: typeof data.setsCount === 'number' ? data.setsCount : completedSetsCount,
-          date: workoutDate,
-          createdAt: createdAt
-        };
-      });
-      docs.sort((a, b) => new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0));
-      setWorkoutHistory(docs || []);
-    });
-
-    // Load Level Progress safely
-    const levelsDocRef = doc(db, 'users', user.uid, 'settings', 'userLevels');
-    const unsubscribeLevels = onSnapshot(levelsDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        setUserLevels(prev => ({ ...prev, ...(docSnap.data() || {}) }));
-      }
-    });
-
-    // Load Unlocked Phases safely
-    const phasesDocRef = doc(db, 'users', user.uid, 'settings', 'unlockedPhases');
-    const unsubscribePhases = onSnapshot(phasesDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        setUnlockedPhases(prev => ({ ...prev, ...(docSnap.data() || {}) }));
-      }
-    });
-
-    // Load Custom Routines safely
-    const routinesDocRef = doc(db, 'users', user.uid, 'settings', 'customRoutines');
-    const unsubscribeRoutines = onSnapshot(routinesDocRef, async (docSnap) => {
-      if (docSnap.exists() && docSnap.data().routines) {
-        const cloudRoutines = docSnap.data().routines;
-        const validRoutines = Array.isArray(cloudRoutines) ? cloudRoutines : [];
-        const customOnly = validRoutines.filter(r => typeof r.id === 'number' && r.id > 1000000);
-        setRoutines([...DEFAULT_CIRCUITS, ...customOnly]);
-      } else {
-        setRoutines(DEFAULT_CIRCUITS);
-      }
-    });
-
-    // Load Active Workout State safely
-    const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
-    const unsubscribeActiveWorkout = onSnapshot(activeWorkoutDocRef, (docSnap) => {
-      if (docSnap.exists() && docSnap.data().session) {
-        const sessionData = docSnap.data().session;
-        setActiveWorkout({
-          ...sessionData,
-          sets: sessionData.sets || [],
-          plannedItems: sessionData.plannedItems || null
-        });
-      }
-    });
-
-    // Load Draft Workout (Cart) safely
-    const draftWorkoutDocRef = doc(db, 'users', user.uid, 'workouts', 'draft');
-    const unsubscribeDraftWorkout = onSnapshot(draftWorkoutDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        setDraftWorkout(docSnap.data());
-      } else {
-        setDraftWorkout(null);
-      }
-    });
-
-    return () => {
-      unsubscribeExerciseNotes();
-      unsubscribeSessions();
-      unsubscribeLevels();
-      unsubscribePhases();
-      unsubscribeRoutines();
-      unsubscribeActiveWorkout();
-      unsubscribeDraftWorkout();
-    };
-  }, [user]);
-
   // Level 1 handler: update local state immediately and persist pinned cue to Firestore
   const handleUpdateExerciseNote = async (exerciseName, cueText) => {
     const key = typeof exerciseName === 'string' ? exerciseName.trim() : '';
@@ -436,7 +107,7 @@ export default function App() {
 
     const normalizedCue = typeof cueText === 'string' ? cueText : '';
 
-    setExerciseNotes(prev => {
+    setExerciseNotes((prev) => {
       const next = { ...prev, [key]: normalizedCue };
       try {
         localStorage.setItem(STORAGE_KEYS.EXERCISE_NOTES, JSON.stringify(next));
@@ -470,8 +141,7 @@ export default function App() {
       cartId: Date.now() + Math.random().toString(36).substr(2, 9)
     });
 
-    // Optimistically update local state for an instant UI reaction
-    setDraftWorkout(prev => ({
+    setDraftWorkout((prev) => ({
       ...prev,
       status: 'draft',
       queuedExercises: [...(prev?.queuedExercises || []), queuedExercise]
@@ -496,7 +166,7 @@ export default function App() {
         });
       }
     } catch (err) {
-      console.error("Error adding to workout cart:", err);
+      console.error('Error adding to workout cart:', err);
     }
   };
 
@@ -513,12 +183,11 @@ export default function App() {
       const updatedQueued = draftWorkout.queuedExercises.filter((_, index) => index !== indexToRemove);
       const updatedAt = new Date().toISOString();
 
-      // Immediately update local React state while preserving any other draft fields
-      setDraftWorkout(prev => prev ? {
+      setDraftWorkout((prev) => (prev ? {
         ...prev,
         queuedExercises: updatedQueued,
         updatedAt
-      } : null);
+      } : null));
 
       if (user) {
         try {
@@ -528,7 +197,7 @@ export default function App() {
             updatedAt
           }, { merge: true });
         } catch (err) {
-          console.error("Error removing exercise from workout cart:", err);
+          console.error('Error removing exercise from workout cart:', err);
         }
       }
     }
@@ -542,7 +211,7 @@ export default function App() {
         const sanitizedState = sanitizeForFirebase(newWorkoutState);
         await setDoc(activeWorkoutDocRef, { session: sanitizedState }, { merge: true });
       } catch (err) {
-        console.error("Failed to sync active workout state:", err);
+        console.error('Failed to sync active workout state:', err);
       }
     }
   };
@@ -552,16 +221,16 @@ export default function App() {
     if (user) {
       try {
         const routinesDocRef = doc(db, 'users', user.uid, 'settings', 'customRoutines');
-        const customOnly = newRoutines.filter(r => typeof r.id === 'number' && r.id > 1000000);
+        const customOnly = newRoutines.filter((r) => typeof r.id === 'number' && r.id > 1000000);
         await setDoc(routinesDocRef, { routines: customOnly }, { merge: true });
       } catch (err) {
-        console.error("Failed to sync routines:", err);
+        console.error('Failed to sync routines:', err);
       }
     }
   };
 
   const deleteRoutine = (routineId) => {
-    const updated = routines.filter(r => r.id !== routineId);
+    const updated = routines.filter((r) => r.id !== routineId);
     saveRoutinesToFirebase(updated);
   };
 
@@ -589,7 +258,7 @@ export default function App() {
     let interval = null;
     if (timerActive) {
       interval = setInterval(() => {
-        setTimerSeconds(sec => {
+        setTimerSeconds((sec) => {
           if (activeCircuit?.type === 'amrap') {
             if (sec <= 1) {
               setTimerActive(false);
@@ -626,7 +295,7 @@ export default function App() {
     setTimerSeconds(timerInitial);
   };
   const adjustTimer = (deltaSeconds) => {
-    setTimerSeconds(prev => Math.max(0, prev + deltaSeconds));
+    setTimerSeconds((prev) => Math.max(0, prev + deltaSeconds));
   };
 
   const formatTime = (totalSecs) => {
@@ -637,7 +306,7 @@ export default function App() {
 
   const updateLevel = async (trackId, newLevel, has10Levels) => {
     if (has10Levels && newLevel > 5 && !(unlockedPhases || {})[trackId]) {
-      const track = MASTER_PATHWAYS.find(t => t.id === trackId);
+      const track = MASTER_PATHWAYS.find((t) => t.id === trackId);
       setPendingUnlockTrack(track);
       return;
     }
@@ -660,7 +329,6 @@ export default function App() {
     updateLevel(trackId, 6, true);
   };
 
-  // Upgraded to handle both activeWorkout.plannedItems and draftWorkout.queuedExercises
   const adjustPlannedItemLevel = async (itemIndex, direction) => {
     let items = [];
     let isDraft = false;
@@ -675,15 +343,15 @@ export default function App() {
     }
 
     const currentItem = items[itemIndex];
-    const track = MASTER_PATHWAYS.find(t => t.id === currentItem.trackId);
+    const track = MASTER_PATHWAYS.find((t) => t.id === currentItem.trackId);
     if (!track) return;
 
     const maxLevel = track.levels6to10 ? 10 : 5;
     const newLevelNum = Math.max(1, Math.min(maxLevel, currentItem.level + direction));
-      
-    const newLevelData = track.levels1to5?.find(l => l.level === newLevelNum) || 
-                         track.levels6to10?.find(l => l.level === newLevelNum);
-                         
+
+    const newLevelData = track.levels1to5?.find((l) => l.level === newLevelNum) ||
+                         track.levels6to10?.find((l) => l.level === newLevelNum);
+
     if (!newLevelData) return;
 
     items[itemIndex] = {
@@ -703,7 +371,6 @@ export default function App() {
     }
   };
 
-  // Extracted function to update individual rest times
   const updatePlannedItemRest = async (itemIndex, newRest) => {
     let items = [];
     let isDraft = false;
@@ -741,7 +408,7 @@ export default function App() {
 
         activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
         const sanitizedInit = sanitizeForFirebase(currentWorkout);
-        
+
         await setDoc(activeWorkoutDocRef, { session: sanitizedInit }, { merge: true });
       } else if (user) {
         activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
@@ -761,7 +428,7 @@ export default function App() {
         timestamp: newSet.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
-      const existingIndex = currentSets.findIndex(s => s.id === normalizedSet.id);
+      const existingIndex = currentSets.findIndex((s) => s.id === normalizedSet.id);
       let updatedSets;
       if (existingIndex >= 0) {
         updatedSets = [...currentSets];
@@ -770,20 +437,19 @@ export default function App() {
         updatedSets = [...currentSets, normalizedSet];
       }
 
-      // Check off activeWorkout.plannedItems OR draftWorkout.queuedExercises upon log
       let updatedPlannedItems = currentWorkout.plannedItems;
       if (updatedPlannedItems && updatedPlannedItems.length > 0) {
-        const matchIndex = updatedPlannedItems.findIndex(item => item.name === normalizedSet.exerciseName);
+        const matchIndex = updatedPlannedItems.findIndex((item) => item.name === normalizedSet.exerciseName);
         if (matchIndex >= 0) {
           updatedPlannedItems = updatedPlannedItems.filter((_, idx) => idx !== matchIndex);
         }
       } else if (draftWorkout?.queuedExercises && draftWorkout.queuedExercises.length > 0) {
-        const matchIndex = draftWorkout.queuedExercises.findIndex(item => item.name === normalizedSet.exerciseName);
+        const matchIndex = draftWorkout.queuedExercises.findIndex((item) => item.name === normalizedSet.exerciseName);
         if (matchIndex >= 0) {
           const newDraftItems = draftWorkout.queuedExercises.filter((_, idx) => idx !== matchIndex);
           setDraftWorkout({ ...draftWorkout, queuedExercises: newDraftItems });
           if (user) {
-            setDoc(doc(db, 'users', user.uid, 'workouts', 'draft'), { queuedExercises: newDraftItems }, { merge: true }).catch(err => console.error(err));
+            setDoc(doc(db, 'users', user.uid, 'workouts', 'draft'), { queuedExercises: newDraftItems }, { merge: true }).catch((err) => console.error(err));
           }
         }
       }
@@ -801,14 +467,13 @@ export default function App() {
 
       setActiveWorkout(nextState);
       if (normalizedSet.exerciseName) {
-        setExpandedActiveLogs(current => ({ ...current, [normalizedSet.exerciseName]: true }));
+        setExpandedActiveLogs((current) => ({ ...current, [normalizedSet.exerciseName]: true }));
       }
     } catch (err) {
-      console.error("Cloud sync err during set save:", err);
+      console.error('Cloud sync err during set save:', err);
     }
   };
 
-  // Upserts a set inline (check, uncheck-recheck, FAIL toggle, or drawer edit) without opening LogSetModal
   const handleLogInlineSet = async (setData) => {
     if (!setData) return;
 
@@ -825,7 +490,7 @@ export default function App() {
     };
 
     const currentSets = Array.isArray(activeWorkout.sets) ? activeWorkout.sets : [];
-    const existingIndex = currentSets.findIndex(s => s.id === normalizedSet.id);
+    const existingIndex = currentSets.findIndex((s) => s.id === normalizedSet.id);
     const updatedSets = existingIndex >= 0
       ? currentSets.map((s, idx) => (idx === existingIndex ? { ...s, ...normalizedSet } : s))
       : [...currentSets, normalizedSet];
@@ -837,7 +502,7 @@ export default function App() {
 
     setActiveWorkout(nextState);
     if (normalizedSet.exerciseName) {
-      setExpandedActiveLogs(prev => ({ ...prev, [normalizedSet.exerciseName]: true }));
+      setExpandedActiveLogs((prev) => ({ ...prev, [normalizedSet.exerciseName]: true }));
     }
 
     if (user) {
@@ -854,25 +519,24 @@ export default function App() {
         const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
         await setDoc(activeWorkoutDocRef, { session: sanitizeForFirebase(nextState) }, { merge: true });
       } catch (err) {
-        console.error("Cloud sync err during inline set save:", err);
+        console.error('Cloud sync err during inline set save:', err);
       }
     }
   };
 
   const removeSet = (setId) => {
-    setActiveWorkout(prev => {
-      const updatedSets = (prev.sets || []).filter(s => s.id !== setId);
+    setActiveWorkout((prev) => {
+      const updatedSets = (prev.sets || []).filter((s) => s.id !== setId);
       const nextState = { ...prev, sets: updatedSets };
       if (user) {
         const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
         const sanitizedNextState = sanitizeForFirebase(nextState);
-        setDoc(activeWorkoutDocRef, { session: sanitizedNextState }, { merge: true }).catch(err => console.error("Cloud sync err:", err));
+        setDoc(activeWorkoutDocRef, { session: sanitizedNextState }, { merge: true }).catch((err) => console.error('Cloud sync err:', err));
       }
       return nextState;
     });
   };
 
-  // Removes a set when the user unchecks DONE inline
   const handleRemoveInlineSet = (setId) => {
     removeSet(setId);
   };
@@ -885,12 +549,11 @@ export default function App() {
       try {
         await deleteDoc(doc(db, 'users', user.uid, 'workouts', 'draft'));
       } catch (err) {
-        console.error("Error clearing draft:", err);
+        console.error('Error clearing draft:', err);
       }
     }
   };
 
-  // Detach/clear active routine without ending or wiping out the active workout session or cart
   const handleClearRoutine = async () => {
     setActiveCircuit(null);
     setRoundTally(0);
@@ -911,13 +574,13 @@ export default function App() {
 
     if (draftWorkout) {
       const updatedAt = new Date().toISOString();
-      setDraftWorkout(prev => prev ? {
+      setDraftWorkout((prev) => (prev ? {
         ...prev,
         activeRoutine: null,
         routine: null,
         plannedItems: null,
         updatedAt
-      } : null);
+      } : null));
 
       if (user) {
         try {
@@ -929,7 +592,7 @@ export default function App() {
             updatedAt
           }, { merge: true });
         } catch (err) {
-          console.error("Error clearing routine from draft workout:", err);
+          console.error('Error clearing routine from draft workout:', err);
         }
       }
     }
@@ -944,8 +607,8 @@ export default function App() {
     const newSets = activeCircuit.items.map((item, idx) => {
       const displayTarget = isLadder ? `${currentRungReps} Reps` : (item.target || 'Completed');
       return {
-        id: Date.now() + Math.floor(Math.random() * 1000) + idx, 
-        trackId: 'circuit_custom', 
+        id: Date.now() + Math.floor(Math.random() * 1000) + idx,
+        trackId: 'circuit_custom',
         exerciseName: item.name,
         repsOrHold: displayTarget,
         rpe: '-',
@@ -958,7 +621,7 @@ export default function App() {
       };
     });
 
-    setActiveWorkout(prev => {
+    setActiveWorkout((prev) => {
       const nextState = {
         ...prev,
         sets: [...(prev.sets || []), ...newSets]
@@ -966,7 +629,7 @@ export default function App() {
       if (user) {
         const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
         const sanitizedNextState = sanitizeForFirebase(nextState);
-        setDoc(activeWorkoutDocRef, { session: sanitizedNextState }, { merge: true }).catch(err => console.error("Cloud sync err:", err));
+        setDoc(activeWorkoutDocRef, { session: sanitizedNextState }, { merge: true }).catch((err) => console.error('Cloud sync err:', err));
       }
       return nextState;
     });
@@ -977,11 +640,11 @@ export default function App() {
     const updatedItems = [...activeCircuit.items];
     updatedItems[index].completed = !updatedItems[index].completed;
 
-    const allCompleted = updatedItems.every(item => item.completed);
+    const allCompleted = updatedItems.every((item) => item.completed);
     if (allCompleted) {
       logCircuitRound(roundTally);
-      setRoundTally(prev => prev + 1);
-      updatedItems.forEach(item => { item.completed = false; });
+      setRoundTally((prev) => prev + 1);
+      updatedItems.forEach((item) => { item.completed = false; });
     }
 
     setActiveCircuit({ ...activeCircuit, items: updatedItems });
@@ -990,8 +653,8 @@ export default function App() {
   const handleCompleteRoundFastForward = () => {
     if (!activeCircuit || !activeCircuit.items) return;
     logCircuitRound(roundTally);
-    setRoundTally(prev => prev + 1);
-    const resetItems = activeCircuit.items.map(item => ({ ...item, completed: false }));
+    setRoundTally((prev) => prev + 1);
+    const resetItems = activeCircuit.items.map((item) => ({ ...item, completed: false }));
     setActiveCircuit({ ...activeCircuit, items: resetItems });
   };
 
@@ -1026,7 +689,7 @@ export default function App() {
             await addDoc(sessionsRef, sanitizedPrior);
           }
         } catch (err) {
-          console.error("Error auto-saving prior sets session:", err);
+          console.error('Error auto-saving prior sets session:', err);
         }
       }
     }
@@ -1035,7 +698,7 @@ export default function App() {
     if (isCircuit) {
       setActiveCircuit({
         ...routine,
-        items: routine.items.map(i => ({ ...i, completed: false }))
+        items: routine.items.map((i) => ({ ...i, completed: false }))
       });
       setRoundTally(0);
     } else {
@@ -1051,7 +714,7 @@ export default function App() {
       plannedItems: !isCircuit ? routine.items : null,
       restDuration: routine.restDuration || 90
     };
-    
+
     await updateActiveWorkoutInCloud(sessionState);
 
     if (routine.type === 'amrap') {
@@ -1118,7 +781,7 @@ export default function App() {
     if (user) {
       try {
         const sessionsRef = collection(db, 'users', user.uid, 'sessions');
-        
+
         if (activeWorkout.sessionId) {
           const specificDocRef = doc(sessionsRef, activeWorkout.sessionId);
           await setDoc(specificDocRef, sanitizedWorkout);
@@ -1131,7 +794,7 @@ export default function App() {
           deleteDoc(doc(db, 'users', user.uid, 'workouts', 'draft'))
         ]);
       } catch (err) {
-        console.error("Save error:", err);
+        console.error('Save error:', err);
       }
     }
 
@@ -1146,7 +809,7 @@ export default function App() {
         const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
         await setDoc(activeWorkoutDocRef, { session: sanitizeForFirebase(cleanWorkoutState) }, { merge: true });
       } catch (err) {
-        console.error("Failed to reset activeWorkoutState in cloud:", err);
+        console.error('Failed to reset activeWorkoutState in cloud:', err);
       }
     }
 
@@ -1159,7 +822,7 @@ export default function App() {
         const sessionDocRef = doc(db, 'users', user.uid, 'sessions', sessionId);
         await deleteDoc(sessionDocRef);
       } catch (err) {
-        console.error("Delete error:", err);
+        console.error('Delete error:', err);
       }
     }
   };
@@ -1175,27 +838,27 @@ export default function App() {
         const hours = String(newLocalDate.getHours()).padStart(2, '0');
         const mins = String(newLocalDate.getMinutes()).padStart(2, '0');
         const secs = String(newLocalDate.getSeconds()).padStart(2, '0');
-          
-        await setDoc(sessionDocRef, { 
+
+        await setDoc(sessionDocRef, {
           date: dateStr,
           createdAt: `${dateStr}T${hours}:${mins}:${secs}.000Z`
         }, { merge: true });
       } catch (err) {
-        console.error("Update date error:", err);
+        console.error('Update date error:', err);
       }
     }
   };
 
-  const filteredPathways = MASTER_PATHWAYS.filter(t => {
+  const filteredPathways = MASTER_PATHWAYS.filter((t) => {
     const matchesCat = selectedCategory === 'All' || t.category === selectedCategory;
     const searchLower = pathwaySearch.trim().toLowerCase();
-      
-    const matchesSearch = !searchLower || 
+
+    const matchesSearch = !searchLower ||
       t.title?.toLowerCase().includes(searchLower) ||
       t.description?.toLowerCase().includes(searchLower) ||
-      t.levels1to5?.some(l => l.name?.toLowerCase().includes(searchLower)) ||
-      t.levels6to10?.some(l => l.name?.toLowerCase().includes(searchLower));
-        
+      t.levels1to5?.some((l) => l.name?.toLowerCase().includes(searchLower)) ||
+      t.levels6to10?.some((l) => l.name?.toLowerCase().includes(searchLower));
+
     return matchesCat && matchesSearch;
   });
 
@@ -1214,12 +877,8 @@ export default function App() {
     return acc;
   }, {});
 
-  const toggleActiveLogGroup = (name) => {
-    setExpandedActiveLogs(prev => ({ ...prev, [name]: !prev[name] }));
-  };
-
   const toggleHistorySessionDetails = (id) => {
-    setExpandedHistoryLogs(prev => ({ ...prev, [id]: !prev[id] }));
+    setExpandedHistoryLogs((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -1266,7 +925,7 @@ export default function App() {
                   <button
                     onClick={async () => {
                       await signOut(auth);
-                      window.location.reload(); 
+                      window.location.reload();
                     }}
                     className="p-1 hover:text-rose-400 text-slate-400 ml-1 transition border-l border-slate-700 pl-2"
                     title="Sign Out"
@@ -1343,7 +1002,7 @@ export default function App() {
             onAddToCart={handleAddToCart}
           />
         )}
-          
+
         {/* --- TAB: MOBILITY & RECOVERY --- */}
         {activeTab === 'mobility' && (
           <MobilityView />
@@ -1433,7 +1092,7 @@ export default function App() {
 
       {/* MODALS */}
       {pendingUnlockTrack && <UnlockConfirmModal trackTitle={pendingUnlockTrack.title} onConfirm={handleConfirmUnlock} onClose={() => setPendingUnlockTrack(null)} />}
-        
+
       {showAuthModal && (
         <AuthModal onClose={() => setShowAuthModal(false)} />
       )}
@@ -1441,11 +1100,11 @@ export default function App() {
       {showAccountModal && user && (
         <AccountSettingsModal user={user} onClose={() => setShowAccountModal(false)} />
       )}
-    
+
       {selectedExerciseDemo && (
-        <ExerciseFormVisualizer 
-          exercise={selectedExerciseDemo} 
-          onClose={() => setSelectedExerciseDemo(null)} 
+        <ExerciseFormVisualizer
+          exercise={selectedExerciseDemo}
+          onClose={() => setSelectedExerciseDemo(null)}
         />
       )}
 
@@ -1477,7 +1136,7 @@ export default function App() {
           onStartTimer={startTimer}
         />
       )}
-        
+
       <GlobalFeedback />
     </div>
   );
