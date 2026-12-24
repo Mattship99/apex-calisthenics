@@ -7,13 +7,13 @@ export const MASTER_PATHWAYS = [
     badge: 'Push Strength',
     isTrunk: true,
     branchIds: ['one_arm_pushup', 'planche_pushup', 'planche_elite'],
-    searchAliases: ['push', 'pushups', 'pressing', 'chest', 'triceps', 'dip', 'dips', 'parallel bar dips', 'bar dips'],
+    searchAliases: ['push', 'pushups', 'pressing', 'chest', 'triceps'],
     levels1to5: [
       { level: 1, name: 'Incline Push-Ups', target: '3 x 15 Reps', primaryMuscles: ['Pectorals', 'Anterior Delts'], cues: ['Posterior Pelvic Tilt', 'Protract scaps at top'], pitfalls: ['Flaring elbows', 'Sagging lower back'], animationType: 'pushup_standard', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Bench / Box'], searchAliases: ['incline push-ups', 'pressing foundation'] },
-      { level: 2, name: 'Strict Standard Push-Ups', target: '3 x 20 Crisp Reps', primaryMuscles: ['Chest', 'Triceps', 'Core'], cues: ['Chest 1 inch off floor', 'Lock elbows at top'], pitfalls: ['Worming off floor', 'Incomplete lockout'], animationType: 'pushup_standard', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'], searchAliases: ['push-ups', 'chest press', 'dip prep'] },
-      { level: 3, name: 'Diamond Push-Ups', target: '3 x 12 Reps', primaryMuscles: ['Triceps Brachii', 'Inner Chest'], cues: ['Index fingers and thumbs touching', 'Elbows tucked'], pitfalls: ['Elbow flared outward'], animationType: 'pushup_diamond', defaultRest: 90, pillar: 'Horizontal Push', isStraightArm: false, usesGrip: false, equipment: ['Floor'], searchAliases: ['tricep dips alternative', 'close grip press', 'dips carryover'] },
+      { level: 2, name: 'Strict Standard Push-Ups', target: '3 x 20 Crisp Reps', primaryMuscles: ['Chest', 'Triceps', 'Core'], cues: ['Chest 1 inch off floor', 'Lock elbows at top'], pitfalls: ['Worming off floor', 'Incomplete lockout'], animationType: 'pushup_standard', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'], searchAliases: ['push-ups', 'chest press'] },
+      { level: 3, name: 'Diamond Push-Ups', target: '3 x 12 Reps', primaryMuscles: ['Triceps Brachii', 'Inner Chest'], cues: ['Index fingers and thumbs touching', 'Elbows tucked'], pitfalls: ['Elbow flared outward'], animationType: 'pushup_diamond', defaultRest: 90, pillar: 'Horizontal Push', isStraightArm: false, usesGrip: false, equipment: ['Floor'], searchAliases: ['close grip press', 'tricep pushups'] },
       { level: 4, name: 'Decline Push-Ups', target: '3 x 10 Reps', primaryMuscles: ['Upper Chest', 'Anterior Delts'], cues: ['Elevate feet on bench or box', 'Maintain rigid plank'], pitfalls: ['Sagging lumbar spine'], animationType: 'pushup_archer', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Bench / Box'], searchAliases: ['decline press', 'weighted push carryover'] },
-      { level: 5, name: 'Pseudo Planche Push-Ups', target: '3 x 8 Reps', primaryMuscles: ['Anterior Delts', 'Upper Chest'], cues: ['Hands turned outward', 'Lean shoulders forward past wrists'], pitfalls: ['Losing lean during descent'], animationType: 'pushup_pppu', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor / Parallettes'], searchAliases: ['lean press', 'dip lean', 'planche press'] }
+      { level: 5, name: 'Pseudo Planche Push-Ups', target: '3 x 8 Reps', primaryMuscles: ['Anterior Delts', 'Upper Chest'], cues: ['Hands turned outward', 'Lean shoulders forward past wrists'], pitfalls: ['Losing lean during descent'], animationType: 'pushup_pppu', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor / Parallettes'], searchAliases: ['lean press', 'planche press'] }
     ]
   },
   {
@@ -25,7 +25,7 @@ export const MASTER_PATHWAYS = [
     isBranch: true,
     parentTrackId: 'pushing',
     requiredParentLevel: 5,
-    searchAliases: ['pushup', 'push-ups', 'pressing', 'horizontal push', 'chest press', 'tricep press', 'dip carryover'],
+    searchAliases: ['pushup', 'push-ups', 'pressing', 'horizontal push', 'chest press', 'tricep press'],
     levels1to5: [
       { level: 1, name: 'Incline One-Arm Push-Ups', target: '3 x 10 Clean Reps / Arm', primaryMuscles: ['Chest', 'Anterior Deltoid', 'Core Obliques'], cues: ['Place working hand on elevated bench or bar', 'Feet set wide (tripod base)'], pitfalls: ['Twisting hips open', 'Flaring elbow'], animationType: 'one_arm_pushup', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Bench / Box'], searchAliases: ['incline press', 'single arm press'] },
       { level: 2, name: 'Archer Push-Ups', target: '3 x 8 Reps / Arm', primaryMuscles: ['Chest', 'Triceps', 'Serratus'], cues: ['Lower toward working arm', 'Assist arm straight'], pitfalls: ['Bending assist arm', 'Dropping hips'], animationType: 'pushup_archer', defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'], searchAliases: ['archer press', 'unilateral push'] },
@@ -43,7 +43,7 @@ export const MASTER_PATHWAYS = [
     isBranch: true,
     parentTrackId: 'pushing',
     requiredParentLevel: 5,
-    searchAliases: ['planche', 'pppu', 'pseudo planche push-ups', 'straight arm press', 'horizontal push'],
+    searchAliases: ['planche', 'pppu', 'pseudo planche push-ups', 'straight arm press', 'horizontal push', 'frog stand', 'crow pose'],
     levels1to5: [
       { level: 1, name: 'Planche Leans', target: '3 x 20s Hold', primaryMuscles: ['Anterior Delts', 'Serratus'], cues: ['Hands turned slightly out', 'Shift shoulders ahead of wrists'], pitfalls: ['Hips piking up', 'Unlocked elbows'], animationType: 'pushup_pppu', isIsometric: true, defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: false, equipment: ['Floor / Parallettes'] },
       { level: 2, name: 'Frog Stand', target: '3 x 20s Hold', primaryMuscles: ['Anterior Delts', 'Triceps', 'Wrists'], cues: ['Grip floor wide', 'Lean shoulders past wrists'], pitfalls: ['Looking backward'], animationType: 'crow_pose', isIsometric: true, defaultRest: 90, pillar: 'Horizontal Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'] },
@@ -156,13 +156,13 @@ export const MASTER_PATHWAYS = [
     category: 'Advanced',
     description: 'Transition from pulling strength to explosive upper body turnover over the bar.',
     badge: 'Explosive Power',
-    searchAliases: ['dip', 'dips', 'parallel bar dips', 'straight bar dips', 'bar dips', 'pressing', 'vertical push', 'tricep dips', 'chest dips'],
+    searchAliases: ['muscle up', 'explosive pull', 'straight bar dips', 'bar transition'],
     levels1to5: [
       { level: 1, name: 'Chest-To-Bar Pull-Ups', target: '3 x 8 Explosive Reps', primaryMuscles: ['Lats', 'Upper Back'], cues: ['Pull past chin to touch chest to bar'], pitfalls: ['Pulling only to chin level'], animationType: 'strict_pullup', defaultRest: 90, pillar: 'Vertical Pull', isStraightArm: false, usesGrip: true, equipment: ['Pull-Up Bar'] },
-      { level: 2, name: 'Straight Bar Dips', target: '3 x 10 Full Lockout Reps', primaryMuscles: ['Triceps', 'Lower Chest'], cues: ['Lean shoulders forward over bar', 'Touch stomach to bar'], pitfalls: ['Incomplete lockout at top'], animationType: 'pushup_standard', defaultRest: 90, pillar: 'Vertical Push', isStraightArm: false, usesGrip: true, equipment: ['Straight Bar'], searchAliases: ['dip', 'dips', 'parallel bar dips', 'straight bar dips', 'bar dips'] },
+      { level: 2, name: 'Straight Bar Dips', target: '3 x 10 Full Lockout Reps', primaryMuscles: ['Triceps', 'Lower Chest'], cues: ['Lean shoulders forward over bar', 'Touch stomach to bar'], pitfalls: ['Incomplete lockout at top'], animationType: 'pushup_standard', defaultRest: 90, pillar: 'Vertical Push', isStraightArm: false, usesGrip: true, equipment: ['Straight Bar'], searchAliases: ['straight bar dips', 'bar dips', 'dip'] },
       { level: 3, name: 'Kipping Cast Drills', target: '3 x 5 Transitions', primaryMuscles: ['Core', 'Hip Flexors'], cues: ['Cast outward into arch', 'Drive knees up & pull bar down'], pitfalls: ['Pulling straight up'], animationType: 'muscle_up', defaultRest: 90, pillar: 'Vertical Pull', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: true, equipment: ['Pull-Up Bar'] },
-      { level: 4, name: 'Band-Assisted Bar Muscle-Up', target: '3 x 5 Reps', primaryMuscles: ['Full Upper Body Chain'], cues: ['Loop resistance band around foot', 'Lean chest forward instantly'], pitfalls: ['Chicken-winging over bar'], animationType: 'muscle_up', defaultRest: 90, pillar: 'Vertical Pull', secondaryPillars: ['Vertical Push'], isStraightArm: false, usesGrip: true, equipment: ['Pull-Up Bar', 'Resistance Band'], searchAliases: ['dip transition', 'bar press'] },
-      { level: 5, name: 'Strict Bar Muscle-Up', target: '3 x 3 Strict Reps', primaryMuscles: ['Lats', 'Chest', 'Triceps'], cues: ['Explosive pull to chest', 'Rapid forward wrist flip'], pitfalls: ['Uneven arm transition', 'Kicking legs wildly'], animationType: 'muscle_up', defaultRest: 90, pillar: 'Vertical Pull', secondaryPillars: ['Vertical Push', 'Core'], isStraightArm: false, usesGrip: true, equipment: ['Pull-Up Bar'], searchAliases: ['dips lockout', 'overhead transition'] }
+      { level: 4, name: 'Band-Assisted Bar Muscle-Up', target: '3 x 5 Reps', primaryMuscles: ['Full Upper Body Chain'], cues: ['Loop resistance band around foot', 'Lean chest forward instantly'], pitfalls: ['Chicken-winging over bar'], animationType: 'muscle_up', defaultRest: 90, pillar: 'Vertical Pull', secondaryPillars: ['Vertical Push'], isStraightArm: false, usesGrip: true, equipment: ['Pull-Up Bar', 'Resistance Band'] },
+      { level: 5, name: 'Strict Bar Muscle-Up', target: '3 x 3 Strict Reps', primaryMuscles: ['Lats', 'Chest', 'Triceps'], cues: ['Explosive pull to chest', 'Rapid forward wrist flip'], pitfalls: ['Uneven arm transition', 'Kicking legs wildly'], animationType: 'muscle_up', defaultRest: 90, pillar: 'Vertical Pull', secondaryPillars: ['Vertical Push', 'Core'], isStraightArm: false, usesGrip: true, equipment: ['Pull-Up Bar'] }
     ]
   },
   {
@@ -171,6 +171,7 @@ export const MASTER_PATHWAYS = [
     category: 'Beginner',
     description: 'Build pressing depth, triceps lockout power, and weighted dip strength.',
     badge: 'Dip Mastery',
+    searchAliases: ['dip', 'dips', 'parallel bar dips', 'ring dips', 'weighted dips', 'tricep dips', 'chest dips', 'vertical push'],
     levels1to5: [
       { level: 1, name: 'Support Hold', target: '3 x 30s Hold', primaryMuscles: ['Triceps', 'Anterior Delts', 'Serratus'], cues: ['Lock elbows', 'Depress shoulders'], pitfalls: ['Shrugging into ears'], animationType: 'lsit_support', isIsometric: true, defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: true, equipment: ['Parallel Bars / Dip Station'] },
       { level: 2, name: 'Dip Negatives', target: '3 x 6 Reps (4s descent)', primaryMuscles: ['Chest', 'Triceps', 'Anterior Delts'], cues: ['Control descent to 90 degrees', 'Press up smoothly'], pitfalls: ['Dropping into shoulder impingement'], animationType: 'pushup_standard', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Horizontal Push'], isStraightArm: false, usesGrip: true, equipment: ['Parallel Bars / Dip Station'] },
@@ -211,13 +212,13 @@ export const MASTER_PATHWAYS = [
     id: 'pistol_squat',
     title: 'Single-Leg Pistol Squat Track',
     category: 'Intermediate',
-    description: 'Master knee resilience, single-leg power, and ankle mobility from air squats to full pistols.',
+    description: 'Master knee resilience, single-leg power, and ankle mobility from lateral squats to full pistols.',
     badge: 'Leg Mastery',
     levels1to5: [
-      { level: 1, name: 'Bodyweight Air Squats', target: '3 x 20 Reps', primaryMuscles: ['Quads', 'Glutes', 'Calves'], cues: ['Knees tracking over toes', 'Hips below knee crease'], pitfalls: ['Heels lifting', 'Knees caving'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', isStraightArm: false, usesGrip: false, equipment: ['Floor'] },
+      { level: 1, name: 'Deep Cossack Squats', target: '3 x 10 Reps / Leg', primaryMuscles: ['Quads', 'Adductors', 'Glutes'], cues: ['Keep working heel flat', 'Sit deep laterally'], pitfalls: ['Collapsing knee inward'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', isStraightArm: false, usesGrip: false, equipment: ['Floor'] },
       { level: 2, name: 'Single-Leg Step-Downs', target: '3 x 10 Reps / Leg', primaryMuscles: ['VMO', 'Glute Medius'], cues: ['Lower trailing leg slowly', 'Touch heel softly to floor'], pitfalls: ['Plummeting down quickly'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', isStraightArm: false, usesGrip: false, equipment: ['Bench / Box'] },
       { level: 3, name: 'Box Pistol Squats', target: '3 x 8 Reps / Leg', primaryMuscles: ['Quads', 'Hip Flexors'], cues: ['Extend non-working leg out front', 'Lower hips gently to seat'], pitfalls: ['Bouncing off bench'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Bench / Box'] },
-      { level: 4, name: 'Counter-Weighted Pistol Squats', target: '3 x 6 Reps / Leg', primaryMuscles: ['Quads', 'Ankle Mobility'], cues: ['Hold weight in front as counter-balance', 'Sit deep into full flexion'], pitfalls: ['Rounding lower back excessively'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: true, equipment: ['Weight / Kettlebell'] },
+      { level: 4, name: 'Counter-Weighted Pistol Squats', target: '3 x 6 Reps / Leg', primaryMuscles: ['Quads', 'Ankle Mobility'], cues: ['Hold weight in front as counter-balance', 'Sit deep into full flexion'], pitfalls: ['Rounding lower back excessively'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Weight / Kettlebell'] },
       { level: 5, name: 'Freestanding Pistol Squat', target: '3 x 5 Reps / Leg', primaryMuscles: ['Quads', 'Full Leg Chain'], cues: ['Unassisted deep squat', 'Drive up through mid-foot and heel'], pitfalls: ['Heel coming off ground', 'Losing balance'], animationType: 'pistol_squat', defaultRest: 90, pillar: 'Leg Power', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'] }
     ]
   },
@@ -267,48 +268,68 @@ export const MASTER_PATHWAYS = [
     id: 'dragon-flag',
     title: 'Dragon Flag Progression',
     category: 'Elite',
-    description: 'Build anterior core strength and straight-body leverage.',
+    description: 'Build floor and bench anti-extension strength with progressive lever lengths.',
     badge: 'Elite Core',
     isTrunk: true,
     branchIds: ['dragon_flag_elite'],
     levels1to5: [
       { level: 1, name: 'Reverse Crunches', target: '3 x 12 Reps', cues: ['Control lower back on mat'], pitfalls: ['Dropping legs too fast'], primaryMuscles: ['Lower Abs'], animationType: 'seated_pike_compression', defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: false, equipment: ['Floor'] },
-      { level: 2, name: 'Hanging Leg Raises', target: '3 x 10 Reps', cues: ['Dead hang start', 'Raise toes to bar'], pitfalls: ['Kipping momentum'], primaryMuscles: ['Abs', 'Hip Flexors'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull'], isStraightArm: true, usesGrip: true, equipment: ['Pull-Up Bar'] },
+      { level: 2, name: 'Ab Wheel / Ring Rollouts (Knees)', target: '3 x 10 Reps', cues: ['Tuck pelvis under', 'Brace core before rolling out'], pitfalls: ['Arching lower back'], primaryMuscles: ['Rectus Abdominis', 'Lats'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Horizontal Push'], isStraightArm: true, usesGrip: true, equipment: ['Ab Wheel / Rings'] },
       { level: 3, name: 'Tuck Dragon Flag Raises', target: '3 x 8 Reps', cues: ['Keep knees tucked to chest'], pitfalls: ['Bending arms'], primaryMuscles: ['Rectus Abdominis'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
-      { level: 4, name: 'Full Dragon Flag Negatives', target: '3 x 5 Reps (5s descent)', cues: ['Rigid straight body line', '5 second lower'], pitfalls: ['Hips breaking at waist'], primaryMuscles: ['Full Core', 'Lats'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
-      { level: 5, name: 'Full Straight-Body Dragon Flag', target: '3 x 5 Reps', cues: ['Pivoting only on upper back/shoulders'], pitfalls: ['Arching back'], primaryMuscles: ['Elite Core & Posterior Chain'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] }
+      { level: 4, name: 'Straddle Dragon Flag Hold', target: '3 x 15s Hold', cues: ['Open legs wide to shorten lever'], pitfalls: ['Knees bending'], primaryMuscles: ['Obliques & Abdominals'], isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
+      { level: 5, name: 'Single-Leg Dragon Flag Lowers', target: '3 x 4 Reps / Leg', cues: ['Extend one leg, tuck other'], pitfalls: ['Asymmetric torso rotation'], primaryMuscles: ['Unilateral Core Chain'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] }
     ]
   },
   {
     id: 'dragon_flag_elite',
     title: 'Dragon Flag Elite Sub-Track',
     category: 'Elite',
-    description: 'Weighted, unilateral, straddle, and press variations of the dragon flag.',
+    description: 'Full straight-body, weighted, and press variations of the dragon flag.',
     badge: 'Dragon Flag Master',
     isBranch: true,
     parentTrackId: 'dragon-flag',
     requiredParentLevel: 5,
     levels1to5: [
-      { level: 1, name: 'Weighted Dragon Flag Negatives', target: '3 x 3 Reps', cues: ['Hold ankle weight or plate'], pitfalls: ['Losing spinal rigidity'], primaryMuscles: ['Advanced Core'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig', 'Weights'] },
-      { level: 2, name: 'Straddle Dragon Flag Hold', target: '3 x 15s Hold', cues: ['Open legs wide to reduce leverage'], pitfalls: ['Knees bending'], primaryMuscles: ['Obliques & Abdominals'], isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
-      { level: 3, name: 'Single-Leg Dragon Flag Lowers', target: '3 x 4 Reps / Leg', cues: ['Extend one leg, tuck other'], pitfalls: ['Asymmetric torso rotation'], primaryMuscles: ['Unilateral Core Chain'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
+      { level: 1, name: 'Full Dragon Flag Negatives', target: '3 x 5 Reps (5s descent)', cues: ['Rigid straight body line', '5 second lower'], pitfalls: ['Hips breaking at waist'], primaryMuscles: ['Full Core', 'Lats'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
+      { level: 2, name: 'Full Straight-Body Dragon Flag', target: '3 x 5 Reps', cues: ['Pivoting only on upper back/shoulders'], pitfalls: ['Arching back'], primaryMuscles: ['Elite Core & Posterior Chain'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
+      { level: 3, name: 'Weighted Dragon Flag Negatives', target: '3 x 3 Reps', cues: ['Hold ankle weight or plate'], pitfalls: ['Losing spinal rigidity'], primaryMuscles: ['Advanced Core'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Pull', 'Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig', 'Weights'] },
       { level: 4, name: 'Dragon Flag Flutter Kicks', target: '3 x 30s', cues: ['Maintain rigid horizontal hover'], pitfalls: ['Bouncing hips'], primaryMuscles: ['Deep Transverse Abdominis'], isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] },
       { level: 5, name: 'Straddle-to-Full Press Dragon Flag', target: '3 x 3 Reps', cues: ['Zero momentum ascent & descent'], pitfalls: ['Crashing down on neck'], primaryMuscles: ['Supreme Calisthenics Core'], defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power', 'Vertical Pull'], isStraightArm: false, usesGrip: true, equipment: ['Bench / Rig'] }
     ]
   },
   {
     id: 'inversion-master',
-    title: 'Inversion & Overhead Master',
-    category: 'Advanced',
-    description: 'Master handstands, wrist conditioning, pressing mechanics, and freestanding balance.',
-    badge: 'Inversion Master',
-    searchAliases: ['overhead press', 'vertical push', 'handstand push-up', 'hspu', 'pike push-up', 'dip', 'dips', 'parallel bar dips'],
+    title: 'Handstand & Inversion Mastery',
+    category: 'Intermediate',
+    description: 'Dedicated handstand balance track from wrist prep and hollow line to freestanding holds.',
+    badge: 'Handstand Balance',
+    isTrunk: true,
+    branchIds: ['handstand_pushup'],
+    searchAliases: ['handstand', 'inversion', 'balance', 'overhead hold', 'vertical push'],
     levels1to5: [
       { level: 1, name: 'Wrist Conditioning', target: '3 x 30s', cues: ['Keep palms flat', 'Distribute weight evenly across fingers'], pitfalls: ['Wrists lifting off ground'], primaryMuscles: ['Wrist Flexors', 'Forearms'], animationType: 'hollow_body', isIsometric: true, defaultRest: 90, pillar: 'Vertical Push', isStraightArm: true, usesGrip: false, equipment: ['Floor'], searchAliases: ['wrist prep', 'pressing prep'] },
       { level: 2, name: 'Hollow Body Holds', target: '3 x 45s', cues: ['Press lower back flat into floor', 'Squeeze glutes'], pitfalls: ['Arching lower back'], primaryMuscles: ['Core', 'Abs'], animationType: 'hollow_body', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Floor'] },
-      { level: 3, name: 'Frog Stand', target: '3 x 20s Hold', cues: ['Grip ground wide', 'Lean shoulders past wrists'], pitfalls: ['Looking backward'], primaryMuscles: ['Triceps', 'Wrists'], animationType: 'crow_pose', isIsometric: true, defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'], searchAliases: ['tricep support', 'dip support'] },
-      { level: 4, name: 'Chest-to-Wall Handstand Hold', target: '3 x 30s Hold', cues: ['Shrug shoulders into ears', 'Tuck chin slightly'], pitfalls: ['Banana arch'], primaryMuscles: ['Shoulders', 'Upper Back'], animationType: 'hs_wall', isIsometric: true, defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: false, equipment: ['Wall'], searchAliases: ['overhead hold', 'vertical press'] },
-      { level: 5, name: 'Freestanding Kick-Up Practice', target: '10 Attempts', cues: ['Lunge kick-up entry', 'Locked arms'], pitfalls: ['Bending elbows'], primaryMuscles: ['Full Body', 'Shoulders'], animationType: 'hs_freestanding', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: false, equipment: ['Floor'] }
+      { level: 3, name: 'Chest-to-Wall Handstand Hold', target: '3 x 30s Hold', cues: ['Shrug shoulders into ears', 'Tuck chin slightly'], pitfalls: ['Banana arch'], primaryMuscles: ['Shoulders', 'Upper Back'], animationType: 'hs_wall', isIsometric: true, defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: false, equipment: ['Wall'], searchAliases: ['wall handstand', 'overhead hold'] },
+      { level: 4, name: 'Wall-Facing Shoulder Taps', target: '3 x 6 Taps / Arm', cues: ['Shift weight smoothly over planted arm', 'Minimize hip sway'], pitfalls: ['Rushing taps', 'Arching lower back'], primaryMuscles: ['Deltoids', 'Core', 'Serratus'], animationType: 'hs_wall', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: false, equipment: ['Wall'] },
+      { level: 5, name: 'Freestanding Handstand Hold', target: '3 x 15s Hold', cues: ['Grip floor with fingertips', 'Stack wrists, shoulders, hips, and ankles'], pitfalls: ['Bending elbows', 'Looking away from floor'], primaryMuscles: ['Full Body', 'Shoulders'], animationType: 'hs_freestanding', isIsometric: true, defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: false, equipment: ['Floor'], searchAliases: ['freestanding kick-up', 'handstand balance'] }
+    ]
+  },
+  {
+    id: 'handstand_pushup',
+    title: 'Handstand Push-Up Pathway',
+    category: 'Advanced',
+    description: 'Progress from pike pressing to strict wall and freestanding handstand push-ups.',
+    badge: 'Overhead Press',
+    isBranch: true,
+    parentTrackId: 'inversion-master',
+    requiredParentLevel: 5,
+    searchAliases: ['hspu', 'handstand push-up', 'pike push-up', 'overhead press', 'vertical push'],
+    levels1to5: [
+      { level: 1, name: 'Pike Push-Ups', target: '3 x 10 Reps', primaryMuscles: ['Anterior Delts', 'Triceps'], cues: ['High hips', 'Head lowers forward in a tripod'], pitfalls: ['Elbows flaring wide'], animationType: 'hs_wall', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor'] },
+      { level: 2, name: 'Elevated Pike Push-Ups', target: '3 x 8 Reps', primaryMuscles: ['Deltoids', 'Triceps', 'Upper Traps'], cues: ['Feet elevated on box', 'Stack torso vertically'], pitfalls: ['Sagging mid-section'], animationType: 'hs_wall', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Bench / Box'] },
+      { level: 3, name: 'Wall-Supported Eccentric HSPU', target: '3 x 4 Reps (4s descent)', primaryMuscles: ['Deltoids', 'Triceps'], cues: ['Control lowering to crown of head', 'Keep elbows stacked'], pitfalls: ['Crashing head to floor'], animationType: 'hs_wall', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Wall'] },
+      { level: 4, name: 'Strict Wall Handstand Push-Ups', target: '3 x 5 Reps', primaryMuscles: ['Shoulders', 'Triceps', 'Core'], cues: ['Hollow body tension', 'Full lockout at top'], pitfalls: ['Kipping off wall'], animationType: 'hs_wall', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Wall'] },
+      { level: 5, name: 'Freestanding Handstand Push-Ups', target: '3 x 3 Reps', primaryMuscles: ['Shoulders', 'Triceps', 'Stabilizers'], cues: ['Balance through fingertips', 'Smooth vertical press'], pitfalls: ['Excessive arch'], animationType: 'hs_freestanding', defaultRest: 90, pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: false, usesGrip: false, equipment: ['Floor / Parallettes'] }
     ]
   },
   {
@@ -317,12 +338,12 @@ export const MASTER_PATHWAYS = [
     category: 'Intermediate',
     description: 'Master hip flexor compression, active rectus abdominis strength, and straight-arm support.',
     badge: 'Core Tension',
-    searchAliases: ['dip support', 'parallettes', 'parallel bars', 'support hold', 'tricep press'],
+    searchAliases: ['parallettes', 'parallel bars', 'support hold', 'compression'],
     levels1to5: [
       { level: 1, name: 'Seated Pike Compression Lifts', target: '3 x 15 Reps', primaryMuscles: ['Hip Flexors', 'Lower Abs'], cues: ['Place hands by knees', 'Lift heels off floor'], pitfalls: ['Leaning backward'], animationType: 'seated_pike_compression', defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: true, usesGrip: false, equipment: ['Floor'] },
-      { level: 2, name: 'Tuck L-Sit Hold', target: '3 x 20s Hold', primaryMuscles: ['Abs', 'Triceps', 'Serratus'], cues: ['Push hands into floor to depress shoulders', 'Pull knees to chest'], pitfalls: ['Shoulders shrugging into ears'], animationType: 'lsit_support', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Floor / Parallettes'], searchAliases: ['dip bar support', 'tricep support hold'] },
+      { level: 2, name: 'Tuck L-Sit Hold', target: '3 x 20s Hold', primaryMuscles: ['Abs', 'Triceps', 'Serratus'], cues: ['Push hands into floor to depress shoulders', 'Pull knees to chest'], pitfalls: ['Shoulders shrugging into ears'], animationType: 'lsit_support', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Floor / Parallettes'] },
       { level: 3, name: 'Single-Leg Extended L-Sit', target: '3 x 15s Hold / Leg', primaryMuscles: ['Hip Flexors', 'Quads'], cues: ['Extend one leg straight', 'Lock elbows'], pitfalls: ['Extended leg dipping'], animationType: 'lsit_support', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power', 'Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Parallettes / Bars'] },
-      { level: 4, name: 'Freestanding L-Sit Hold', target: '3 x 15s Hold', primaryMuscles: ['Rectus Abdominis', 'Quads'], cues: ['Both legs extended parallel to ground', 'Push ground away'], pitfalls: ['Legs sagging toward floor'], animationType: 'lsit_support', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power', 'Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Parallettes / Bars'], searchAliases: ['parallel bar hold', 'straight arm support'] },
+      { level: 4, name: 'Freestanding L-Sit Hold', target: '3 x 15s Hold', primaryMuscles: ['Rectus Abdominis', 'Quads'], cues: ['Both legs extended parallel to ground', 'Push ground away'], pitfalls: ['Legs sagging toward floor'], animationType: 'lsit_support', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power', 'Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Parallettes / Bars'] },
       { level: 5, name: 'V-Sit Compression Hold', target: '3 x 10s Hold', primaryMuscles: ['Upper/Lower Abs', 'Hip Flexors'], cues: ['Drive feet upward past 90 degrees', 'Intense core compression'], pitfalls: ['Bending knees'], animationType: 'vsit_compression', isIsometric: true, defaultRest: 90, pillar: 'Core', secondaryPillars: ['Leg Power', 'Vertical Push'], isStraightArm: true, usesGrip: false, equipment: ['Parallettes / Bars'] }
     ]
   }
@@ -340,9 +361,9 @@ export const ACCESSORY_CONDITIONING_POOL = [
   { id: 'acc_tibialis_raises', name: 'Tibialis Raises', category: 'Prehab & Scapula', target: '3 x 20 Reps', pillar: 'Leg Power', isStraightArm: false, usesGrip: false, equipment: ['Wall / Tib Bar'], defaultRest: 60 },
 
   // Rings & Straight-Arm
-  { id: 'acc_rto_support', name: 'Ring Turned-Out Support Hold', target: '3 x 30s Hold', pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: true, equipment: ['Gymnastic Rings'], isIsometric: true, defaultRest: 90 },
-  { id: 'acc_ring_bulgarian_dips', name: 'Ring Bulgarian Dips', target: '3 x 8 Reps', pillar: 'Vertical Push', secondaryPillars: ['Horizontal Push'], isStraightArm: false, usesGrip: true, equipment: ['Gymnastic Rings'], defaultRest: 90 },
-  { id: 'acc_pelican_curls', name: 'Pelican Curls', target: '3 x 8 Reps', pillar: 'Vertical Pull', isStraightArm: false, usesGrip: true, equipment: ['Gymnastic Rings'], defaultRest: 90 },
+  { id: 'acc_rto_support', name: 'Ring Turned-Out Support Hold', category: 'Rings & Straight-Arm', target: '3 x 30s Hold', pillar: 'Vertical Push', secondaryPillars: ['Core'], isStraightArm: true, usesGrip: true, equipment: ['Gymnastic Rings'], isIsometric: true, defaultRest: 90 },
+  { id: 'acc_ring_bulgarian_dips', name: 'Ring Bulgarian Dips', category: 'Rings & Straight-Arm', target: '3 x 8 Reps', pillar: 'Vertical Push', secondaryPillars: ['Horizontal Push'], isStraightArm: false, usesGrip: true, equipment: ['Gymnastic Rings'], defaultRest: 90 },
+  { id: 'acc_pelican_curls', name: 'Pelican Curls', category: 'Rings & Straight-Arm', target: '3 x 8 Reps', pillar: 'Vertical Pull', isStraightArm: false, usesGrip: true, equipment: ['Gymnastic Rings'], defaultRest: 90 },
 
   // Conditioning / AMRAP
   { id: 'cond_burpees', name: 'Burpees', category: 'Conditioning / AMRAP', target: '3 x 15 Reps', pillar: 'Horizontal Push', secondaryPillars: ['Leg Power'], isStraightArm: false, usesGrip: false, equipment: ['Floor'], defaultRest: 60 },
@@ -357,8 +378,8 @@ export const ACCESSORY_CONDITIONING_POOL = [
   // Extra Lower / Core
   { id: 'extra_walking_lunges', name: 'Walking Lunges', category: 'Extra Lower/Core', target: '3 x 20 Steps', pillar: 'Leg Power', isStraightArm: false, usesGrip: false, equipment: ['Floor'], defaultRest: 60 },
   { id: 'extra_sissy_squats', name: 'Sissy Squats', category: 'Extra Lower/Core', target: '3 x 10 Reps', pillar: 'Leg Power', isStraightArm: false, usesGrip: false, equipment: ['Floor / Rig'], defaultRest: 75 },
-  { id: 'extra_seated_straddle_lifts', name: 'Seated Straddle Leg Lifts', target: '3 x 12 Reps', pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: true, usesGrip: false, equipment: ['Floor'], defaultRest: 60 },
-  { id: 'extra_rkc_plank', name: 'RKC Plank', target: '3 x 30s Hold', pillar: 'Core', isStraightArm: false, usesGrip: false, equipment: ['Floor'], isIsometric: true, defaultRest: 60 }
+  { id: 'extra_seated_straddle_lifts', name: 'Seated Straddle Leg Lifts', category: 'Extra Lower/Core', target: '3 x 12 Reps', pillar: 'Core', secondaryPillars: ['Leg Power'], isStraightArm: true, usesGrip: false, equipment: ['Floor'], defaultRest: 60 },
+  { id: 'extra_rkc_plank', name: 'RKC Plank', category: 'Extra Lower/Core', target: '3 x 30s Hold', pillar: 'Core', isStraightArm: false, usesGrip: false, equipment: ['Floor'], isIsometric: true, defaultRest: 60 }
 ];
 
 export const MOBILITY_RECOVERY_MODULE = [
@@ -462,14 +483,14 @@ export const LADDER_RUNGS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5, 4, 3,
 export const PILLAR_MAPPINGS = {
   'Vertical Pull': ['pulling', 'one_arm_pulling', 'muscle_up'],
   'Horizontal Pull': ['pulling', 'front_lever', 'front_lever_elite', 'back_lever', 'dragon-flag', 'dragon_flag_elite'],
-  'Vertical Push': ['dips', 'inversion-master', 'muscle_up', 'lsit_core'],
+  'Vertical Push': ['dips', 'inversion-master', 'handstand_pushup', 'muscle_up', 'lsit_core'],
   'Horizontal Push': ['pushing', 'one_arm_pushup', 'planche_pushup', 'planche_elite', 'back_lever'],
   'Leg Power': ['lower_midrange', 'posterior_chain', 'dragon_squat', 'pistol_squat', 'lsit_core', 'dragon-flag', 'dragon_flag_elite'],
-  'Core': ['hanging_core', 'lateral_core_flag', 'dragon-flag', 'dragon_flag_elite', 'lsit_core', 'inversion-master', 'one_arm_pushup', 'planche_pushup', 'planche_elite', 'front_lever', 'front_lever_elite', 'back_lever', 'dragon_squat']
+  'Core': ['hanging_core', 'lateral_core_flag', 'dragon-flag', 'dragon_flag_elite', 'lsit_core', 'inversion-master', 'handstand_pushup', 'one_arm_pushup', 'planche_pushup', 'planche_elite', 'front_lever', 'front_lever_elite', 'back_lever', 'dragon_squat']
 };
 
 export const VOLUME_CATEGORIES = {
-  Push: ['pushing', 'one_arm_pushup', 'planche_pushup', 'planche_elite', 'dips'],
+  Push: ['pushing', 'one_arm_pushup', 'planche_pushup', 'planche_elite', 'dips', 'handstand_pushup'],
   Pull: ['pulling', 'one_arm_pulling', 'front_lever', 'front_lever_elite', 'back_lever', 'muscle_up'],
   Core: ['hanging_core', 'lateral_core_flag', 'dragon-flag', 'dragon_flag_elite', 'lsit_core'],
   Legs: ['lower_midrange', 'posterior_chain', 'dragon_squat', 'pistol_squat'],
@@ -478,6 +499,8 @@ export const VOLUME_CATEGORIES = {
 
 export const TENDON_INTENSIVE_MOVEMENTS = [
   'Wall-Supported Eccentric HSPU',
+  'Strict Wall Handstand Push-Ups',
+  'Freestanding Handstand Push-Ups',
   'Full Dragon Flag Negatives',
   'Weighted Dragon Flag Negatives',
   'One-Arm Push-Up Negatives',
@@ -496,6 +519,11 @@ export const TENDON_INTENSIVE_MOVEMENTS = [
   'Full Planche Push-Up',
   'Front Lever Negatives',
   'German Hang',
+  'Skin the Cat',
+  'Straddle Back Lever Hold',
+  'Full Back Lever Hold',
+  'Tuck Human Flag Hold',
+  'Pelican Curls',
   'Straight Bar Dips',
   'Ring Dips',
   'Weighted Dips',
