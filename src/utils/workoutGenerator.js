@@ -63,7 +63,7 @@ const FLOOR_FALLBACK_POOL = {
     {
       trackId: 'fallback_legs_split_squat',
       level: 1,
-      name: ' Bodyweight Split Squats',
+      name: 'Bodyweight Split Squats',
       target: '3 x 10/side',
       category: 'Legs',
       defaultRest: 75,
@@ -196,6 +196,40 @@ function getWorkingSetCount(entry) {
   return 1;
 }
 
+function hasPhaseUnlockEntry(unlockedPhases, key) {
+  if (!key || !unlockedPhases) return false;
+  if (unlockedPhases instanceof Set) {
+    return unlockedPhases.has(key);
+  }
+  if (Array.isArray(unlockedPhases)) {
+    return unlockedPhases.includes(key);
+  }
+  if (typeof unlockedPhases === 'object') {
+    const val = unlockedPhases[key];
+    if (typeof val === 'boolean') return val;
+    if (typeof val === 'number') return val > 0;
+    return Boolean(val);
+  }
+  return false;
+}
+
+function getPhaseUnlockCap(unlockedPhases, keys = []) {
+  if (!unlockedPhases || typeof unlockedPhases !== 'object') return null;
+  if (Array.isArray(unlockedPhases) || unlockedPhases instanceof Set) return null;
+
+  for (const key of keys) {
+    if (!key) continue;
+    const val = unlockedPhases[key];
+    if (typeof val === 'number' && Number.isFinite(val)) {
+      return Math.max(1, val);
+    }
+    if (typeof val === 'string' && val.trim() !== '' && Number.isFinite(Number(val))) {
+      return Math.max(1, Number(val));
+    }
+  }
+  return null;
+}
+
 /**
  * Pure helper mapping an exercise or pathway to required equipment IDs.
  * Checks an explicit `equipment` array on `exercise` or `pathway` first,
@@ -259,44 +293,52 @@ function extractPathwaysList(masterPathways) {
 
 function getUnlockedLevelForPathway(pathway, userLevels = {}, unlockedPhases = {}) {
   const trackId = pathway.trackId || pathway.id;
+  const catKey = normalizeCategory(pathway.category)?.toLowerCase();
+
   const rawLevel =
     userLevels?.[trackId] ??
     userLevels?.[pathway.id] ??
-    userLevels?.[normalizeCategory(pathway.category)?.toLowerCase()] ??
+    (catKey ? userLevels?.[catKey] : undefined) ??
     1;
 
-  const phaseLimit =
-    unlockedPhases?.[trackId] ??
-    unlockedPhases?.[pathway.id] ??
-    unlockedPhases?.[normalizeCategory(pathway.category)?.toLowerCase()];
-
   const numericLevel = Number.isFinite(Number(rawLevel)) ? Number(rawLevel) : 1;
-  if (phaseLimit !== undefined && Number.isFinite(Number(phaseLimit))) {
-    return Math.max(1, Math.min(numericLevel, Number(phaseLimit)));
+  const phaseLimit = getPhaseUnlockCap(unlockedPhases, [trackId, pathway.id, catKey]);
+
+  if (phaseLimit !== null) {
+    return Math.max(1, Math.min(numericLevel, phaseLimit));
   }
   return Math.max(1, numericLevel);
 }
 
-function isBranchPathwayLocked(pathway, userLevels = {}, unlockedPhases = {}) {
-  const isBranch = Boolean(pathway?.isBranch || pathway?.parentTrackId);
-  if (!isBranch) return false;
+/**
+ * Checks whether a branch pathway is locked under trunk-to-branch gating rules
+ * (`isBranch`, `parentTrackId`, `requiredParentLevel`, and `unlockedPhases`).
+ */
+export function isBranchPathwayLocked(pathway, userLevels = {}, unlockedPhases = {}) {
+  if (!pathway) return false;
 
-  const parentTrackId = pathway?.parentTrackId;
-  if (!parentTrackId) return false;
+  const hasParent = Boolean(pathway.parentTrackId);
+  const isBranch = Boolean(pathway.isBranch || hasParent);
+  if (!isBranch || !hasParent) return false;
 
+  const branchId = pathway.id;
+  const branchTrackId = pathway.trackId;
+  const explicitlyUnlocked =
+    hasPhaseUnlockEntry(unlockedPhases, branchId) ||
+    hasPhaseUnlockEntry(unlockedPhases, branchTrackId);
+
+  if (explicitlyUnlocked) return false;
+
+  const parentTrackId = pathway.parentTrackId;
   const rawParentLevel = userLevels?.[parentTrackId] ?? 1;
   const parentLevel = Number.isFinite(Number(rawParentLevel)) ? Number(rawParentLevel) : 1;
 
-  const rawRequiredLevel = pathway?.requiredParentLevel ?? 5;
+  const rawRequiredLevel = pathway.requiredParentLevel ?? 5;
   const requiredParentLevel = Number.isFinite(Number(rawRequiredLevel))
     ? Number(rawRequiredLevel)
     : 5;
 
-  const explicitlyUnlocked = Boolean(
-    unlockedPhases?.[pathway.id] ?? (pathway.trackId && unlockedPhases?.[pathway.trackId])
-  );
-
-  return parentLevel < requiredParentLevel && !explicitlyUnlocked;
+  return parentLevel < requiredParentLevel;
 }
 
 function collectCandidateExercises(pathway, maxLevel, availableGear) {
@@ -324,12 +366,72 @@ function collectCandidateExercises(pathway, maxLevel, availableGear) {
         equipment: item.equipment,
         isStraightArm: inferStraightArm(item, pathway),
         usesGrip: inferUsesGrip(item, pathway),
+        isAccessory: false,
         pathway,
       };
     })
     .filter((item) => item.level <= maxLevel)
     .filter((item) => isExerciseEquipmentCompatible(item, pathway, availableGear))
     .sort((a, b) => b.level - a.level); // Prefer highest unlocked level first
+}
+
+function collectAccessoryConditioningCandidates(pool, availableGear) {
+  if (!pool) return [];
+
+  const entries = [];
+  if (Array.isArray(pool)) {
+    pool.forEach((item, idx) => {
+      if (!item) return;
+      if (typeof item === 'string') {
+        entries.push({ category: 'Core', name: item, level: 0, idx });
+      } else {
+        entries.push({ ...item, idx });
+      }
+    });
+  } else if (typeof pool === 'object') {
+    for (const [rawCat, list] of Object.entries(pool)) {
+      if (!Array.isArray(list)) continue;
+      list.forEach((item, idx) => {
+        if (!item) return;
+        if (typeof item === 'string') {
+          entries.push({ category: rawCat, name: item, level: 0, idx });
+        } else {
+          entries.push({ category: item.category || rawCat, ...item, idx });
+        }
+      });
+    }
+  }
+
+  const byCategory = { Push: [], Pull: [], Legs: [], Core: [] };
+
+  for (const item of entries) {
+    const category =
+      normalizeCategory(item.category) ||
+      normalizeCategory(item.trackId) ||
+      normalizeCategory(item.name) ||
+      'Core';
+
+    const candidate = {
+      trackId: item.trackId || item.id || `accessory_${category.toLowerCase()}_${item.idx}`,
+      level: Number.isFinite(Number(item.level)) ? Number(item.level) : 0,
+      name: item.name || item.title || `${category} Conditioning`,
+      target: item.target || item.prescription || '3 x 12-15 reps',
+      category,
+      defaultRest: item.defaultRest ?? 60,
+      restDuration: item.restDuration ?? item.defaultRest ?? 60,
+      equipment: item.equipment,
+      isStraightArm: inferStraightArm(item, null),
+      usesGrip: inferUsesGrip(item, null),
+      isAccessory: true,
+      pathway: null,
+    };
+
+    if (isExerciseEquipmentCompatible(candidate, null, availableGear)) {
+      byCategory[category].push(candidate);
+    }
+  }
+
+  return byCategory;
 }
 
 function toCartItem(candidate, index) {
@@ -349,13 +451,15 @@ function toCartItem(candidate, index) {
 
 /**
  * Generates a balanced 4-5 exercise session based on the last 7 unique logged workout days,
- * recent straight-arm/grip tendon fatigue, unlocked levels/phases, branch gating, and available equipment.
+ * recent straight-arm/grip tendon fatigue, unlocked levels/phases, trunk-to-branch gating,
+ * accessory/conditioning pool fallbacks, and available equipment.
  */
 export function generateBalancedWorkout({
   workoutHistory = [],
   userLevels = {},
   unlockedPhases = {},
   masterPathways = [],
+  accessoryConditioningPool = [],
   availableGear = [],
   targetCount = 5,
 } = {}) {
@@ -415,9 +519,9 @@ export function generateBalancedWorkout({
   const avoidStraightArm = lastDayStraightArmSets >= 4;
   const avoidGrip = lastDayGripSets >= 6;
 
-  // 3. Build compatible candidate pools per category from masterPathways.
+  // 3. Build compatible candidate pools per category from unlocked masterPathways.
   const pathways = extractPathwaysList(masterPathways);
-  const poolsByCategory = { Push: [], Pull: [], Legs: [], Core: [] };
+  const primaryPoolsByCategory = { Push: [], Pull: [], Legs: [], Core: [] };
 
   for (const pathway of pathways) {
     if (isBranchPathwayLocked(pathway, userLevels, unlockedPhases)) {
@@ -432,21 +536,26 @@ export function generateBalancedWorkout({
 
     const maxLevel = getUnlockedLevelForPathway(pathway, userLevels, unlockedPhases);
     const candidates = collectCandidateExercises(pathway, maxLevel, availableGear);
-    poolsByCategory[cat].push(...candidates);
+    primaryPoolsByCategory[cat].push(...candidates);
   }
 
-  // Ensure every category has compatible floor fallbacks available.
+  const accessoryByCategory = collectAccessoryConditioningCandidates(
+    accessoryConditioningPool,
+    availableGear
+  );
+
+  // Build ordered pools: primary pathway candidates -> accessory/conditioning -> floor fallbacks.
+  const poolsByCategory = { Push: [], Pull: [], Legs: [], Core: [] };
   for (const cat of CATEGORIES) {
     const fallbacks = FLOOR_FALLBACK_POOL[cat]
       .filter((fb) => isExerciseEquipmentCompatible(fb, null, availableGear))
-      .map((fb) => ({ ...fb, restDuration: fb.defaultRest }));
+      .map((fb) => ({ ...fb, isAccessory: true, restDuration: fb.defaultRest }));
 
-    if (poolsByCategory[cat].length === 0) {
-      poolsByCategory[cat].push(...fallbacks);
-    } else {
-      // Keep fallbacks at the end as backup if primary candidates are already used.
-      poolsByCategory[cat].push(...fallbacks);
-    }
+    poolsByCategory[cat].push(
+      ...primaryPoolsByCategory[cat],
+      ...(accessoryByCategory[cat] || []),
+      ...fallbacks
+    );
   }
 
   // 4. Rank categories from most under-trained (fewest working sets) to most trained.
@@ -464,7 +573,7 @@ export function generateBalancedWorkout({
   const selected = [];
   const usedNames = new Set();
 
-  const pickFromCategory = (cat, allowFatigueFallback) => {
+  const pickFromCategory = (cat, allowFatigueFallback, preferAccessory = false) => {
     const pool = poolsByCategory[cat] || [];
     const scored = pool
       .filter((item) => !usedNames.has(item.name.toLowerCase()))
@@ -473,6 +582,8 @@ export function generateBalancedWorkout({
         if (recentExerciseNames.has(item.name.toLowerCase())) penalty += 2;
         if (!allowFatigueFallback && avoidStraightArm && item.isStraightArm) penalty += 10;
         if (!allowFatigueFallback && avoidGrip && item.usesGrip) penalty += 6;
+        if (preferAccessory && !item.isAccessory) penalty += 3;
+        if (!preferAccessory && item.isAccessory) penalty += 4;
         return { item, penalty };
       })
       .sort((a, b) => {
@@ -489,17 +600,31 @@ export function generateBalancedWorkout({
     return false;
   };
 
-  for (const cat of selectionOrder) {
+  for (let i = 0; i < selectionOrder.length; i++) {
     if (selected.length >= clampedTarget) break;
-    if (!pickFromCategory(cat, false)) {
-      pickFromCategory(cat, true);
+    const cat = selectionOrder[i];
+    const isExtraSlot = i >= CATEGORIES.length;
+
+    if (isExtraSlot && (avoidStraightArm || avoidGrip)) {
+      if (
+        !pickFromCategory(cat, false, true) &&
+        !pickFromCategory(cat, false, false) &&
+        !pickFromCategory(cat, true, true)
+      ) {
+        pickFromCategory(cat, true, false);
+      }
+      continue;
+    }
+
+    if (!pickFromCategory(cat, false, false)) {
+      pickFromCategory(cat, true, false);
     }
   }
 
   // Final safety pass across all categories if any slot is still unfilled.
   for (const cat of rankedCategories) {
     if (selected.length >= clampedTarget) break;
-    pickFromCategory(cat, true);
+    pickFromCategory(cat, true, false);
   }
 
   return selected.slice(0, clampedTarget).map((item, idx) => toCartItem(item, idx));
