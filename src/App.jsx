@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { signOut } from 'firebase/auth';
 import {
   collection,
@@ -18,6 +18,7 @@ import {
   isCompletedSet,
   useFirestoreWorkoutSync
 } from './hooks/useFirestoreWorkoutSync';
+import { useWorkoutTimer } from './hooks/useWorkoutTimer';
 import {
   MASTER_PATHWAYS,
   LADDER_RUNGS
@@ -90,15 +91,40 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePhaseTab, setActivePhaseTab] = useState('1-5');
 
-  // Timer State
-  const [timerSeconds, setTimerSeconds] = useState(90);
-  const [timerInitial, setTimerInitial] = useState(90);
-  const [timerActive, setTimerActive] = useState(false);
-  const audioCtxRef = useRef(null);
-
   // Circuit Tracking State
   const [activeCircuit, setActiveCircuit] = useState(null);
   const [roundTally, setRoundTally] = useState(0);
+
+  const updateActiveWorkoutInCloud = async (newWorkoutState) => {
+    setActiveWorkout(newWorkoutState);
+    if (user) {
+      try {
+        const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
+        const sanitizedState = sanitizeForFirebase(newWorkoutState);
+        await setDoc(activeWorkoutDocRef, { session: sanitizedState }, { merge: true });
+      } catch (err) {
+        console.error('Failed to sync active workout state:', err);
+      }
+    }
+  };
+
+  const {
+    timerSeconds,
+    setTimerSeconds,
+    timerInitial,
+    setTimerInitial,
+    timerActive,
+    setTimerActive,
+    startTimer,
+    toggleTimer,
+    resetTimer,
+    adjustTimer,
+    formatTime
+  } = useWorkoutTimer({
+    activeWorkout,
+    activeCircuit,
+    updateActiveWorkoutInCloud
+  });
 
   // Level 1 handler: update local state immediately and persist pinned cue to Firestore
   const handleUpdateExerciseNote = async (exerciseName, cueText) => {
@@ -203,19 +229,6 @@ export default function App() {
     }
   };
 
-  const updateActiveWorkoutInCloud = async (newWorkoutState) => {
-    setActiveWorkout(newWorkoutState);
-    if (user) {
-      try {
-        const activeWorkoutDocRef = doc(db, 'users', user.uid, 'settings', 'activeWorkoutState');
-        const sanitizedState = sanitizeForFirebase(newWorkoutState);
-        await setDoc(activeWorkoutDocRef, { session: sanitizedState }, { merge: true });
-      } catch (err) {
-        console.error('Failed to sync active workout state:', err);
-      }
-    }
-  };
-
   const saveRoutinesToFirebase = async (newRoutines) => {
     setRoutines(newRoutines);
     if (user) {
@@ -232,76 +245,6 @@ export default function App() {
   const deleteRoutine = (routineId) => {
     const updated = routines.filter((r) => r.id !== routineId);
     saveRoutinesToFirebase(updated);
-  };
-
-  const playBeep = () => {
-    try {
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      const ctx = audioCtxRef.current;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(880, ctx.currentTime);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.3);
-    } catch (e) {
-      console.log('Audio playback prevented');
-    }
-  };
-
-  useEffect(() => {
-    let interval = null;
-    if (timerActive) {
-      interval = setInterval(() => {
-        setTimerSeconds((sec) => {
-          if (activeCircuit?.type === 'amrap') {
-            if (sec <= 1) {
-              setTimerActive(false);
-              playBeep();
-              return 0;
-            }
-            return sec - 1;
-          } else if (activeCircuit?.type === 'stopwatch' || activeCircuit?.type === 'ladder') {
-            return sec + 1;
-          } else {
-            if (sec <= 1) {
-              setTimerActive(false);
-              playBeep();
-              return 0;
-            }
-            return sec - 1;
-          }
-        });
-      }, 1000);
-    }
-    return () => clearInterval(interval);
-  }, [timerActive, activeCircuit]);
-
-  const startTimer = (seconds) => {
-    setTimerInitial(seconds);
-    setTimerSeconds(seconds);
-    setTimerActive(true);
-    updateActiveWorkoutInCloud({ ...activeWorkout, restDuration: seconds });
-  };
-
-  const toggleTimer = () => setTimerActive(!timerActive);
-  const resetTimer = () => {
-    setTimerActive(false);
-    setTimerSeconds(timerInitial);
-  };
-  const adjustTimer = (deltaSeconds) => {
-    setTimerSeconds((prev) => Math.max(0, prev + deltaSeconds));
-  };
-
-  const formatTime = (totalSecs) => {
-    const mins = Math.floor(totalSecs / 60);
-    const secs = totalSecs % 60;
-    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
   const updateLevel = async (trackId, newLevel, has10Levels) => {
@@ -1123,6 +1066,7 @@ export default function App() {
           onClose={() => setLoggingExercise(null)}
           onSave={handleSaveSet}
           onStartTimer={startTimer}
+          onAdjustTimer={adjustTimer}
         />
       )}
 
@@ -1134,6 +1078,7 @@ export default function App() {
           onClose={() => setEditingSet(null)}
           onSave={handleSaveSet}
           onStartTimer={startTimer}
+          onAdjustTimer={adjustTimer}
         />
       )}
 
