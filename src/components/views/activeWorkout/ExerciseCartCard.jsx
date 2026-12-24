@@ -7,7 +7,8 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Pin
+  Pin,
+  Info
 } from 'lucide-react';
 import { MASTER_PATHWAYS } from '../../../data/constants';
 import { checkIsPR } from '../../../utils/prCalculator';
@@ -34,6 +35,7 @@ export default function ExerciseCartCard({
   adjustPlannedItemLevel,
   updatePlannedItemRest,
   onRemoveFromCart,
+  onOpenGuide,
   onStartEditingCue,
   onCancelEditingCue,
   onCueDraftChange,
@@ -112,6 +114,20 @@ export default function ExerciseCartCard({
                 </span>
               )}
               <span className="text-sm font-bold text-slate-100">{exerciseName}</span>
+              {onOpenGuide && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenGuide(item);
+                  }}
+                  className="p-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-sky-400 border border-slate-800 hover:border-slate-700 transition"
+                  title="Exercise guide"
+                  aria-label={`Open exercise guide for ${exerciseName}`}
+                >
+                  <Info className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
             <span className="text-xs text-amber-400 font-medium">Target: {exerciseTarget}</span>
           </div>
