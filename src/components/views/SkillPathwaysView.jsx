@@ -27,6 +27,23 @@ const matchesQueryTokens = (candidateWords, queryTokens) => {
   );
 };
 
+const isTrackPhaseUnlocked = (unlockedPhases, trackId) => {
+  if (!unlockedPhases || !trackId) return false;
+  if (Array.isArray(unlockedPhases)) {
+    return unlockedPhases.includes(trackId);
+  }
+  if (unlockedPhases instanceof Set) {
+    return unlockedPhases.has(trackId);
+  }
+  if (typeof unlockedPhases === 'object') {
+    const entry = unlockedPhases[trackId];
+    if (Array.isArray(entry)) return entry.length > 0;
+    if (entry instanceof Set) return entry.size > 0;
+    return Boolean(entry);
+  }
+  return false;
+};
+
 export default function SkillPathwaysView({
   workoutHistory,
   userLevels,
@@ -48,8 +65,11 @@ export default function SkillPathwaysView({
   // State for the Exercise Guide Modal
   const [guideExercise, setGuideExercise] = useState(null);
 
+  const trackById = new Map(MASTER_PATHWAYS.map((t) => [t.id, t]));
+  const safeLevels = userLevels || {};
+
   const scrollToTrack = (trackId, targetLevel) => {
-    const targetTrack = MASTER_PATHWAYS.find((t) => t.id === trackId);
+    const targetTrack = trackById.get(trackId);
     const has10Levels = targetTrack?.levels6to10 && targetTrack.levels6to10.length > 0;
 
     setExpandedPathway(trackId);
@@ -61,7 +81,7 @@ export default function SkillPathwaysView({
       }
       setActivePhaseTab(targetLevel > 5 ? '6-10' : '1-5');
     } else {
-      const currentLevel = (userLevels || {})[trackId] || 1;
+      const currentLevel = safeLevels[trackId] || 1;
       if (setActivePhaseTab) {
         setActivePhaseTab(currentLevel > 5 ? '6-10' : '1-5');
       }
@@ -98,7 +118,7 @@ export default function SkillPathwaysView({
     setSelectedCategory('All');
 
     // Find the track definition to check if it has 10 levels
-    const targetTrack = MASTER_PATHWAYS.find(t => t.id === trackId);
+    const targetTrack = trackById.get(trackId);
     const has10Levels = targetTrack?.levels6to10 && targetTrack.levels6to10.length > 0;
 
     // If a target level was passed, force-update it and set the appropriate phase tab
@@ -109,7 +129,7 @@ export default function SkillPathwaysView({
       setActivePhaseTab(targetLevel > 5 ? '6-10' : '1-5');
     } else {
       // Fallback to user's current level if no target level is specified
-      const currentLevel = (userLevels || {})[trackId] || 1;
+      const currentLevel = safeLevels[trackId] || 1;
       if (setActivePhaseTab) {
         setActivePhaseTab(currentLevel > 5 ? '6-10' : '1-5');
       }
@@ -242,45 +262,41 @@ export default function SkillPathwaysView({
         </div>
       ) : (
         displayedPathways.map((track) => {
-          const currentLevel = (userLevels || {})[track.id] || 1;
+          const currentLevel = safeLevels[track.id] || 1;
           const isExpanded = expandedPathway === track.id;
 
           const has10Levels = track.levels6to10 && track.levels6to10.length > 0;
-          const isPhase2Unlocked = !has10Levels || (unlockedPhases || {})[track.id] || currentLevel > 5;
+          const isPhase2Unlocked = !has10Levels || isTrackPhaseUnlocked(unlockedPhases, track.id) || currentLevel > 5;
           const activeList = has10Levels && activePhaseTab === '6-10' ? track.levels6to10 : track.levels1to5;
 
           const activeLevelData = track.levels1to5?.find(l => l.level === currentLevel) ||
                                   track.levels6to10?.find(l => l.level === currentLevel) ||
                                   track.levels1to5?.[0];
 
-          const dynamicBranchTracks = MASTER_PATHWAYS.filter((t) => t.parentTrackId === track.id);
-          const fallbackBranchIds = Array.isArray(track.branchIds) ? track.branchIds : [];
+          const childTracksByParent = MASTER_PATHWAYS.filter((t) => t.parentTrackId === track.id);
+          const declaredBranchIds = Array.isArray(track.branchIds) ? track.branchIds : [];
           const branchIdSet = new Set([
-            ...dynamicBranchTracks.map((t) => t.id),
-            ...fallbackBranchIds
+            ...childTracksByParent.map((t) => t.id),
+            ...declaredBranchIds
           ]);
           const branchTracks = Array.from(branchIdSet).map((branchId) => {
-            const found = MASTER_PATHWAYS.find((t) => t.id === branchId);
+            const branchDef = trackById.get(branchId);
             return {
               id: branchId,
-              title: found?.title || branchId,
-              requiredParentLevel: found?.requiredParentLevel || 5
+              title: branchDef?.title || branchId,
+              requiredParentLevel: branchDef?.requiredParentLevel ?? 5
             };
           });
 
-          const isTrunk = Boolean(track.isTrunk || branchTracks.length > 0);
+          const isTrunk = Boolean(track.isTrunk) || branchTracks.length > 0;
           const parentTrackId = track.parentTrackId || null;
-          const isBranch = Boolean(parentTrackId || track.isBranch);
-          const parentTrack = parentTrackId
-            ? MASTER_PATHWAYS.find((t) => t.id === parentTrackId)
-            : null;
-          const parentLevel = parentTrackId
-            ? (userLevels || {})[parentTrackId] || 1
-            : null;
-          const requiredParentLevel = track.requiredParentLevel || 5;
+          const isBranch = Boolean(track.isBranch || parentTrackId);
+          const parentTrack = parentTrackId ? trackById.get(parentTrackId) : null;
+          const parentLevel = parentTrackId ? (safeLevels[parentTrackId] || 1) : null;
+          const requiredParentLevel = track.requiredParentLevel ?? 5;
           const isBranchUnlocked = !parentTrackId ||
             parentLevel >= requiredParentLevel ||
-            Boolean((unlockedPhases || {})[track.id]);
+            isTrackPhaseUnlocked(unlockedPhases, track.id);
 
           const handleBranchGateClick = (e) => {
             if (parentTrackId && !isBranchUnlocked) {
@@ -318,6 +334,12 @@ export default function SkillPathwaysView({
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
                       {track.badge || track.category}
                     </span>
+                    {isTrunk && (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">
+                        <GitBranch className="w-3 h-3" />
+                        Trunk Pathway
+                      </span>
+                    )}
                     {isBranch && (
                       <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
                         <GitBranch className="w-3 h-3" />
@@ -354,7 +376,7 @@ export default function SkillPathwaysView({
                             else setPendingUnlockTrack?.(track);
                           }}
                           className={`w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ${
-                            (userLevels || {})[track.id] === lvl.level && !isLocked
+                            safeLevels[track.id] === lvl.level && !isLocked
                               ? 'bg-emerald-500 text-slate-950 font-black shadow-md shadow-emerald-500/20'
                               : isLocked
                                 ? 'bg-slate-950/50 text-slate-600 cursor-not-allowed'
@@ -580,15 +602,23 @@ export default function SkillPathwaysView({
                     Unlocks:
                   </span>
                   {branchTracks.map((branch) => {
-                    const branchTrackDef = MASTER_PATHWAYS.find((t) => t.id === branch.id);
-                    const reqLvl = branchTrackDef?.requiredParentLevel || branch.requiredParentLevel || 5;
-                    const unlocked = currentLevel >= reqLvl || Boolean((unlockedPhases || {})[branch.id]);
+                    const branchTrackDef = trackById.get(branch.id);
+                    const reqLvl = branchTrackDef?.requiredParentLevel ?? branch.requiredParentLevel ?? 5;
+                    const unlocked =
+                      currentLevel >= reqLvl ||
+                      isTrackPhaseUnlocked(unlockedPhases, branch.id) ||
+                      isTrackPhaseUnlocked(unlockedPhases, track.id);
 
                     return (
                       <button
                         key={branch.id}
                         type="button"
-                        onClick={() => scrollToTrack(branch.id)}
+                        onClick={() => {
+                          if (!unlocked && branchTrackDef) {
+                            setPendingUnlockTrack?.(branchTrackDef);
+                          }
+                          scrollToTrack(branch.id);
+                        }}
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition ${
                           unlocked
                             ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/20'
@@ -597,6 +627,7 @@ export default function SkillPathwaysView({
                       >
                         {!unlocked && <LockIcon className="w-3 h-3 text-amber-400" />}
                         <span>{branch.title}</span>
+                        <span className="text-[10px] opacity-75">Lvl {reqLvl}</span>
                         <ArrowUpRight className="w-3 h-3 opacity-75" />
                       </button>
                     );
