@@ -3,1119 +3,2718 @@ export const EXERCISE_GUIDES = {
   // PUSHING FAMILY
   // ==========================================
   "Incline Push-Ups": {
-    engagement: ["Pectorals", "Anterior Delts", "Core", "Triceps"],
-    setup: "Place your hands on an elevated bench, bar, or sturdy ledge slightly wider than shoulder-width with a posterior pelvic tilt and braced core.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your chest toward the elevated surface with elbows tucked at roughly a 45-degree angle." },
-      { phase: "Protraction", instruction: "Press through your palms and actively round your upper back slightly at the top." },
-      { phase: "Lockout", instruction: "Lock your elbows completely while keeping ribs tucked and hips aligned." }
-    ]
+    setup: "Place both hands slightly wider than shoulder-width on a sturdy bench, bar, or counter, and walk your feet back into a straight plank with glutes and abs braced.",
+    steps: [
+      "Bend your elbows back at roughly a 45-degree angle to lower your chest toward the ledge.",
+      "Press through your palms and slightly round your upper back at the top to finish lockout.",
+      "Lower back down smoothly in one controlled line without letting your hips sag."
+    ],
+    cues: [
+      "Keep your ribs tucked down toward your belt.",
+      "Move your chest and hips as a single rigid board.",
+      "Spread your fingers to grip the ledge."
+    ],
+    pitfalls: [
+      "Flaring elbows straight out to 90 degrees and straining the shoulders.",
+      "Dropping the hips or letting the lower back arch.",
+      "Cutting reps short without locking out the elbows."
+    ],
+    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Serratus Anterior"],
+    equipment: ["Elevated Bench or Bar"]
   },
   "Strict Standard Push-Ups": {
-    engagement: ["Chest", "Triceps", "Core", "Serratus Anterior"],
-    setup: "Assume a high plank position with hands shoulder-width apart, fingers spread, glutes squeezed, and core braced tight.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your body until your chest hovers just above the floor." },
-      { phase: "Alignment", instruction: "Keep hips and shoulders moving together as one rigid plank." },
-      { phase: "Lockout", instruction: "Press upward until elbows are fully locked out." }
-    ]
+    setup: "Start in a high plank on the floor with hands directly under your shoulders, fingers spread, legs straight, and glutes squeezed.",
+    steps: [
+      "Lower your chest straight down until it hovers an inch or two above the floor.",
+      "Pause briefly with shoulders packed and body rigid.",
+      "Drive through your whole palm to press back to full elbow lockout."
+    ],
+    cues: [
+      "Screw your hands slightly outward into the floor for tension.",
+      "Keep the back of your neck long and eyes looking slightly ahead.",
+      "Squeeze your quads and glutes before every rep."
+    ],
+    pitfalls: [
+      "Worming up by lifting the chest before the hips.",
+      "Letting the belly sag toward the floor.",
+      "Bouncing off the chest at the bottom."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Core"],
+    equipment: ["Floor"]
   },
   "Diamond Push-Ups": {
-    engagement: ["Triceps Brachii", "Inner Chest", "Anterior Delts"],
-    setup: "Place your hands together under your sternum so your thumbs and index fingers form a diamond shape.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your chest toward your hands while keeping elbows tucked close to your ribs." },
-      { phase: "Bottom", instruction: "Pause briefly just above your hands without losing shoulder tension." },
-      { phase: "Press", instruction: "Drive through your palms and triceps to full lockout." }
-    ]
+    setup: "Get into a plank with your hands close together beneath your chest so your thumbs and index fingers form a diamond or triangle.",
+    steps: [
+      "Lower your sternum toward your hands while keeping your elbows tucked tightly along your ribs.",
+      "Hold the bottom position for a beat without losing shoulder tension.",
+      "Extend your triceps forcefully to return to a locked-out plank."
+    ],
+    cues: [
+      "Keep your elbows grazing your ribcage on the way down.",
+      "Brace your core extra hard to prevent hip sway.",
+      "Finish with full elbow extension."
+    ],
+    pitfalls: [
+      "Letting elbows flare wide and turning it into a sloppy chest press.",
+      "Shrugging the shoulders up toward the ears.",
+      "Wider feet-to-hand distance causing wrist discomfort."
+    ],
+    muscles: ["Triceps Brachii", "Inner Pectorals", "Anterior Deltoids"],
+    equipment: ["Floor"]
   },
   "Decline Push-Ups": {
-    engagement: ["Upper Chest", "Anterior Delts", "Triceps", "Core"],
-    setup: "Elevate your feet on a box, bench, or step with hands planted on the floor under your shoulders.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your upper chest smoothly toward the floor while resisting hip sag." },
-      { phase: "Control", instruction: "Maintain a slight 45-degree elbow track to protect the shoulder joint." },
-      { phase: "Lockout", instruction: "Press back to the starting plank with full elbow extension." }
-    ]
+    setup: "Place the tops of your feet or toes on a bench, plyo box, or low step, and plant your hands on the floor slightly wider than shoulder-width.",
+    steps: [
+      "Lower your upper chest smoothly toward the floor with elbows angled about 45 degrees back.",
+      "Hold the bottom hover without letting your shoulders roll forward.",
+      "Press back to full lockout while keeping your torso aligned with your legs."
+    ],
+    cues: [
+      "Keep your chin slightly tucked so your neck stays neutral.",
+      "Push the floor away evenly through both hands.",
+      "Maintain a straight line from ankles to shoulders."
+    ],
+    pitfalls: [
+      "Pikeing the hips too high and turning the movement into a pike push-up.",
+      "Sagging the lower back under the elevated load.",
+      "Rushing the descent and losing shoulder control."
+    ],
+    muscles: ["Upper Pectorals", "Anterior Deltoids", "Triceps Brachii", "Core"],
+    equipment: ["Box or Bench", "Floor"]
   },
   "Pseudo Planche Push-Ups": {
-    engagement: ["Anterior Delts", "Upper Chest", "Serratus Anterior", "Core"],
-    setup: "Assume a push-up stance with hands turned slightly outward and positioned lower near your waist or lower ribs.",
-    execution: [
-      { phase: "Lean", instruction: "Shift your shoulders forward past your wrists and protract your shoulder blades." },
-      { phase: "Descent", instruction: "Lower your body while maintaining that forward shoulder lean." },
-      { phase: "Press", instruction: "Push back up without letting your shoulders drift backward over your hands." }
-    ]
+    setup: "Assume a push-up stance with your hands turned out 30 to 45 degrees and positioned lower near your ribs or waist.",
+    steps: [
+      "Shift your shoulders forward past your wrists and push your upper back into protraction.",
+      "Lower your body while keeping that forward lean and elbows tucked.",
+      "Press back up to lockout without letting your shoulders drift backward behind your wrists."
+    ],
+    cues: [
+      "Think 'shoulders stay over fingers' throughout the entire rep.",
+      "Posteriorly tilt your pelvis to protect your lower back.",
+      "Grip the floor hard with your fingertips."
+    ],
+    pitfalls: [
+      "Rocking backward into a normal push-up on the way up.",
+      "Collapsing the shoulder blades together at the bottom.",
+      "Overloading the wrists without prior warm-up."
+    ],
+    muscles: ["Anterior Deltoids", "Upper Pectorals", "Serratus Anterior", "Core"],
+    equipment: ["Floor or Parallettes"]
   },
 
   "Incline One-Arm Push-Ups": {
-    engagement: ["Chest", "Anterior Deltoid", "Core Obliques", "Triceps"],
-    setup: "Place your working hand on an elevated bench or bar and spread your feet wide for a stable base.",
-    execution: [
-      { phase: "Descent", instruction: "Tuck your non-working hand behind your back and lower your chest under control." },
-      { phase: "Elbow Tracking", instruction: "Keep your working elbow near a 45-degree angle rather than flaring wide." },
-      { phase: "Press", instruction: "Drive through your palm while keeping hips square to the bench." }
-    ]
+    setup: "Place one hand on an elevated bench, bar, or counter and spread your feet wider than shoulder-width for lateral stability.",
+    steps: [
+      "Tuck your non-working hand behind your back and lower your chest toward the support at a 45-degree elbow angle.",
+      "Pause briefly at the bottom while keeping your hips square to the bench.",
+      "Drive through your palm and triceps to return to full lockout."
+    ],
+    cues: [
+      "Wider feet equal easier balance; narrow feet increase core demand.",
+      "Keep your working shoulder packed down.",
+      "Resist rotating your torso."
+    ],
+    pitfalls: [
+      "Twisting the hips open to cheat the press.",
+      "Flaring the working elbow out to the side.",
+      "Using too low a surface before building control."
+    ],
+    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Obliques"],
+    equipment: ["Elevated Bench or Bar"]
   },
   "Archer Push-Ups": {
-    engagement: ["Chest", "Triceps", "Serratus Anterior", "Core"],
-    setup: "Set your hands significantly wider than shoulder-width on the floor in a strong plank.",
-    execution: [
-      { phase: "Descent", instruction: "Shift your weight toward one side, bending that elbow while keeping the opposite arm straight." },
-      { phase: "Bottom", instruction: "Bring your chest close to the working hand with minimal hip rotation." },
-      { phase: "Press", instruction: "Return to center and alternate sides on each rep." }
-    ]
+    setup: "Set your hands significantly wider than shoulder-width on the floor in a strong plank with feet slightly wider than hip-width.",
+    steps: [
+      "Shift your weight toward one hand, bending that elbow while keeping the opposite arm straight.",
+      "Lower until your chest nears the working hand with minimal hip twist.",
+      "Press back to center and repeat on the opposite side."
+    ],
+    cues: [
+      "Slide the straight arm's fingers lightly along the floor as a guide.",
+      "Keep your chest facing the floor, not the wall.",
+      "Control the shift on both sides."
+    ],
+    pitfalls: [
+      "Bending both elbows equally instead of loading one side.",
+      "Dropping the hips into a side-plank twist.",
+      "Jerking back to center."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Serratus Anterior", "Core"],
+    equipment: ["Floor"]
   },
   "Band-Assisted One-Arm Push-Up": {
-    engagement: ["Chest", "Triceps", "Obliques", "Core"],
-    setup: "Anchor a resistance band to a high rig or pull-up bar and loop it around your torso or hips in a one-arm plank.",
-    execution: [
-      { phase: "Load", instruction: "Keep your free hand behind your back and let the band lightly deload the bottom of the rep." },
-      { phase: "Descent", instruction: "Lower with strict tempo while keeping shoulders and hips square." },
-      { phase: "Press", instruction: "Drive up through your working arm to full lockout." }
-    ]
+    setup: "Anchor a resistance band high or across a rig and loop it around your torso or hips in a wide-stance one-arm plank.",
+    steps: [
+      "Keep your free hand behind your back and let the band lightly support your hips as you lower.",
+      "Pause with control at the bottom while keeping shoulders square.",
+      "Press up through your working arm to full lockout."
+    ],
+    cues: [
+      "Use the lightest band that still lets you keep hips level.",
+      "Brace your obliques against anti-rotation.",
+      "Lock the elbow firmly at the top."
+    ],
+    pitfalls: [
+      "Relying on the band to rebound you out of the bottom.",
+      "Allowing the band to pull your hips up into a pike.",
+      "Letting the working shoulder roll forward."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Obliques", "Core"],
+    equipment: ["Resistance Band", "Floor"]
   },
   "One-Arm Push-Up Negatives": {
-    engagement: ["Chest", "Anterior Deltoid", "Rotational Core"],
-    setup: "Start in a top one-arm push-up position with feet wide and free hand tucked behind your back.",
-    execution: [
-      { phase: "Descent", instruction: "Lower over 4 to 5 seconds while resisting twisting or lateral collapse." },
-      { phase: "Bottom", instruction: "Touch your chest softly to the floor." },
-      { phase: "Reset", instruction: "Use both hands or drop to your knees to return to the top." }
-    ]
+    setup: "Start at the top of a one-arm push-up with feet wide, core braced, and your non-working hand behind your back.",
+    steps: [
+      "Lower your chest toward the floor over 4 to 5 seconds while keeping hips square.",
+      "Touch your chest lightly to the floor without collapsing.",
+      "Use both hands or drop to your knees to return to the top."
+    ],
+    cues: [
+      "Count out loud to keep the descent even.",
+      "Keep your elbow tucked near 45 degrees.",
+      "Stop the rep if your hips violently twist."
+    ],
+    pitfalls: [
+      "Dropping the final 2 inches uncontrollably.",
+      "Trying to press back up with one arm before ready.",
+      "Twisting the torso to favor the working pec."
+    ],
+    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Obliques"],
+    equipment: ["Floor"]
   },
   "Freestanding One-Arm Push-Up": {
-    engagement: ["Unilateral Pectoral Chain", "Deep Core", "Obliques"],
-    setup: "Place your working hand beneath your chest, widen your feet for balance, and tuck your non-working hand behind your back.",
-    execution: [
-      { phase: "Descent", instruction: "Lower with control while keeping your hips square to the floor." },
-      { phase: "Bottom", instruction: "Lightly touch your chest or chin to the mat." },
-      { phase: "Lockout", instruction: "Press powerfully to full elbow lockout." }
-    ]
+    setup: "Place your working hand slightly inside shoulder-width, spread your feet wide for balance, and tuck your other hand behind your back.",
+    steps: [
+      "Lower under strict control while keeping shoulders and hips parallel to the floor.",
+      "Lightly kiss your chest or chin to the floor without losing tension.",
+      "Drive through your palm to full elbow lockout."
+    ],
+    cues: [
+      "Engage glutes and quads to stop hip rotation.",
+      "Keep your gaze slightly forward on the floor.",
+      "Maintain steady breathing."
+    ],
+    pitfalls: [
+      "Excessive hip rotation or side-bouncing.",
+      "Incomplete lockout at the top.",
+      "Over-widening the hand position and losing leverage."
+    ],
+    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Deep Core"],
+    equipment: ["Floor"]
   },
 
   "Planche Leans": {
-    engagement: ["Anterior Delts", "Serratus Anterior", "Wrists", "Core"],
-    setup: "Start in a hollow-body plank with hands turned slightly outward and shoulders protracted.",
-    execution: [
-      { phase: "Lean", instruction: "Shift your shoulders forward past your wrists while keeping elbows locked straight." },
-      { phase: "Hold", instruction: "Squeeze glutes and quads to prevent any lower-back sag." },
-      { phase: "Release", instruction: "Return smoothly to neutral plank at the end of the interval." }
-    ]
+    setup: "Start in a hollow-body plank with hands turned slightly outward, fingers spread, and shoulders protracted.",
+    steps: [
+      "Shift your shoulders forward past your wrists while keeping your elbows locked straight.",
+      "Hold the forward lean with glutes and abs squeezed tight.",
+      "Return smoothly to a neutral plank at the end of the hold."
+    ],
+    cues: [
+      "Lock your elbows like steel rods.",
+      "Push the floor down and slightly forward.",
+      "Keep ribs tucked with zero lower-back sag."
+    ],
+    pitfalls: [
+      "Bending the elbows to fake a deeper lean.",
+      "Allowing the hips to drop.",
+      "Holding breath instead of taking shallow braces."
+    ],
+    muscles: ["Anterior Deltoids", "Serratus Anterior", "Core", "Wrist Flexors"],
+    equipment: ["Floor or Parallettes"]
   },
   "Frog Stand": {
-    engagement: ["Anterior Deltoids", "Triceps", "Wrist Flexors", "Core"],
     setup: "Squat down with hands shoulder-width apart, fingers spread wide, and elbows slightly bent.",
-    execution: [
-      { phase: "Initiation", instruction: "Rest your inner knees on the backs of your arms or elbows." },
-      { phase: "Weight Shift", instruction: "Look slightly ahead on the floor and shift your center of mass forward." },
-      { phase: "Float", instruction: "Lift both feet off the floor and balance through finger and palm pressure." }
-    ]
+    steps: [
+      "Tuck your inner knees onto the backs of your upper arms or elbows.",
+      "Look a few inches ahead on the floor and lean your weight forward.",
+      "Lift both feet off the floor and balance using finger and palm pressure."
+    ],
+    cues: [
+      "Press through your fingertips to stop tipping onto your face.",
+      "Keep your chin slightly up, not tucked to your chest.",
+      "Squeeze your feet together once airborne."
+    ],
+    pitfalls: [
+      "Looking straight down between the hands and losing balance.",
+      "Letting knees slide off the elbows.",
+      "Jumping off the ground instead of shifting smoothly."
+    ],
+    muscles: ["Anterior Deltoids", "Triceps Brachii", "Core", "Wrist Flexors"],
+    equipment: ["Floor"]
   },
   "Tuck Planche Hold": {
-    engagement: ["Anterior Delts", "Chest", "Serratus Anterior", "Core"],
-    setup: "Support yourself on parallettes or floor hands with locked elbows and protracted shoulders.",
-    execution: [
-      { phase: "Tuck", instruction: "Pull knees tightly to your chest and lift your hips to shoulder height." },
-      { phase: "Lean", instruction: "Maintain enough forward lean to keep your center of gravity over your hands." },
-      { phase: "Hold", instruction: "Breathe steadily while holding straight elbows." }
-    ]
+    setup: "Support yourself on parallettes or floor hands with locked elbows, protracted shoulders, and feet off the ground.",
+    steps: [
+      "Pull your knees tightly to your chest and lift your hips to shoulder height.",
+      "Lean your shoulders forward enough to balance your center of gravity over your hands.",
+      "Hold the tucked horizontal shape with straight elbows."
+    ],
+    cues: [
+      "Keep hips high—do not let them sink below the shoulders.",
+      "Round the upper back actively.",
+      "Breathe in short, controlled sips."
+    ],
+    pitfalls: [
+      "Bending the elbows to keep the hips up.",
+      "Sitting back over the wrists so feet drop.",
+      "Arching the lower back."
+    ],
+    muscles: ["Anterior Deltoids", "Pectorals", "Serratus Anterior", "Core"],
+    equipment: ["Parallettes or Floor"]
   },
   "Tuck Planche Push-Ups": {
-    engagement: ["Anterior Delts", "Upper Chest", "Triceps", "Core"],
-    setup: "Enter a solid tuck planche hold on parallettes or the floor with locked elbows.",
-    execution: [
-      { phase: "Descent", instruction: "Bend your elbows back and slightly inward while keeping your tuck elevated." },
-      { phase: "Bottom", instruction: "Pause briefly without dropping your knees to the floor." },
-      { phase: "Press", instruction: "Push back up to a locked-out tuck planche." }
-    ]
+    setup: "Enter a solid tuck planche hold on parallettes or the floor with straight arms and elevated hips.",
+    steps: [
+      "Bend your elbows back and slightly inward while keeping your knees tucked high.",
+      "Pause briefly at the bottom without resting your knees on the ground.",
+      "Press back up to a locked-out tuck planche."
+    ],
+    cues: [
+      "Keep forearms close to vertical.",
+      "Maintain forward shoulder lean on the press.",
+      "Finish with full elbow extension."
+    ],
+    pitfalls: [
+      "Dropping the knees to the floor mid-rep.",
+      "Flaring elbows out wide.",
+      "Losing hip height during the descent."
+    ],
+    muscles: ["Anterior Deltoids", "Upper Pectorals", "Triceps Brachii", "Core"],
+    equipment: ["Parallettes or Floor"]
   },
   "Advanced Tuck Planche Hold": {
-    engagement: ["Anterior Delts", "Core", "Serratus Anterior", "Triceps"],
-    setup: "Support on parallettes or floor with straight arms and protracted shoulder blades.",
-    execution: [
-      { phase: "Extension", instruction: "Open your hip angle slightly so your thighs move away from your chest while keeping your back flat." },
-      { phase: "Hold", instruction: "Keep your hips level with your shoulders throughout the hold." },
-      { phase: "Exit", instruction: "Lower your feet down under control." }
-    ]
+    setup: "Support on parallettes or the floor with locked elbows and protracted shoulder blades.",
+    steps: [
+      "Open your hip angle slightly so your thighs move away from your chest while keeping your back flat.",
+      "Hold your hips level with your shoulders and lean forward.",
+      "Lower your feet back down under control when finished."
+    ],
+    cues: [
+      "Think 'flat table from shoulders to hips.'",
+      "Squeeze glutes and abs to lock the pelvis.",
+      "Keep elbows completely straight."
+    ],
+    pitfalls: [
+      "Rounding into a tight ball instead of opening the hips.",
+      "Sagging the lower back.",
+      "Shortening the forward lean."
+    ],
+    muscles: ["Anterior Deltoids", "Serratus Anterior", "Core", "Glutes"],
+    equipment: ["Parallettes or Floor"]
   },
 
   "Advanced Tuck Planche Push-Ups": {
-    engagement: ["Anterior Delts", "Upper Chest", "Triceps", "Core"],
-    setup: "Hold an advanced tuck planche with straight arms and depressed, protracted shoulders.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your chest toward hand height while maintaining hip elevation." },
-      { phase: "Control", instruction: "Keep forearms vertical or slightly angled to protect elbows." },
-      { phase: "Press", instruction: "Press smoothly back to full lockout." }
-    ]
+    setup: "Hold an advanced tuck planche with straight arms, flat back, and depressed, protracted shoulders.",
+    steps: [
+      "Lower your chest toward hand height while maintaining hip elevation and forward lean.",
+      "Keep elbows tucked close to your sides at the bottom.",
+      "Press smoothly back to full straight-arm lockout."
+    ],
+    cues: [
+      "Control the negative so momentum does not swing you.",
+      "Keep your head neutral.",
+      "Lock out every rep."
+    ],
+    pitfalls: [
+      "Piking the hips up on the descent.",
+      "Allowing elbows to flare.",
+      "Falling out of the lean at lockout."
+    ],
+    muscles: ["Anterior Deltoids", "Upper Pectorals", "Triceps Brachii", "Core"],
+    equipment: ["Parallettes or Floor"]
   },
   "Straddle Planche Hold": {
-    engagement: ["Anterior Delts", "Chest", "Core", "Adductors"],
-    setup: "Press or kick up into a horizontal body line on parallettes or floor with legs spread wide.",
-    execution: [
-      { phase: "Alignment", instruction: "Keep shoulders pushed far forward over the wrists with elbows locked." },
-      { phase: "Hold", instruction: "Point toes and keep hips aligned with your shoulder girdle." },
-      { phase: "Exit", instruction: "Lower down with control." }
-    ]
+    setup: "Press or kick up into a horizontal body line on parallettes or the floor with legs spread wide.",
+    steps: [
+      "Push your shoulders far forward over your wrists with elbows locked.",
+      "Point your toes and align your hips with your shoulders.",
+      "Lower down smoothly at the end of the hold."
+    ],
+    cues: [
+      "Squeeze your glutes and inner thighs to keep legs level.",
+      "Keep upper back protracted.",
+      "Maintain steady breathing."
+    ],
+    pitfalls: [
+      "Dropping the legs below horizontal.",
+      "Unlocking elbows under fatigue.",
+      "Over-arching the lumbar spine."
+    ],
+    muscles: ["Anterior Deltoids", "Pectorals", "Core", "Adductors"],
+    equipment: ["Parallettes or Floor"]
   },
   "Straddle Planche Push-Ups": {
-    engagement: ["Shoulders", "Chest", "Triceps", "Core"],
-    setup: "Establish a straddle planche hold with locked elbows and rigid core tension.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your torso horizontally by bending your elbows with control." },
-      { phase: "Bottom", instruction: "Maintain body tension without letting legs drop." },
-      { phase: "Press", instruction: "Drive back to full straight-arm lockout." }
-    ]
+    setup: "Establish a straddle planche hold with locked elbows, spread legs, and rigid core tension.",
+    steps: [
+      "Lower your torso horizontally by bending your elbows with control.",
+      "Hold the bottom briefly without letting your legs drop.",
+      "Drive back up to full straight-arm lockout."
+    ],
+    cues: [
+      "Keep your shoulders forward throughout the press.",
+      "Point toes and stay tight.",
+      "Avoid jerky tempo."
+    ],
+    pitfalls: [
+      "Sagging the hips or legs during the descent.",
+      "Flaring elbows out.",
+      "Stopping shy of lockout."
+    ],
+    muscles: ["Anterior Deltoids", "Pectorals", "Triceps Brachii", "Core"],
+    equipment: ["Parallettes or Floor"]
   },
   "Full Planche Hold": {
-    engagement: ["Elite Shoulder Chain", "Chest", "Core", "Glutes"],
-    setup: "Support your entire body horizontally off the ground with legs together and elbows locked.",
-    execution: [
-      { phase: "Lean", instruction: "Maintain extreme forward shoulder lean and posterior pelvic tilt." },
-      { phase: "Hold", instruction: "Keep ankles, knees, and glutes locked into one straight line." },
-      { phase: "Exit", instruction: "Lower down smoothly without collapsing." }
-    ]
+    setup: "Support your entire body horizontally off the ground on parallettes or floor with legs together and elbows locked.",
+    steps: [
+      "Maintain strong forward shoulder lean with a posterior pelvic tilt.",
+      "Hold ankles, knees, hips, and shoulders in one straight horizontal line.",
+      "Lower down smoothly without collapsing."
+    ],
+    cues: [
+      "Squeeze glutes, quads, and abs as one unit.",
+      "Keep elbows locked with zero bend.",
+      "Stay active through the fingertips."
+    ],
+    pitfalls: [
+      "Piking at the hips.",
+      "Arching the lower back.",
+      "Dropping out of protraction."
+    ],
+    muscles: ["Anterior Deltoids", "Pectorals", "Core", "Glutes"],
+    equipment: ["Parallettes or Floor"]
   },
   "Full Planche Push-Up": {
-    engagement: ["Supreme Pushing Chain", "Shoulders", "Core"],
-    setup: "Begin in a locked-out full planche hold with rigid straight-body alignment.",
-    execution: [
-      { phase: "Descent", instruction: "Lower as a single rigid lever until shoulders reach hand height." },
-      { phase: "Control", instruction: "Avoid hip piking or lumbar arching." },
-      { phase: "Press", instruction: "Press back to full straight-arm lockout." }
-    ]
+    setup: "Begin in a locked-out full planche hold with legs closed and rigid straight-body alignment.",
+    steps: [
+      "Lower as a single rigid lever until your shoulders reach hand height.",
+      "Keep your body line straight without hip piking or back arching.",
+      "Press back up to full straight-arm lockout."
+    ],
+    cues: [
+      "Move the whole body as one lever.",
+      "Keep elbows tracking cleanly.",
+      "Hold lockout briefly at the top."
+    ],
+    pitfalls: [
+      "Bending at the waist to shorten range.",
+      "Losing forward lean at the bottom.",
+      "Half-repping the lockout."
+    ],
+    muscles: ["Anterior Deltoids", "Pectorals", "Triceps Brachii", "Core"],
+    equipment: ["Parallettes or Floor"]
   },
 
   // ==========================================
   // PULLING & LEVER FAMILY
   // ==========================================
   "Dead Hangs": {
-    engagement: ["Lats", "Spinal Decompressors", "Grip Strength"],
-    setup: "Take an overhand grip on a pull-up bar and let your entire body hang relaxed with straight arms.",
-    execution: [
-      { phase: "Relaxation", instruction: "Breathe steadily and allow gravity to decompress your shoulders and spine." },
-      { phase: "Hold", instruction: "Maintain a secure grip for the prescribed duration." }
-    ]
+    setup: "Grip a pull-up bar slightly wider than shoulder-width with palms facing forward and step clear of the ground.",
+    steps: [
+      "Let your arms straighten completely and allow your shoulders to relax into a passive hang.",
+      "Breathe slowly and steadily while gripping the bar.",
+      "Step down safely onto a box or floor when the timer ends."
+    ],
+    cues: [
+      "Wrap your thumbs over the bar for a secure grip.",
+      "Keep your legs still instead of swinging.",
+      "Relax your jaw and neck."
+    ],
+    pitfalls: [
+      "Jumping down from too high and jarring the joints.",
+      "Tensing the elbows halfway bent.",
+      "Holding breath."
+    ],
+    muscles: ["Forearm Flexors", "Latissimus Dorsi", "Shoulder Stabilizers"],
+    equipment: ["Pull-Up Bar"]
   },
   "Scapular Pulls": {
-    engagement: ["Lower Traps", "Lats", "Grip Strength", "Rhomboids"],
-    setup: "Hang from a pull-up bar with straight arms and a firm overhand grip.",
-    execution: [
-      { phase: "Depression", instruction: "Without bending your elbows, pull your shoulder blades down and back to lift your chest." },
-      { phase: "Pause", instruction: "Hold briefly at the active hang position." },
-      { phase: "Return", instruction: "Lower smoothly back to a dead hang." }
-    ]
+    setup: "Hang from a pull-up bar with straight arms, overhand grip, and legs slightly braced in front.",
+    steps: [
+      "Without bending your elbows, pull your shoulder blades down and back to lift your chest.",
+      "Pause for 1 to 2 seconds at the active hang.",
+      "Lower smoothly back to a dead hang."
+    ],
+    cues: [
+      "Think 'put your shoulder blades in your back pockets.'",
+      "Keep elbows locked straight the entire time.",
+      "Avoid shrugging."
+    ],
+    pitfalls: [
+      "Sneaking in a mini bicep curl or elbow bend.",
+      "Swinging or kipping for height.",
+      "Rushing past the top pause."
+    ],
+    muscles: ["Lower Trapezius", "Latissimus Dorsi", "Rhomboids", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Australian Inverted Rows": {
-    engagement: ["Rhomboids", "Mid Traps", "Biceps", "Posterior Delts"],
-    setup: "Set a bar at waist height, grip it with an overhand stance, and walk feet forward into a rigid plank.",
-    execution: [
-      { phase: "Pull", instruction: "Pull your sternum toward the bar by driving elbows back." },
-      { phase: "Squeeze", instruction: "Pinch shoulder blades together at the top." },
-      { phase: "Descent", instruction: "Lower under control until arms are straight." }
-    ]
+    setup: "Set a bar or rings at waist height, grip it overhand, and walk your feet forward until your body forms a straight plank.",
+    steps: [
+      "Pull your sternum toward the bar by driving your elbows down and back.",
+      "Squeeze your shoulder blades together at the top.",
+      "Lower under control until your arms are straight."
+    ],
+    cues: [
+      "Keep hips lifted in line with shoulders and heels.",
+      "Lead with the chest, not the chin.",
+      "Lower all the way to full extension."
+    ],
+    pitfalls: [
+      "Sagging the hips so only the shoulders move.",
+      "Jutting the chin forward to touch the bar.",
+      "Cutting the bottom of the rep short."
+    ],
+    muscles: ["Rhomboids", "Middle Trapezius", "Latissimus Dorsi", "Biceps Brachii"],
+    equipment: ["Low Bar or Rings"]
   },
   "Eccentric Pull-Up Negatives": {
-    engagement: ["Lats", "Brachialis", "Biceps", "Grip"],
-    setup: "Jump or step up so your chin clears the pull-up bar with strong shoulder engagement.",
-    execution: [
-      { phase: "Hold", instruction: "Pause briefly at the top to establish tension." },
-      { phase: "Descent", instruction: "Lower yourself over 4 to 5 seconds until elbows lock out." },
-      { phase: "Reset", instruction: "Step down safely to reset for the next rep." }
-    ]
+    setup: "Stand on a box or jump up so your chin clears the pull-up bar with hands shoulder-width apart.",
+    steps: [
+      "Hold the top position briefly with your shoulders engaged.",
+      "Lower yourself over 4 to 5 seconds until your elbows lock out.",
+      "Step onto the box or reset quietly at the bottom."
+    ],
+    cues: [
+      "Keep the descent smooth from top to bottom.",
+      "Brace your abs and point toes slightly forward.",
+      "Resist dropping at the last second."
+    ],
+    pitfalls: [
+      "Falling quickly through the middle third.",
+      "Starting without real tension at the top.",
+      "Swinging back and forth."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Brachialis", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar", "Box or Step"]
   },
   "Strict Dead-Stop Pull-Ups": {
-    engagement: ["Lats", "Biceps", "Rear Delts", "Upper Back"],
-    setup: "Start from a full dead hang with zero swinging or kipping.",
-    execution: [
-      { phase: "Pull", instruction: "Drive elbows down and back to pull your chest toward the bar." },
-      { phase: "Apex", instruction: "Bring chin or upper chest over the bar." },
-      { phase: "Descent", instruction: "Lower completely to a dead-hang stop before starting the next rep." }
-    ]
+    setup: "Hang from a pull-up bar with hands slightly wider than shoulder-width and come to a complete dead stop.",
+    steps: [
+      "Pack your shoulders and pull by driving your elbows down and back.",
+      "Bring your chin or upper chest clearly over the bar.",
+      "Lower all the way to a dead-hang stop before starting the next rep."
+    ],
+    cues: [
+      "Kill all swing before initiating each rep.",
+      "Keep ribs tucked so you do not over-arch.",
+      "Full hang at the bottom, clear bar at the top."
+    ],
+    pitfalls: [
+      "Kipping or bouncing out of the bottom.",
+      "Half-reps that never clear the chin.",
+      "Craning the neck over the bar."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Posterior Deltoids", "Trapezius"],
+    equipment: ["Pull-Up Bar"]
   },
 
   "Archer Pull-Ups": {
-    engagement: ["Lats", "Biceps", "Upper Back", "Grip"],
-    setup: "Take a wide overhand grip on the pull-up bar and engage your core.",
-    execution: [
-      { phase: "Pull", instruction: "Pull toward one hand while extending the opposite arm straight out to the side." },
-      { phase: "Apex", instruction: "Bring your chin over the working hand." },
-      { phase: "Descent", instruction: "Lower to a dead hang and alternate sides." }
-    ]
+    setup: "Take a wide overhand grip on the pull-up bar with your core braced and legs still.",
+    steps: [
+      "Pull toward one hand while extending the opposite arm straight out to the side.",
+      "Bring your chin over the working hand at the top.",
+      "Lower to a dead hang and alternate sides."
+    ],
+    cues: [
+      "Keep the assisting arm straight to build unilateral lat strength.",
+      "Stay close to the bar as you pull.",
+      "Control the descent."
+    ],
+    pitfalls: [
+      "Bending both arms evenly into a standard wide pull-up.",
+      "Swinging or twisting the body.",
+      "Skipping full extension."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Upper Back", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Typewriter Pull-Ups": {
-    engagement: ["Lats", "Biceps", "Rear Delts", "Core"],
-    setup: "Pull up until your chest is near bar height, keeping your torso high.",
-    execution: [
-      { phase: "Traverse", instruction: "Shift horizontally from one hand toward the other while keeping your chin above the bar." },
-      { phase: "Control", instruction: "Avoid swinging or dropping your hips." },
-      { phase: "Descent", instruction: "Lower smoothly back to a dead hang." }
-    ]
+    setup: "Pull up until your chest is near bar height, keeping your torso high and controlled.",
+    steps: [
+      "Slide horizontally from one hand toward the other while keeping your chin above the bar.",
+      "Pause briefly at the far side without dropping your hips.",
+      "Lower smoothly back to a dead hang."
+    ],
+    cues: [
+      "Keep your chest pressed toward the bar as you travel.",
+      "Use small, controlled shifts first.",
+      "Brace your core to stop leg swing."
+    ],
+    pitfalls: [
+      "Dropping down to a hang mid-traverse.",
+      "Swinging the legs like a pendulum.",
+      "Over-fatiguing grip with sloppy reps."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Posterior Deltoids", "Core"],
+    equipment: ["Pull-Up Bar"]
   },
   "Band-Assisted One-Arm Pull-Up": {
-    engagement: ["Lats", "Biceps", "Forearms", "Core"],
-    setup: "Loop a resistance band from the bar under one foot or knee and grip the bar with one hand.",
-    execution: [
-      { phase: "Pull", instruction: "Initiate with scapular depression and pull your chest toward your working hand." },
-      { phase: "Apex", instruction: "Resist twisting your torso as you clear the bar." },
-      { phase: "Descent", instruction: "Lower under control to full extension." }
-    ]
+    setup: "Loop a resistance band from the pull-up bar under one foot or knee and grip the bar with one hand.",
+    steps: [
+      "Depress your shoulder and pull your chest toward your working hand.",
+      "Resist twisting your torso as your chin clears the bar.",
+      "Lower under control to full arm extension."
+    ],
+    cues: [
+      "Keep your non-working arm tucked or lightly touching your wrist.",
+      "Engage your obliques to stay square.",
+      "Lower slowly."
+    ],
+    pitfalls: [
+      "Letting the band launch you off the bottom.",
+      "Twisting heavily to compensate for weakness.",
+      "Cutting the bottom hang short."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Forearm Flexors", "Obliques"],
+    equipment: ["Pull-Up Bar", "Resistance Band"]
   },
   "One-Arm Lock-Offs": {
-    engagement: ["Lats", "Biceps", "Brachialis", "Grip"],
-    setup: "Pull up with both hands or step onto a box, then release one arm to hold an isometric angle.",
-    execution: [
-      { phase: "Hold", instruction: "Maintain elbow flexion at the top, 90 degrees, or bottom lock-off angle." },
-      { phase: "Stability", instruction: "Keep shoulders depressed and torso still." },
-      { phase: "Exit", instruction: "Lower smoothly and switch sides." }
-    ]
+    setup: "Pull up with both hands or step onto a box, then release one arm to hold a specific elbow angle.",
+    steps: [
+      "Hold the isometric angle (top, 90 degrees, or bottom) with your shoulder packed.",
+      "Keep your torso still and breathe steadily.",
+      "Lower smoothly and switch sides."
+    ],
+    cues: [
+      "Squeeze the bar hard to recruit forearm and lat tension.",
+      "Keep your free arm relaxed by your side.",
+      "Track the exact angle you train."
+    ],
+    pitfalls: [
+      "Shrugging the working shoulder up.",
+      "Spinning on the bar.",
+      "Holding past failure and losing grip control."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Brachialis", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Full One-Arm Pull-Up": {
-    engagement: ["Unilateral Lats", "Biceps", "Core", "Grip"],
-    setup: "Hang from a single arm with shoulder packed and body still.",
-    execution: [
-      { phase: "Pull", instruction: "Pull powerfully to bring your chin over the bar without excessive kipping." },
-      { phase: "Control", instruction: "Keep legs quiet and core braced." },
-      { phase: "Descent", instruction: "Lower under control to a dead hang." }
-    ]
+    setup: "Grip the pull-up bar with one hand, pack your shoulder, and let your body settle still.",
+    steps: [
+      "Pull forcefully by driving your elbow down and back to bring your chin over the bar.",
+      "Keep your core braced and legs quiet through the transition.",
+      "Lower under control to a dead hang."
+    ],
+    cues: [
+      "Initiate with lat engagement, not a frantic jerk.",
+      "Keep hips slightly tucked.",
+      "Pause briefly at the bottom before repeating."
+    ],
+    pitfalls: [
+      "Excessive kipping or bicycling the legs.",
+      "Partial chin-to-bar range.",
+      "Dropping uncontrollably on the eccentric."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Brachialis", "Core"],
+    equipment: ["Pull-Up Bar"]
   },
 
   "Feet-Elevated Inverted Rows": {
-    engagement: ["Mid Traps", "Rhomboids", "Posterior Delts", "Core"],
-    setup: "Place your heels or toes on a bench or box and grip a low bar with hands under shoulders.",
-    execution: [
-      { phase: "Pull", instruction: "Pull your chest to the bar while keeping your body straight." },
-      { phase: "Squeeze", instruction: "Hold peak retraction briefly." },
-      { phase: "Descent", instruction: "Lower to full arm extension." }
-    ]
+    setup: "Place your heels or toes on a bench or box and grip a low bar or rings with hands under your shoulders.",
+    steps: [
+      "Pull your chest to the bar while keeping your body straight from ankles to head.",
+      "Pause and squeeze your shoulder blades together at the top.",
+      "Lower to full arm extension."
+    ],
+    cues: [
+      "Lock your knees and brace your glutes.",
+      "Pull elbows straight back along your torso.",
+      "Keep the bar level."
+    ],
+    pitfalls: [
+      "Piking the hips upward to shorten the pull.",
+      "Letting the lower back sag.",
+      "Rushing the eccentric."
+    ],
+    muscles: ["Middle Trapezius", "Rhomboids", "Posterior Deltoids", "Core"],
+    equipment: ["Low Bar or Rings", "Bench or Box"]
   },
   "Tuck Front Lever Hold": {
-    engagement: ["Lats", "Rear Delts", "Core", "Serratus Anterior"],
-    setup: "Hang from the bar, pull knees tightly to your chest, and rotate backward until your back is horizontal.",
-    execution: [
-      { phase: "Alignment", instruction: "Keep arms locked straight and shoulders depressed." },
-      { phase: "Hold", instruction: "Maintain a flat horizontal torso without hip sag." },
-      { phase: "Exit", instruction: "Lower smoothly back to a hang." }
-    ]
+    setup: "Hang from a pull-up bar, tuck your knees tightly to your chest, and rotate backward until your back is horizontal.",
+    steps: [
+      "Lock your elbows straight and depress your shoulders away from your ears.",
+      "Hold a flat horizontal back with hips level with your shoulders.",
+      "Lower smoothly back to a hang at the end of the set."
+    ],
+    cues: [
+      "Push down on the bar to engage your lats.",
+      "Keep your knees tucked tight to shorten leverage.",
+      "Breathe in short, controlled braces."
+    ],
+    pitfalls: [
+      "Bending the elbows.",
+      "Allowing the hips to sink toward the floor.",
+      "Over-swinging into the hold."
+    ],
+    muscles: ["Latissimus Dorsi", "Posterior Deltoids", "Core", "Serratus Anterior"],
+    equipment: ["Pull-Up Bar"]
   },
   "Tuck Front Lever Rows": {
-    engagement: ["Lats", "Mid Traps", "Biceps", "Core"],
-    setup: "Hold a horizontal tuck front lever with straight arms.",
-    execution: [
-      { phase: "Pull", instruction: "Row your torso up toward the bar while keeping hips level." },
-      { phase: "Pause", instruction: "Touch upper chest or ribs if able without losing tuck." },
-      { phase: "Lower", instruction: "Extend arms back to the horizontal tuck hold." }
-    ]
+    setup: "Establish a horizontal tuck front lever with straight arms and depressed shoulders.",
+    steps: [
+      "Row your torso up toward the bar while keeping your hips level.",
+      "Touch your upper chest or ribs if able without losing the tuck.",
+      "Extend your arms back to the horizontal tuck hold."
+    ],
+    cues: [
+      "Lead the row with your elbows.",
+      "Keep your shin/knee height steady.",
+      "Control the return to straight arms."
+    ],
+    pitfalls: [
+      "Dropping the hips as you pull.",
+      "Turning the movement into a messy hang.",
+      "Half-extending the elbows."
+    ],
+    muscles: ["Latissimus Dorsi", "Middle Trapezius", "Biceps Brachii", "Core"],
+    equipment: ["Pull-Up Bar"]
   },
   "Advanced Tuck Front Lever Hold": {
-    engagement: ["Lats", "Core", "Posterior Chain", "Shoulders"],
-    setup: "Enter a tuck front lever and extend your hips slightly so thighs move away from your chest.",
-    execution: [
-      { phase: "Hold", instruction: "Keep your back flat and parallel to the floor with locked elbows." },
-      { phase: "Breathe", instruction: "Brace your abs to prevent lumbar arching." },
-      { phase: "Exit", instruction: "Lower under control." }
-    ]
+    setup: "Enter a tuck front lever and extend your hips slightly so your thighs move away from your chest.",
+    steps: [
+      "Keep your back flat and parallel to the floor with elbows locked straight.",
+      "Brace your abs and glutes to hold the extended lever.",
+      "Lower under control when finished."
+    ],
+    cues: [
+      "Keep a clean 90-degree-plus hip angle.",
+      "Squeeze lats hard to stop hip drop.",
+      "Maintain steady breathing."
+    ],
+    pitfalls: [
+      "Curling back into a tight ball.",
+      "Arching the lower back.",
+      "Unlocking the elbows."
+    ],
+    muscles: ["Latissimus Dorsi", "Core", "Posterior Deltoids", "Glutes"],
+    equipment: ["Pull-Up Bar"]
   },
   "Single-Leg Front Lever Hold": {
-    engagement: ["Lats", "Obliques", "Core", "Hip Flexors"],
-    setup: "Hold a front lever with one leg extended straight and the opposite leg tucked.",
-    execution: [
-      { phase: "Alignment", instruction: "Keep the extended leg inline with your horizontal torso." },
-      { phase: "Hold", instruction: "Resist twisting and keep arms straight." },
-      { phase: "Exit", instruction: "Lower safely and switch legs across sets." }
-    ]
+    setup: "Hang from the bar and lift into a front lever with one leg extended straight and the other tucked.",
+    steps: [
+      "Align the extended leg straight with your horizontal torso.",
+      "Hold the lever without twisting your hips or bending your elbows.",
+      "Lower safely and alternate which leg extends across sets."
+    ],
+    cues: [
+      "Point the toes of the extended leg.",
+      "Keep both shoulders level.",
+      "Brace obliques against rotation."
+    ],
+    pitfalls: [
+      "Letting the extended leg drop below horizontal.",
+      "Twisting the pelvis.",
+      "Bending the supporting elbows."
+    ],
+    muscles: ["Latissimus Dorsi", "Obliques", "Core", "Hip Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
 
   "Ice Cream Makers": {
-    engagement: ["Lats", "Biceps", "Core", "Shoulders"],
-    setup: "Pull up to the top of a pull-up bar, then pivot backward into a tuck or straddle front lever.",
-    execution: [
-      { phase: "Pivot", instruction: "Extend your arms as your body moves to the horizontal lever position." },
-      { phase: "Return", instruction: "Pull back up to the top bar position with control." },
-      { phase: "Repeat", instruction: "Maintain smooth rhythm without swinging." }
-    ]
+    setup: "Pull up to the top of a pull-up bar with your chin clear, keeping your torso tight.",
+    steps: [
+      "Pivot backward into a tuck or straddle front lever while extending your arms.",
+      "Hold the horizontal lever briefly without letting your hips drop.",
+      "Pull back up to the top bar position under control."
+    ],
+    cues: [
+      "Keep your abs locked through the pivot.",
+      "Use a smooth, continuous tempo.",
+      "Avoid kicking your legs for momentum."
+    ],
+    pitfalls: [
+      "Crashing straight down to a hang instead of holding the lever.",
+      "Swinging wildly.",
+      "Losing shoulder engagement at the top."
+    ],
+    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Core", "Posterior Deltoids"],
+    equipment: ["Pull-Up Bar"]
   },
   "Front Lever Negatives": {
-    engagement: ["Lats", "Core", "Posterior Chain", "Grip"],
-    setup: "Start from an inverted hang or top pull-up position with a straight body line.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your straight body horizontally toward the floor over 4 to 6 seconds." },
-      { phase: "Lockout", instruction: "Keep arms straight and glutes squeezed throughout." },
-      { phase: "Reset", instruction: "Drop to the hang and reset." }
-    ]
+    setup: "Start from an inverted hang or top pull-up position with your body straight and core braced.",
+    steps: [
+      "Lower your straight body horizontally toward the floor over 4 to 6 seconds.",
+      "Keep your elbows locked and glutes squeezed throughout the descent.",
+      "Drop safely to a hang and reset."
+    ],
+    cues: [
+      "Fight hip drop through the middle of the negative.",
+      "Keep toes pointed.",
+      "Count evenly."
+    ],
+    pitfalls: [
+      "Piking at the hips on the way down.",
+      "Bending the elbows early.",
+      "Free-falling the last half of the rep."
+    ],
+    muscles: ["Latissimus Dorsi", "Core", "Posterior Deltoids", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Straddle Front Lever Hold": {
-    engagement: ["Lats", "Core", "Adductors", "Posterior Delts"],
-    setup: "Lift into a front lever with elbows locked and legs spread wide.",
-    execution: [
-      { phase: "Hold", instruction: "Maintain a horizontal line from shoulders to ankles." },
-      { phase: "Tension", instruction: "Depress lats and brace core continuously." },
-      { phase: "Exit", instruction: "Lower smoothly to a hang." }
-    ]
+    setup: "Lift into a front lever with elbows locked straight and legs spread wide.",
+    steps: [
+      "Maintain a flat horizontal line from shoulders to ankles.",
+      "Depress your lats and brace your core continuously.",
+      "Lower smoothly back to a hang."
+    ],
+    cues: [
+      "Push your hips slightly up to counter gravity.",
+      "Keep arms locked.",
+      "Breathe in short braces."
+    ],
+    pitfalls: [
+      "Sagging hips into a banana shape.",
+      "Bending elbows under fatigue.",
+      "Dropping out of the hold abruptly."
+    ],
+    muscles: ["Latissimus Dorsi", "Core", "Adductors", "Posterior Deltoids"],
+    equipment: ["Pull-Up Bar"]
   },
   "Full Front Lever Hold": {
-    engagement: ["Elite Lats", "Core", "Glutes", "Posterior Chain"],
-    setup: "Hang from the bar and lift your straight, closed body to horizontal.",
-    execution: [
-      { phase: "Hold", instruction: "Keep hips, knees, and toes locked in one straight plane." },
-      { phase: "Stability", instruction: "Prevent hip drop with strong lat and core engagement." },
-      { phase: "Exit", instruction: "Lower under control." }
-    ]
+    setup: "Hang from the bar and lift your straight, closed body up to horizontal.",
+    steps: [
+      "Lock ankles, knees, hips, and shoulders into one straight horizontal plane.",
+      "Hold tension with strong lat and core engagement.",
+      "Lower under control when the interval ends."
+    ],
+    cues: [
+      "Squeeze glutes and quads together.",
+      "Keep elbows locked straight.",
+      "Maintain a slight posterior pelvic tilt."
+    ],
+    pitfalls: [
+      "Hip drop below shoulder height.",
+      "Bending at the knees or waist.",
+      "Holding breath until dizziness."
+    ],
+    muscles: ["Latissimus Dorsi", "Core", "Glutes", "Posterior Deltoids"],
+    equipment: ["Pull-Up Bar"]
   },
   "Full Front Lever Rows": {
-    engagement: ["Supreme Pulling Chain", "Lats", "Rhomboids", "Core"],
-    setup: "Establish a full straight-body front lever hold with locked elbows.",
-    execution: [
-      { phase: "Pull", instruction: "Row your body up toward the bar while maintaining straight-leg alignment." },
-      { phase: "Peak", instruction: "Hold briefly at maximum contraction." },
-      { phase: "Lower", instruction: "Return smoothly to the horizontal lever." }
-    ]
+    setup: "Establish a full straight-body front lever hold with locked elbows and tight core.",
+    steps: [
+      "Row your body up toward the bar while keeping your legs straight and aligned.",
+      "Pause briefly at maximum contraction.",
+      "Lower smoothly back to the horizontal lever."
+    ],
+    cues: [
+      "Pull with the lats and mid-back, not just the arms.",
+      "Keep toes pointed.",
+      "Avoid piking at the top."
+    ],
+    pitfalls: [
+      "Dropping the legs down to cheat the row.",
+      "Incomplete extension back to horizontal.",
+      "Swinging."
+    ],
+    muscles: ["Latissimus Dorsi", "Rhomboids", "Middle Trapezius", "Core"],
+    equipment: ["Pull-Up Bar"]
   },
 
   "German Hang": {
-    engagement: ["Shoulder Mobility", "Anterior Delts", "Pecs", "Biceps"],
-    setup: "Grip rings or a bar and rotate backward through an inverted hang until arms extend behind your back.",
-    execution: [
-      { phase: "Descent", instruction: "Lower only to a comfortable shoulder-extension range with control." },
-      { phase: "Hold", instruction: "Breathe calmly and avoid forcing end-range joint pain." },
-      { phase: "Exit", instruction: "Return carefully through the inverted hang." }
-    ]
+    setup: "Grip gymnastics rings or a pull-up bar and rotate backward through an inverted hang until your arms extend behind you.",
+    steps: [
+      "Lower only to a comfortable shoulder-extension range under full control.",
+      "Hold calmly and breathe slowly without forcing end-range pain.",
+      "Return carefully through the inverted hang to the start."
+    ],
+    cues: [
+      "Warm up shoulders and biceps thoroughly first.",
+      "Keep a light engagement so joints do not collapse.",
+      "Start with short holds."
+    ],
+    pitfalls: [
+      "Forcing deep range with cold shoulders or biceps.",
+      "Dropping feet suddenly.",
+      "Ignoring sharp anterior shoulder or elbow pain."
+    ],
+    muscles: ["Anterior Deltoids", "Pectorals", "Biceps Brachii", "Shoulder Capsule"],
+    equipment: ["Rings or Pull-Up Bar"]
   },
   "Skin the Cat": {
-    engagement: ["Shoulders", "Core", "Lats", "Grip"],
-    setup: "Hang from rings or a bar, tuck knees to chest, and pull through to an inverted hang.",
-    execution: [
-      { phase: "Rotate", instruction: "Lower backward into a controlled German hang." },
-      { phase: "Return", instruction: "Reverse the motion back through the inverted hang to a dead hang." },
-      { phase: "Control", instruction: "Keep elbows straight and tempo steady." }
-    ]
+    setup: "Hang from rings or a bar, tuck your knees to your chest, and pull through to an inverted hang.",
+    steps: [
+      "Rotate backward into a controlled German hang.",
+      "Reverse the motion back through the inverted hang to a dead hang.",
+      "Keep elbows straight and tempo steady throughout."
+    ],
+    cues: [
+      "Use a slight tuck if straight-body rotation feels too stiff.",
+      "Control both directions.",
+      "Keep grip firm."
+    ],
+    pitfalls: [
+      "Rushing the flip and tugging the shoulders.",
+      "Losing grip at the bottom.",
+      "Letting legs whip around."
+    ],
+    muscles: ["Anterior Deltoids", "Latissimus Dorsi", "Core", "Forearm Flexors"],
+    equipment: ["Rings or Pull-Up Bar"]
   },
   "Tuck Back Lever Hold": {
-    engagement: ["Biceps", "Anterior Delts", "Lower Back", "Core"],
-    setup: "Rotate through an inverted hang into a horizontal back lever with knees tucked tightly.",
-    execution: [
-      { phase: "Hold", instruction: "Keep arms locked straight and hips level with shoulders." },
-      { phase: "Alignment", instruction: "Maintain slight posterior pelvic tilt to protect the lower back." },
-      { phase: "Exit", instruction: "Lower smoothly back to a hang." }
-    ]
+    setup: "Rotate through an inverted hang into a horizontal back lever with knees tucked tightly to your chest.",
+    steps: [
+      "Keep your elbows locked straight and your hips level with your shoulders.",
+      "Maintain a slight posterior pelvic tilt to protect your lower back.",
+      "Lower smoothly back through the hang when finished."
+    ],
+    cues: [
+      "Push through the palms to support the lever.",
+      "Keep ribs tucked.",
+      "Breathe calmly."
+    ],
+    pitfalls: [
+      "Over-arching the lower back.",
+      "Unlocking the elbows.",
+      "Dropping straight out of the hold."
+    ],
+    muscles: ["Biceps Brachii", "Anterior Deltoids", "Core", "Lower Back"],
+    equipment: ["Rings or Pull-Up Bar"]
   },
   "Straddle Back Lever Hold": {
-    engagement: ["Biceps", "Shoulders", "Core", "Glutes"],
-    setup: "Extend into a horizontal back lever with legs spread wide.",
-    execution: [
-      { phase: "Hold", instruction: "Keep elbows locked, toes pointed, and torso flat." },
-      { phase: "Tension", instruction: "Engage glutes and abs to avoid sagging." },
-      { phase: "Exit", instruction: "Return safely through the hang." }
-    ]
+    setup: "Extend from a tucked back lever into a horizontal back lever with your legs spread wide.",
+    steps: [
+      "Keep elbows locked, toes pointed, and torso flat.",
+      "Engage glutes and abs so your hips do not sag.",
+      "Return safely through the inverted hang."
+    ],
+    cues: [
+      "Stay active through the shoulders.",
+      "Keep legs evenly spread.",
+      "Avoid lumbar hyperextension."
+    ],
+    pitfalls: [
+      "Letting hips drop below shoulder line.",
+      "Bending elbows under load.",
+      "Rushing the exit."
+    ],
+    muscles: ["Biceps Brachii", "Anterior Deltoids", "Core", "Glutes"],
+    equipment: ["Rings or Pull-Up Bar"]
   },
   "Full Back Lever Hold": {
-    engagement: ["Elite Biceps & Shoulder Chain", "Core", "Glutes"],
-    setup: "Rotate into a horizontal back lever with legs together and straight.",
-    execution: [
-      { phase: "Hold", instruction: "Hold a rigid horizontal body line with locked elbows." },
-      { phase: "Breathe", instruction: "Maintain steady breathing under tension." },
-      { phase: "Exit", instruction: "Lower under control." }
-    ]
+    setup: "Rotate into a horizontal back lever with legs together, straight, and toes pointed.",
+    steps: [
+      "Hold a rigid horizontal body line from wrists to toes with locked elbows.",
+      "Breathe steadily under tension.",
+      "Lower under control back to a hang."
+    ],
+    cues: [
+      "Squeeze glutes and abs to protect the spine.",
+      "Keep elbows locked.",
+      "Stay centered over your grip."
+    ],
+    pitfalls: [
+      "Banana-arching the back.",
+      "Bending knees or ankles.",
+      "Dropping out of the hold."
+    ],
+    muscles: ["Biceps Brachii", "Anterior Deltoids", "Core", "Glutes"],
+    equipment: ["Rings or Pull-Up Bar"]
   },
 
   "Chest-To-Bar Pull-Ups": {
-    engagement: ["Lats", "Upper Back", "Biceps", "Rear Delts"],
-    setup: "Grip the bar slightly wider than shoulder-width in a dead hang.",
-    execution: [
-      { phase: "Pull", instruction: "Pull explosively by driving elbows down and back." },
-      { phase: "Target", instruction: "Touch your upper chest or sternum to the bar." },
-      { phase: "Descent", instruction: "Lower smoothly to full arm extension." }
-    ]
+    setup: "Grip the pull-up bar slightly wider than shoulder-width in a dead hang with core braced.",
+    steps: [
+      "Pull explosively by driving your elbows down and back.",
+      "Touch your upper chest or sternum to the bar.",
+      "Lower smoothly back to full arm extension."
+    ],
+    cues: [
+      "Lean back slightly at the top to clear room for your chest.",
+      "Pull through the elbows, not just the hands.",
+      "Reset to a dead hang."
+    ],
+    pitfalls: [
+      "Stopping at chin height.",
+      "Excessive kipping that loses control.",
+      "Shrugging on the descent."
+    ],
+    muscles: ["Latissimus Dorsi", "Middle Trapezius", "Rhomboids", "Biceps Brachii"],
+    equipment: ["Pull-Up Bar"]
   },
   "Straight Bar Dips": {
-    engagement: ["Triceps", "Lower Chest", "Anterior Delts", "Core"],
-    setup: "Support yourself above a straight bar with arms locked and shoulders depressed.",
-    execution: [
-      { phase: "Descent", instruction: "Lean slightly forward and lower until chest nears the bar." },
-      { phase: "Bottom", instruction: "Keep elbows tucked rather than flaring out." },
-      { phase: "Press", instruction: "Press back to full lockout." }
-    ]
+    setup: "Support yourself above a straight bar with hands shoulder-width apart, arms locked, and shoulders depressed.",
+    steps: [
+      "Lean slightly forward and lower until your chest nears the bar.",
+      "Keep your elbows tucked back rather than flaring out.",
+      "Press back up to full lockout."
+    ],
+    cues: [
+      "Keep your torso slightly angled forward to clear the bar.",
+      "Control the bottom depth.",
+      "Lock out firmly at the top."
+    ],
+    pitfalls: [
+      "Hitting your chin or collarbone on the bar.",
+      "Flaring elbows straight out.",
+      "Half-repping."
+    ],
+    muscles: ["Triceps Brachii", "Lower Pectorals", "Anterior Deltoids", "Core"],
+    equipment: ["Straight Bar"]
   },
   "Kipping Cast Drills": {
-    engagement: ["Core", "Hip Flexors", "Lats", "Shoulders"],
-    setup: "Hang from the bar and establish a controlled hollow-to-arch swing.",
-    execution: [
-      { phase: "Cast", instruction: "Drive chest forward into an arch, then snap hips and knees upward." },
-      { phase: "Pull-Down", instruction: "Press down on the bar as hips rise to simulate transition timing." },
-      { phase: "Reset", instruction: "Keep amplitude controlled and safe." }
-    ]
+    setup: "Hang from the pull-up bar with a firm overhand grip and feet together.",
+    steps: [
+      "Drive your chest forward into a gentle arch, then snap your hips and knees upward into a hollow swing.",
+      "Press down on the bar as your hips rise to practice muscle-up timing.",
+      "Control the swing back to neutral without letting it grow wild."
+    ],
+    cues: [
+      "Keep swings small and disciplined.",
+      "Stay active in your grip.",
+      "Stop before losing control."
+    ],
+    pitfalls: [
+      "Over-swinging and peeling off the bar.",
+      "Bending arms too early in the swing.",
+      "Ignoring shoulder fatigue."
+    ],
+    muscles: ["Core", "Hip Flexors", "Latissimus Dorsi", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Band-Assisted Bar Muscle-Up": {
-    engagement: ["Lats", "Chest", "Triceps", "Core"],
-    setup: "Loop a heavy band over the bar and place one foot or knee securely inside.",
-    execution: [
-      { phase: "Explosion", instruction: "Pull high and lean chest over the bar." },
-      { phase: "Transition", instruction: "Roll wrists and elbows forward over the bar." },
-      { phase: "Press", instruction: "Lock out into a straight-bar support." }
-    ]
+    setup: "Loop a heavy resistance band over the pull-up bar and place one foot or knee securely inside.",
+    steps: [
+      "Pull high and lean your chest over the bar.",
+      "Roll your wrists and elbows forward over the bar through the transition.",
+      "Press out to full lockout in a straight-bar support."
+    ],
+    cues: [
+      "Use a false or strong grip that allows clean turnover.",
+      "Keep your knees slightly forward as you transition.",
+      "Finish the dip lockout."
+    ],
+    pitfalls: [
+      "Pulling straight up without shifting chest forward.",
+      "Chicken-winging one elbow way ahead of the other.",
+      "Skipping the dip press at the top."
+    ],
+    muscles: ["Latissimus Dorsi", "Pectorals", "Triceps Brachii", "Core"],
+    equipment: ["Pull-Up Bar", "Heavy Resistance Band"]
   },
   "Strict Bar Muscle-Up": {
-    engagement: ["Lats", "Chest", "Triceps", "Explosive Power Chain"],
-    setup: "Hang from the bar with minimal swing and strong grip.",
-    execution: [
-      { phase: "Pull", instruction: "Pull aggressively to bring sternum and hips to the bar." },
-      { phase: "Transition", instruction: "Shift wrists over the bar without dropping momentum." },
-      { phase: "Lockout", instruction: "Press out into a full straight-arm dip support." }
-    ]
+    setup: "Hang from the pull-up bar with minimal swing, tight core, and a secure grip.",
+    steps: [
+      "Pull aggressively to bring your sternum and upper hips toward the bar.",
+      "Shift your wrists over the bar without dropping momentum.",
+      "Press out into a full straight-arm dip support."
+    ],
+    cues: [
+      "Think 'high pull, fast turnover, strong press.'",
+      "Keep elbows tucked through the transition.",
+      "Lock out completely."
+    ],
+    pitfalls: [
+      "Starting the transition too low.",
+      "Letting legs kick wildly.",
+      "Stopping at a chest-to-bar pull-up."
+    ],
+    muscles: ["Latissimus Dorsi", "Pectorals", "Triceps Brachii", "Core"],
+    equipment: ["Pull-Up Bar"]
   },
 
   // ==========================================
   // DIPS & LOWER BODY FAMILY
   // ==========================================
   "Support Hold": {
-    engagement: ["Triceps", "Anterior Delts", "Chest", "Core"],
-    setup: "Grip parallel bars or rings and lock arms straight with shoulders depressed.",
-    execution: [
-      { phase: "Alignment", instruction: "Keep body vertical or slightly leaned forward with glutes braced." },
-      { phase: "Hold", instruction: "Maintain locked elbows for the target time." }
-    ]
+    setup: "Grip parallel bars or gymnastics rings with arms locked straight, legs together, and shoulders depressed.",
+    steps: [
+      "Keep your torso vertical or slightly leaned forward with glutes and abs braced.",
+      "Hold straight elbows for the prescribed time.",
+      "Step down safely when finished."
+    ],
+    cues: [
+      "Push down so your shoulders stay away from your ears.",
+      "Keep rings or bars steady.",
+      "Breathe in short braces."
+    ],
+    pitfalls: [
+      "Shrugging shoulders up.",
+      "Bending elbows slightly.",
+      "Letting legs swing."
+    ],
+    muscles: ["Triceps Brachii", "Anterior Deltoids", "Pectorals", "Core"],
+    equipment: ["Parallel Bars or Rings"]
   },
   "Dip Negatives": {
-    engagement: ["Chest", "Triceps", "Anterior Delts"],
-    setup: "Start in a locked-out support hold on parallel bars.",
-    execution: [
-      { phase: "Descent", instruction: "Lower over 4 to 5 seconds with slight forward torso lean." },
-      { phase: "Bottom", instruction: "Stop before excessive shoulder impingement." },
-      { phase: "Reset", instruction: "Step up or use assistance to return to the top." }
-    ]
+    setup: "Start in a locked-out support hold on parallel bars with core braced.",
+    steps: [
+      "Lower yourself over 4 to 5 seconds with a slight forward torso lean.",
+      "Stop at the bottom before your shoulders roll forward or pinch.",
+      "Step up or use assistance to return to the top."
+    ],
+    cues: [
+      "Keep elbows tucked at roughly 45 degrees.",
+      "Control the entire descent.",
+      "Never bounce out of the bottom."
+    ],
+    pitfalls: [
+      "Dropping too deep with rounded shoulders.",
+      "Rushing the eccentric.",
+      "Trying to press back up with sloppy mechanics."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids"],
+    equipment: ["Parallel Bars"]
   },
   "Parallel Bar Dips": {
-    engagement: ["Triceps", "Lower Chest", "Anterior Delts"],
-    setup: "Start at the top of parallel bars with elbows locked and core braced.",
-    execution: [
-      { phase: "Descent", instruction: "Lower until upper arms reach roughly parallel to the floor." },
-      { phase: "Press", instruction: "Drive through palms to full lockout." }
-    ]
+    setup: "Start at the top of parallel bars with elbows locked, shoulders packed, and body aligned.",
+    steps: [
+      "Lower under control until your upper arms are roughly parallel to the floor.",
+      "Drive through your palms and triceps back to full lockout."
+    ],
+    cues: [
+      "Lean slightly forward for chest bias, stay more upright for triceps.",
+      "Keep forearms close to vertical.",
+      "Lock out every rep."
+    ],
+    pitfalls: [
+      "Flaring elbows wide.",
+      "Cutting depth shallow.",
+      "Shrugging at the top."
+    ],
+    muscles: ["Triceps Brachii", "Lower Pectorals", "Anterior Deltoids"],
+    equipment: ["Parallel Bars"]
   },
   "Ring Dips": {
-    engagement: ["Chest", "Triceps", "Shoulders", "Stabilizers"],
-    setup: "Support yourself on gymnastics rings with arms locked and straps vertical.",
-    execution: [
-      { phase: "Descent", instruction: "Lower under control while keeping rings close to your ribs." },
-      { phase: "Press", instruction: "Press up to lockout with slight external rotation at the top." }
-    ]
+    setup: "Support yourself on gymnastics rings with straps vertical, arms locked, and core braced.",
+    steps: [
+      "Lower under control while keeping the rings close to your ribs.",
+      "Press back up to lockout with slight external rotation at the top."
+    ],
+    cues: [
+      "Turn the rings slightly outward only at full lockout.",
+      "Keep straps from rubbing your arms.",
+      "Stay tight through the core."
+    ],
+    pitfalls: [
+      "Letting the rings drift wide out to the sides.",
+      "Swinging back and forth.",
+      "Dropping into an uncontrolled bottom."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Shoulder Stabilizers"],
+    equipment: ["Gymnastics Rings"]
   },
   "Weighted Dips": {
-    engagement: ["Chest", "Triceps", "Anterior Delts", "Core"],
-    setup: "Secure a dip belt or dumbbell between thighs and enter a support hold.",
-    execution: [
-      { phase: "Descent", instruction: "Lower smoothly with controlled tempo and stable shoulders." },
-      { phase: "Press", instruction: "Drive back to full lockout without swinging." }
-    ]
+    setup: "Secure a dip belt or dumbbell between your thighs and enter a locked-out support hold on parallel bars.",
+    steps: [
+      "Lower smoothly with controlled tempo and stable shoulders.",
+      "Drive back up to full lockout without swinging the weight."
+    ],
+    cues: [
+      "Keep the added load centered so it does not sway.",
+      "Maintain strict elbow tracking.",
+      "Control the bottom."
+    ],
+    pitfalls: [
+      "Using excessive weight that forces shallow reps.",
+      "Swinging to create momentum.",
+      "Rounding shoulders at the bottom."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Core"],
+    equipment: ["Parallel Bars", "Dip Belt or Dumbbell"]
   },
 
   "Bodyweight Air Squats": {
-    engagement: ["Quads", "Glutes", "Calves", "Core"],
-    setup: "Stand with feet shoulder-width apart and toes slightly turned out.",
-    execution: [
-      { phase: "Descent", instruction: "Sit hips back and down until crease passes knee level." },
-      { phase: "Ascent", instruction: "Drive through full foot with chest upright." }
-    ]
+    setup: "Stand with feet shoulder-width apart, toes slightly turned out, and hands ready in front for balance.",
+    steps: [
+      "Push your hips back and bend your knees to lower until your hip crease passes knee level.",
+      "Hold the bottom briefly with chest upright.",
+      "Drive through your whole foot to stand tall."
+    ],
+    cues: [
+      "Track knees in line with your toes.",
+      "Keep heels planted.",
+      "Brace your core before descending."
+    ],
+    pitfalls: [
+      "Knees caving inward (valgus).",
+      "Heels lifting off the floor.",
+      "Rounding the lower back at the bottom."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Adductors", "Core"],
+    equipment: ["Floor"]
   },
   "Reverse Lunges": {
-    engagement: ["Glutes", "Quads", "Hamstrings", "Core"],
-    setup: "Stand tall with feet hip-width apart and hands braced or at sides.",
-    execution: [
-      { phase: "Step", instruction: "Step one foot backward and lower until rear knee nearly touches the floor." },
-      { phase: "Drive", instruction: "Push through the front heel to return to standing." }
-    ]
+    setup: "Stand tall with feet hip-width apart, core braced, and hands on hips or at your sides.",
+    steps: [
+      "Step one foot straight backward and lower until your back knee lightly taps the floor.",
+      "Pause briefly with your front shin mostly vertical.",
+      "Push through your front heel to return to standing."
+    ],
+    cues: [
+      "Keep your torso tall and proud.",
+      "Step far enough back so your front knee stays safe.",
+      "Alternate legs evenly."
+    ],
+    pitfalls: [
+      "Taking too short a step and jamming the front knee.",
+      "Pushing off the back toes instead of driving through the front leg.",
+      "Letting the front knee cave inward."
+    ],
+    muscles: ["Gluteus Maximus", "Quadriceps", "Hamstrings", "Core"],
+    equipment: ["Floor"]
   },
   "Bulgarian Split Squats": {
-    engagement: ["Quads", "Glutes", "Hip Flexors", "Balance"],
-    setup: "Elevate your rear foot on a bench and step the front foot forward enough for vertical shin control.",
-    execution: [
-      { phase: "Descent", instruction: "Lower straight down until front thigh nears parallel." },
-      { phase: "Ascent", instruction: "Drive through the front mid-foot and heel to stand." }
-    ]
+    setup: "Place the top of one foot on a bench behind you and hop your front foot forward enough for a balanced stance.",
+    steps: [
+      "Lower straight down until your front thigh nears parallel to the floor.",
+      "Keep your chest lifted and front knee tracking over your toes.",
+      "Drive through your front mid-foot and heel to stand."
+    ],
+    cues: [
+      "Think 'down and slightly back,' not crashing into the knee.",
+      "Keep hips squared forward.",
+      "Brace your abs."
+    ],
+    pitfalls: [
+      "Standing too close to the bench.",
+      "Arching the lower back at the bottom.",
+      "Wobbling sideways."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Flexors", "Core"],
+    equipment: ["Bench or Box", "Floor"]
   },
   "Single-Leg Romanian Deadlifts": {
-    engagement: ["Hamstrings", "Glutes", "Spinal Erectors", "Core"],
-    setup: "Balance on one leg with a soft knee and braced torso.",
-    execution: [
-      { phase: "Hinge", instruction: "Push hips back while extending the rear leg until torso is near parallel." },
-      { phase: "Return", instruction: "Drive hips forward through glute and hamstring contraction." }
-    ]
+    setup: "Stand on one leg with a soft knee bend, braced core, and arms hanging naturally.",
+    steps: [
+      "Push your hips straight back while extending your rear leg until your torso is near parallel.",
+      "Hold the stretch briefly without letting your hips twist open.",
+      "Drive your hips forward using your glutes and hamstrings to stand."
+    ],
+    cues: [
+      "Keep a flat back from head to rear heel.",
+      "Lightly touch a wall or rack if learning balance.",
+      "Move from the hip hinge, not the waist."
+    ],
+    pitfalls: [
+      "Rounding the upper or lower back.",
+      "Opening the rear hip toward the ceiling.",
+      "Locking the standing knee hard."
+    ],
+    muscles: ["Hamstrings", "Gluteus Maximus", "Erector Spinae", "Core"],
+    equipment: ["Floor"]
   },
   "Wall Sits": {
-    engagement: ["Quads", "Glutes", "Core"],
-    setup: "Lean your back flat against a wall and slide down until knees are at roughly 90 degrees.",
-    execution: [
-      { phase: "Hold", instruction: "Keep shins vertical, heels flat, and breathing steady." }
-    ]
+    setup: "Lean your upper and lower back flat against a wall and walk your feet out until your knees are near 90 degrees.",
+    steps: [
+      "Hold the seated position with shins vertical and weight balanced across your feet.",
+      "Breathe steadily through the isometric burn.",
+      "Push through your heels to slide back up to standing."
+    ],
+    cues: [
+      "Keep knees aligned over your second and third toes.",
+      "Press your lower back gently into the wall.",
+      "Avoid resting hands on your thighs."
+    ],
+    pitfalls: [
+      "Sliding too low and losing form.",
+      "Letting knees cave together.",
+      "Holding breath."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Core"],
+    equipment: ["Wall"]
   },
 
   "Glute Bridges": {
-    engagement: ["Glutes", "Hamstrings", "Core"],
-    setup: "Lie on your back with knees bent, feet flat hip-width apart, and arms by your sides.",
-    execution: [
-      { phase: "Drive", instruction: "Press through heels to lift hips until torso forms a straight line." },
-      { phase: "Lower", instruction: "Lower with control without over-arching the lower back." }
-    ]
+    setup: "Lie on your back with knees bent, feet flat hip-width apart about a foot from your glutes, and arms by your sides.",
+    steps: [
+      "Brace your abs and press through your heels to lift your hips until your body forms a straight line.",
+      "Squeeze your glutes at the top for 1 second.",
+      "Lower your hips smoothly without over-arching your lower back."
+    ],
+    cues: [
+      "Keep ribs tucked at the top so the glutes do the work.",
+      "Drive evenly through both heels.",
+      "Avoid pushing off your toes."
+    ],
+    pitfalls: [
+      "Hyperextending the lower back at the top.",
+      "Feet placed too far out, cramping the hamstrings.",
+      "Rushing the descent."
+    ],
+    muscles: ["Gluteus Maximus", "Hamstrings", "Core"],
+    equipment: ["Floor or Mat"]
   },
   "Single-Leg Glute Bridges": {
-    engagement: ["Glutes", "Hamstrings", "Obliques"],
-    setup: "Set up in a bridge position and extend one leg straight or off the floor.",
-    execution: [
-      { phase: "Drive", instruction: "Lift hips evenly through the planted heel without rotating the pelvis." },
-      { phase: "Lower", instruction: "Lower under control and switch sides." }
-    ]
+    setup: "Lie on your back with one knee bent and foot planted, and extend the other leg straight or hover it off the floor.",
+    steps: [
+      "Press through the planted heel to lift your hips evenly without rotating your pelvis.",
+      "Pause briefly at full hip extension.",
+      "Lower under control and switch legs."
+    ],
+    cues: [
+      "Keep both hip bones level.",
+      "Squeeze the glute hard at the top.",
+      "Control the lowering phase."
+    ],
+    pitfalls: [
+      "Twisting the hips open to the side.",
+      "Using the lower back to arch up.",
+      "Skipping the top squeeze."
+    ],
+    muscles: ["Gluteus Maximus", "Hamstrings", "Obliques"],
+    equipment: ["Floor or Mat"]
   },
   "Sliding Hamstring Curls": {
-    engagement: ["Hamstrings", "Glutes", "Core"],
-    setup: "Lie on your back with heels on sliders or a smooth surface and hips lifted.",
-    execution: [
-      { phase: "Curl", instruction: "Pull heels toward your glutes while keeping hips elevated." },
-      { phase: "Extend", instruction: "Slide legs back out slowly under tension." }
-    ]
+    setup: "Lie on your back with your heels on sliders, towels, or a smooth surface and lift your hips into a bridge.",
+    steps: [
+      "Pull your heels toward your glutes while keeping your hips elevated.",
+      "Hold the contracted position briefly.",
+      "Slide your legs back out slowly under hamstring tension."
+    ],
+    cues: [
+      "Keep hips high the whole time.",
+      "Fight the urge to drop on the way out.",
+      "Use smooth, even slides."
+    ],
+    pitfalls: [
+      "Dropping hips to the floor every rep.",
+      "Piking at the waist.",
+      "Jerking the heels back in."
+    ],
+    muscles: ["Hamstrings", "Gluteus Maximus", "Core"],
+    equipment: ["Sliders or Smooth Surface"]
   },
   "Nordic Hamstring Curl Negatives": {
-    engagement: ["Hamstrings", "Calves", "Core"],
-    setup: "Kneel on a padded surface with ankles anchored securely and hips extended.",
-    execution: [
-      { phase: "Descent", instruction: "Lower your torso forward as slowly as possible using hamstring braking." },
-      { phase: "Reset", instruction: "Catch with hands and push back up to reset." }
-    ]
+    setup: "Kneel on a padded surface with your ankles anchored securely under a pad or partner and hips extended.",
+    steps: [
+      "Brace your core and lower your torso forward as slowly as possible using hamstring tension.",
+      "Catch yourself softly with your hands at the bottom.",
+      "Push back up with your hands to reset."
+    ],
+    cues: [
+      "Keep a straight line from knees to shoulders.",
+      "Focus on braking through the middle range.",
+      "Use a pad under your knees."
+    ],
+    pitfalls: [
+      "Sitting your hips back into a hinge.",
+      "Falling flat onto your face.",
+      "Skipping knee padding."
+    ],
+    muscles: ["Hamstrings", "Gastrocnemius", "Core"],
+    equipment: ["Ankle Anchor", "Mat or Pad"]
   },
   "Full Nordic Curl": {
-    engagement: ["Hamstrings", "Glutes", "Core"],
-    setup: "Kneel with ankles anchored and body aligned from knees to shoulders.",
-    execution: [
-      { phase: "Descent", instruction: "Lower smoothly to the floor with controlled eccentric tension." },
-      { phase: "Ascent", instruction: "Pull yourself back upright using hamstrings without hip piking." }
-    ]
+    setup: "Kneel on a pad with ankles anchored securely and body aligned from knees to head.",
+    steps: [
+      "Lower your body smoothly toward the floor with controlled eccentric tension.",
+      "Pause briefly with hands ready if needed.",
+      "Pull yourself back upright using your hamstrings without piking your hips."
+    ],
+    cues: [
+      "Keep hips pushed slightly forward.",
+      "Engage glutes and abs as a brace.",
+      "Control the entire arc."
+    ],
+    pitfalls: [
+      "Bending at the waist to cheat the ascent.",
+      "Bouncing off the bottom.",
+      "Letting knees slide or lose anchor."
+    ],
+    muscles: ["Hamstrings", "Gluteus Maximus", "Core"],
+    equipment: ["Ankle Anchor", "Mat or Pad"]
   },
 
   "Deep Cossack Squats": {
-    engagement: ["Adductors", "Quads", "Glutes", "Ankles"],
-    setup: "Take a wide stance with toes slightly out and chest upright.",
-    execution: [
-      { phase: "Shift", instruction: "Sit deeply into one hip while straightening the opposite leg." },
-      { phase: "Return", instruction: "Press through the working foot to shift to the other side." }
-    ]
+    setup: "Take a wide stance with toes slightly turned out, chest upright, and hands clasped in front.",
+    steps: [
+      "Shift your weight into one hip and sink deep while keeping the opposite leg straight.",
+      "Hold the bottom briefly with your heel down.",
+      "Push through the working foot to shift across to the other side."
+    ],
+    cues: [
+      "Keep the straight leg's toes pointing up or slightly forward.",
+      "Maintain an upright torso.",
+      "Use hands on the floor for support while learning."
+    ],
+    pitfalls: [
+      "Rounding the back to fake depth.",
+      "Lifting the squatting heel off the floor.",
+      "Rushing side-to-side without control."
+    ],
+    muscles: ["Adductors", "Quadriceps", "Gluteus Maximus", "Ankle Stabilizers"],
+    equipment: ["Floor"]
   },
   "Single-Leg Step-Downs": {
-    engagement: ["Quads", "Glute Medius", "Ankle Stabilizers"],
-    setup: "Stand on one leg atop a low box or step with the other foot hovering.",
-    execution: [
-      { phase: "Descent", instruction: "Lower slowly until the opposite heel taps the floor." },
-      { phase: "Ascent", instruction: "Stand back up using the working leg." }
-    ]
+    setup: "Stand on one leg atop a low box or step with your hands ready and the other foot hovering off the edge.",
+    steps: [
+      "Lower slowly by bending your standing knee and hip until your opposite heel lightly taps the floor.",
+      "Avoid putting weight on the tapping foot.",
+      "Stand back up smoothly using the working leg."
+    ],
+    cues: [
+      "Track the knee straight over the toes.",
+      "Control the descent for 3 seconds.",
+      "Keep hips level."
+    ],
+    pitfalls: [
+      "Plopping the bottom foot down and resting.",
+      "Knee collapsing inward.",
+      "Starting on too high a box."
+    ],
+    muscles: ["Quadriceps", "Gluteus Medius", "Ankle Stabilizers"],
+    equipment: ["Low Box or Step"]
   },
   "Box Pistol Squats": {
-    engagement: ["Quads", "Glutes", "Hip Flexors"],
-    setup: "Stand on one leg in front of a bench or box with the free leg extended forward.",
-    execution: [
-      { phase: "Descent", instruction: "Sit back under control until lightly touching the box." },
-      { phase: "Ascent", instruction: "Drive through the mid-foot to stand without bouncing." }
-    ]
+    setup: "Stand on one leg in front of a bench or box with your non-working leg extended forward.",
+    steps: [
+      "Sit back under control until your glutes lightly touch the box.",
+      "Pause without collapsing or rocking.",
+      "Drive through your mid-foot to stand back up."
+    ],
+    cues: [
+      "Reach your arms forward for counterbalance.",
+      "Keep the elevated leg off the floor.",
+      "Lower the box height as strength grows."
+    ],
+    pitfalls: [
+      "Flopping onto the box and rebounding.",
+      "Rounding the spine to touch down.",
+      "Letting the knee cave inward."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Flexors", "Core"],
+    equipment: ["Bench or Box"]
   },
   "Counter-Weighted Pistol Squats": {
-    engagement: ["Quads", "Ankle Mobility", "Core"],
-    setup: "Hold a light plate or dumbbell out in front of your chest for balance.",
-    execution: [
-      { phase: "Descent", instruction: "Squat on one leg while keeping the opposite leg elevated." },
-      { phase: "Ascent", instruction: "Stand tall while maintaining heel contact." }
-    ]
+    setup: "Stand on one leg holding a light plate or dumbbell out in front of your chest, with the other leg extended.",
+    steps: [
+      "Squat down on one leg while keeping your heel planted and chest tall.",
+      "Pause briefly at full depth.",
+      "Stand tall using the working leg while keeping the weight steady."
+    ],
+    cues: [
+      "Use the counterweight to stay centered over mid-foot.",
+      "Keep your core braced.",
+      "Control the bottom."
+    ],
+    pitfalls: [
+      "Dropping the weight toward the floor and losing balance.",
+      "Heel lifting.",
+      "Knees drifting inward."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Core", "Ankle Stabilizers"],
+    equipment: ["Light Plate or Dumbbell"]
   },
   "Freestanding Pistol Squat": {
-    engagement: ["Quads", "Glutes", "Core", "Ankle Stabilizers"],
-    setup: "Stand on one leg with the non-working leg extended straight ahead.",
-    execution: [
-      { phase: "Descent", instruction: "Lower deeply into a single-leg squat with control." },
-      { phase: "Ascent", instruction: "Drive through the working foot back to upright lockout." }
-    ]
+    setup: "Stand on one leg in an open space with your non-working leg extended straight ahead.",
+    steps: [
+      "Lower deeply into a single-leg squat with control and balanced arms.",
+      "Hold the bottom briefly without losing tension.",
+      "Drive through your working foot back to full upright lockout."
+    ],
+    cues: [
+      "Keep your standing heel glued to the floor.",
+      "Stay tight through your abs.",
+      "Extend the free leg smoothly."
+    ],
+    pitfalls: [
+      "Bouncing out of the bottom.",
+      "Knee caving inward.",
+      "Touching the free foot down mid-rep."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Core", "Ankle Stabilizers"],
+    equipment: ["Floor"]
   },
 
   "Deep Curtsy Squats": {
-    engagement: ["Glute Medius", "Quads", "Adductors", "Ankles"],
-    setup: "Stand tall, then step one foot diagonally behind your standing leg.",
-    execution: [
-      { phase: "Descent", instruction: "Lower deeply while keeping the front heel planted and knee tracking." },
-      { phase: "Ascent", instruction: "Drive through the front leg back to standing." }
-    ]
+    setup: "Stand tall with feet hip-width apart and hands braced in front of your chest.",
+    steps: [
+      "Step one foot diagonally behind your standing leg and lower deeply.",
+      "Keep your front heel planted and knee tracking cleanly.",
+      "Drive through the front leg to return to standing."
+    ],
+    cues: [
+      "Keep your chest upright and hips mostly square.",
+      "Control the depth on both sides.",
+      "Push through the front mid-foot."
+    ],
+    pitfalls: [
+      "Twisting the front knee awkwardly.",
+      "Stepping too far across and losing balance.",
+      "Dropping the back knee hard into the floor."
+    ],
+    muscles: ["Gluteus Medius", "Quadriceps", "Adductors", "Ankle Stabilizers"],
+    equipment: ["Floor"]
   },
   "Elevated Shrimp Squats": {
-    engagement: ["Quads", "Glutes", "Ankle Stabilizers"],
-    setup: "Stand on one leg and hold your rear foot or ankle behind you.",
-    execution: [
-      { phase: "Descent", instruction: "Lower until the back knee lightly kisses the floor." },
-      { phase: "Ascent", instruction: "Press up through the standing heel to full extension." }
-    ]
+    setup: "Stand on one leg and hold your rear foot or ankle behind you with one or both hands.",
+    steps: [
+      "Lower until your back knee lightly kisses the floor while keeping your torso balanced.",
+      "Pause without bouncing.",
+      "Press up through your standing heel to full leg extension."
+    ],
+    cues: [
+      "Lean slightly forward to balance the hip hinge.",
+      "Keep the standing knee tracking over the toes.",
+      "Control the descent."
+    ],
+    pitfalls: [
+      "Slamming the rear knee into the floor.",
+      "Losing grip on the rear foot.",
+      "Collapsing the front knee inward."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Ankle Stabilizers", "Core"],
+    equipment: ["Floor"]
   },
   "Assisted Dragon Squat": {
-    engagement: ["Hip Rotators", "Quads", "Ankles", "Core"],
-    setup: "Hold a vertical pole or strap lightly with one hand while balancing on one leg.",
-    execution: [
-      { phase: "Thread", instruction: "Lower into a single-leg squat while sweeping the rear leg behind." },
-      { phase: "Ascent", instruction: "Use minimal arm assistance to return to standing." }
-    ]
+    setup: "Stand on one leg beside a vertical pole, strap, or rig holding it lightly with one hand.",
+    steps: [
+      "Lower into a single-leg squat while sweeping your rear leg behind your standing leg.",
+      "Hold the bottom briefly with control.",
+      "Use minimal arm assistance to return to standing."
+    ],
+    cues: [
+      "Let the pole guide balance, not haul your weight.",
+      "Keep your core braced.",
+      "Move smoothly."
+    ],
+    pitfalls: [
+      "Pulling heavily with the arm on every rep.",
+      "Twisting the ankle without control.",
+      "Rushing the sweep."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Rotators", "Ankle Stabilizers"],
+    equipment: ["Vertical Pole or Strap"]
   },
   "Box Dragon Squat Negatives": {
-    engagement: ["Quads", "Glutes", "Ankle Mobility"],
-    setup: "Stand on one leg above a low box or target.",
-    execution: [
-      { phase: "Descent", instruction: "Lower over 4 seconds into the dragon squat position." },
-      { phase: "Reset", instruction: "Stand back up with assistance if needed." }
-    ]
+    setup: "Stand on one leg above a low box or target with arms ready for balance.",
+    steps: [
+      "Lower over 4 seconds while sweeping your free leg behind into the dragon squat position.",
+      "Touch the target softly at the bottom.",
+      "Stand back up with assistance if needed to reset."
+    ],
+    cues: [
+      "Own the eccentric through the deepest angle.",
+      "Keep your torso upright.",
+      "Count steadily."
+    ],
+    pitfalls: [
+      "Dropping into the final inches.",
+      "Losing balance and twisting the knee.",
+      "Skipping the reset."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Ankle Stabilizers", "Core"],
+    equipment: ["Low Box or Target"]
   },
   "Freestanding Dragon Squat": {
-    engagement: ["Full Lower Body Chain", "Core", "Ankle Stabilizers"],
-    setup: "Balance on one leg in an open space with arms extended for counterbalance.",
-    execution: [
-      { phase: "Descent", instruction: "Sweep the free leg behind and across as you lower into a deep squat." },
-      { phase: "Ascent", instruction: "Drive through the working foot to return to standing." }
-    ]
+    setup: "Balance on one leg in an open space with your arms extended forward or out for counterbalance.",
+    steps: [
+      "Sweep your free leg behind and across as you lower into a deep single-leg squat.",
+      "Pause briefly at the bottom with control.",
+      "Drive through your working foot to return to standing."
+    ],
+    cues: [
+      "Stay active through your toes and mid-foot.",
+      "Keep your abs engaged throughout the sweep.",
+      "Control the ascent."
+    ],
+    pitfalls: [
+      "Falling backward without counterbalance.",
+      "Knee caving inward.",
+      "Bouncing off the bottom."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Rotators", "Core"],
+    equipment: ["Floor"]
   },
 
   // ==========================================
   // CORE, FLAG & INVERSION FAMILY
   // ==========================================
   "Dead Hang Knee Raises": {
-    engagement: ["Lower Abs", "Hip Flexors", "Grip"],
-    setup: "Hang from a pull-up bar with shoulders active and legs still.",
-    execution: [
-      { phase: "Raise", instruction: "Curl pelvis up and bring knees toward chest without swinging." },
-      { phase: "Lower", instruction: "Lower slowly back to a controlled hang." }
-    ]
+    setup: "Hang from a pull-up bar with shoulders active, core braced, and legs still.",
+    steps: [
+      "Curl your pelvis upward and bring your knees toward your chest without swinging.",
+      "Pause briefly at the top.",
+      "Lower slowly back to a controlled hang."
+    ],
+    cues: [
+      "Think 'hips curling up,' not just knees lifting.",
+      "Stop any swing before starting the next rep.",
+      "Keep shoulders packed."
+    ],
+    pitfalls: [
+      "Swinging back and forth for momentum.",
+      "Dropping straight down without control.",
+      "Shrugging loosely."
+    ],
+    muscles: ["Rectus Abdominis", "Hip Flexors", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Hanging Straight-Leg Raises": {
-    engagement: ["Abs", "Hip Flexors", "Lats", "Grip"],
-    setup: "Hang from the bar with straight legs and braced core.",
-    execution: [
-      { phase: "Raise", instruction: "Lift straight legs to parallel or higher with minimal momentum." },
-      { phase: "Lower", instruction: "Descend under control back to the hang." }
-    ]
+    setup: "Hang from a pull-up bar with straight legs, toes pointed slightly forward, and core braced.",
+    steps: [
+      "Lift your straight legs to parallel or higher with minimal momentum.",
+      "Pause briefly at the top.",
+      "Descend under control back to the hang."
+    ],
+    cues: [
+      "Keep knees locked straight.",
+      "Exhale as your legs rise.",
+      "Resist swinging."
+    ],
+    pitfalls: [
+      "Bending the knees halfway up.",
+      "Kipping to reach height.",
+      "Dropping the legs abruptly."
+    ],
+    muscles: ["Rectus Abdominis", "Hip Flexors", "Latissimus Dorsi", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Toes-to-Bar": {
-    engagement: ["Rectus Abdominis", "Hip Flexors", "Lats", "Grip"],
-    setup: "Hang from a pull-up bar with active shoulders.",
-    execution: [
-      { phase: "Raise", instruction: "Lift straight legs upward until toes tap the bar." },
-      { phase: "Lower", instruction: "Control the descent without wild swinging." }
-    ]
+    setup: "Hang from a pull-up bar with active shoulders and a firm grip.",
+    steps: [
+      "Lift your straight legs upward and curl your pelvis until your toes tap the bar.",
+      "Control the touch without crashing.",
+      "Lower smoothly back down to a controlled hang."
+    ],
+    cues: [
+      "Keep your lats engaged to stabilize your torso.",
+      "Lead with your lower abs and pelvis.",
+      "Control the descent."
+    ],
+    pitfalls: [
+      "Wild swinging or kicking.",
+      "Bending knees sharply to cheat the touch.",
+      "Losing grip fatigue control."
+    ],
+    muscles: ["Rectus Abdominis", "Hip Flexors", "Latissimus Dorsi", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Hanging Oblique Raises": {
-    engagement: ["Obliques", "Rectus Abdominis", "Grip"],
-    setup: "Hang from the bar with legs together and shoulders packed.",
-    execution: [
-      { phase: "Raise", instruction: "Lift knees or straight legs slightly to one side to target obliques." },
-      { phase: "Lower", instruction: "Return to center and alternate sides." }
-    ]
+    setup: "Hang from a pull-up bar with legs together, shoulders packed, and core braced.",
+    steps: [
+      "Lift your knees or straight legs slightly to one side to engage the obliques.",
+      "Hold the top angle briefly.",
+      "Lower to center and alternate sides."
+    ],
+    cues: [
+      "Keep the rotation smooth and deliberate.",
+      "Avoid twisting your shoulders off the bar.",
+      "Control the return."
+    ],
+    pitfalls: [
+      "Swinging wildly from side to side.",
+      "Dropping straight down.",
+      "Using excessive momentum."
+    ],
+    muscles: ["Obliques", "Rectus Abdominis", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
   "Tuck Hanging Windshield Wipers": {
-    engagement: ["Obliques", "Core", "Grip", "Lats"],
-    setup: "Hang from the bar and raise tucked knees to hip height.",
-    execution: [
-      { phase: "Rotate", instruction: "Pivot hips smoothly from side to side while keeping knees elevated." },
-      { phase: "Exit", instruction: "Lower legs down under control." }
-    ]
+    setup: "Hang from a pull-up bar and lift your tucked knees to hip height.",
+    steps: [
+      "Pivot your hips smoothly from side to side while keeping your knees elevated.",
+      "Pause briefly at each side without losing grip.",
+      "Lower your legs down under control when finished."
+    ],
+    cues: [
+      "Keep your shoulders anchored to the bar.",
+      "Move through your abs and obliques, not a kick.",
+      "Breathe in short braces."
+    ],
+    pitfalls: [
+      "Dropping the knees to the floor between reps.",
+      "Over-rotating and losing grip.",
+      "Jerking the hips."
+    ],
+    muscles: ["Obliques", "Rectus Abdominis", "Latissimus Dorsi", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar"]
   },
 
   "Side Plank Hold": {
-    engagement: ["Obliques", "Quadratus Lumborum", "Glute Medius", "Shoulder"],
-    setup: "Prop on one forearm or hand with feet stacked and body in a straight line.",
-    execution: [
-      { phase: "Hold", instruction: "Lift hips high and resist sagging for the duration." }
-    ]
+    setup: "Lie on your side and prop on one forearm or hand with elbow under shoulder, feet stacked, and body straight.",
+    steps: [
+      "Lift your hips high off the floor until ankles, hips, and shoulders align.",
+      "Hold the straight line while breathing steadily.",
+      "Lower your hips gently at the end of the interval."
+    ],
+    cues: [
+      "Push the floor away with your supporting forearm.",
+      "Squeeze glutes and brace obliques.",
+      "Keep your neck neutral."
+    ],
+    pitfalls: [
+      "Letting the hips sag toward the floor.",
+      "Rolling forward onto the stomach or backward onto the glutes.",
+      "Holding breath."
+    ],
+    muscles: ["Obliques", "Quadratus Lumborum", "Gluteus Medius", "Shoulder Stabilizers"],
+    equipment: ["Floor or Mat"]
   },
   "Copenhagen Plank Hold": {
-    engagement: ["Adductors", "Obliques", "Core"],
-    setup: "Set up in a side plank with top leg supported on a bench and bottom leg hovering.",
-    execution: [
-      { phase: "Hold", instruction: "Keep hips stacked and body straight throughout the interval." }
-    ]
+    setup: "Set up in a side plank with your top leg supported on a bench and your bottom leg hovering below it.",
+    steps: [
+      "Lift your hips so your body forms a straight diagonal or horizontal line.",
+      "Hold tension through your inner thigh and obliques.",
+      "Lower down smoothly and switch sides."
+    ],
+    cues: [
+      "Keep hips stacked vertically.",
+      "Press gently into the bench with the top leg.",
+      "Breathe in short braces."
+    ],
+    pitfalls: [
+      "Hip drop toward the floor.",
+      "Twisting the torso.",
+      "Overdoing hold times before building tolerance."
+    ],
+    muscles: ["Adductors", "Obliques", "Core"],
+    equipment: ["Bench or Box", "Floor"]
   },
   "Hanging Oblique Crunches": {
-    engagement: ["Obliques", "Abs", "Grip"],
-    setup: "Hang from a bar or straps with torso braced.",
-    execution: [
-      { phase: "Crunch", instruction: "Bring one knee toward the same-side elbow with controlled rotation." },
-      { phase: "Return", instruction: "Lower and alternate sides." }
-    ]
+    setup: "Hang from a pull-up bar or ab straps with your torso braced and still.",
+    steps: [
+      "Bring one knee toward the same-side elbow with a controlled side crunch.",
+      "Pause briefly at the peak contraction.",
+      "Lower and alternate sides."
+    ],
+    cues: [
+      "Shorten the distance between ribs and hip on one side.",
+      "Keep the swing minimal.",
+      "Control the lowering phase."
+    ],
+    pitfalls: [
+      "Kicking the leg up without curling the pelvis.",
+      "Swinging back and forth.",
+      "Rushing reps."
+    ],
+    muscles: ["Obliques", "Rectus Abdominis", "Forearm Flexors"],
+    equipment: ["Pull-Up Bar or Ab Straps"]
   },
   "Clutch Flag Hold": {
-    engagement: ["Obliques", "Lats", "Shoulders", "Core"],
-    setup: "Grip a vertical pole with one arm high and the other supporting low near waist height.",
-    execution: [
-      { phase: "Hold", instruction: "Press through the bottom arm and pull with the top arm to hold a diagonal or horizontal flag." }
-    ]
+    setup: "Grip a vertical pole with one arm high overhead and your other forearm or hand bracing low near waist height.",
+    steps: [
+      "Press outward through your bottom arm while pulling with your top arm to lift into a diagonal or horizontal flag.",
+      "Hold the position with core and glutes tight.",
+      "Lower back down under control."
+    ],
+    cues: [
+      "Keep your shoulders stacked and head aligned.",
+      "Brace your obliques hard.",
+      "Start with a diagonal angle before chasing horizontal."
+    ],
+    pitfalls: [
+      "Collapsing the bottom shoulder.",
+      "Twisting the hips face-down toward the pole.",
+      "Dropping abruptly."
+    ],
+    muscles: ["Obliques", "Latissimus Dorsi", "Anterior Deltoids", "Core"],
+    equipment: ["Vertical Pole"]
   },
   "Tuck Human Flag Hold": {
-    engagement: ["Obliques", "Lats", "Deltoids", "Core"],
-    setup: "Grip a vertical pole with straight arms and lift into a tucked side flag.",
-    execution: [
-      { phase: "Hold", instruction: "Keep shoulders stacked and hips elevated with controlled breathing." }
-    ]
+    setup: "Grip a vertical pole with straight arms—top arm pulling, bottom arm pressing—and tuck your knees to your chest.",
+    steps: [
+      "Lift into a tucked side flag with your hips elevated.",
+      "Hold the tucked shape with controlled breathing.",
+      "Lower smoothly back to standing."
+    ],
+    cues: [
+      "Keep both elbows locked straight.",
+      "Pull knees tightly toward your chest.",
+      "Stay active in your grip."
+    ],
+    pitfalls: [
+      "Bending the bottom elbow to crutch the hold.",
+      "Dropping the hips below the pole.",
+      "Rolling forward."
+    ],
+    muscles: ["Obliques", "Latissimus Dorsi", "Deltoids", "Core"],
+    equipment: ["Vertical Pole"]
   },
 
   "Reverse Crunches": {
-    engagement: ["Lower Abs", "Transverse Abdominis", "Hip Flexors"],
-    setup: "Lie flat with hands anchored lightly and lower back pressed into the floor.",
-    execution: [
-      { phase: "Curl", instruction: "Curl hips off the floor to bring knees toward chest." },
-      { phase: "Lower", instruction: "Lower smoothly without arching the lumbar spine." }
-    ]
+    setup: "Lie flat on your back with knees bent, hands lightly anchored at your sides or on a bench, and lower back pressed down.",
+    steps: [
+      "Curl your pelvis and hips off the floor to bring your knees toward your chest.",
+      "Pause briefly at the top without swinging your legs.",
+      "Lower smoothly without letting your lower back arch off the floor."
+    ],
+    cues: [
+      "Focus on curling the tailbone up.",
+      "Keep the motion compact and controlled.",
+      "Exhale on the curl."
+    ],
+    pitfalls: [
+      "Swinging legs overhead and crashing down.",
+      "Arching the lumbar spine on the descent.",
+      "Using hip flexors instead of lower abs."
+    ],
+    muscles: ["Rectus Abdominis", "Transverse Abdominis", "Hip Flexors"],
+    equipment: ["Floor or Mat"]
   },
   "Ab Wheel / Ring Rollouts (Knees)": {
-    engagement: ["Rectus Abdominis", "Lats", "Serratus Anterior", "Core"],
-    setup: "Kneel with hands on an ab wheel or low rings and pelvis posteriorly tilted.",
-    execution: [
-      { phase: "Rollout", instruction: "Extend forward slowly without letting hips drop or lower back arch." },
-      { phase: "Pull", instruction: "Draw back to start using abs and lats." }
-    ]
+    setup: "Kneel on a pad with hands on an ab wheel or low rings under your shoulders and pelvis tucked.",
+    steps: [
+      "Roll forward slowly as far as you can without letting your hips drop or lower back arch.",
+      "Hold the end range briefly.",
+      "Pull back to the start using your abs and lats."
+    ],
+    cues: [
+      "Keep your ribs locked down toward your pelvis.",
+      "Shorten the range if you feel your lower back.",
+      "Exhale as you pull back."
+    ],
+    pitfalls: [
+      "Arching into a cobra/bridge at the bottom.",
+      "Sitting the hips back into a child's pose instead of rolling out.",
+      "Rushing the return."
+    ],
+    muscles: ["Rectus Abdominis", "Latissimus Dorsi", "Serratus Anterior", "Core"],
+    equipment: ["Ab Wheel or Rings", "Knee Pad"]
   },
   "Tuck Dragon Flag Raises": {
-    engagement: ["Rectus Abdominis", "Upper Back", "Shoulders"],
-    setup: "Lie on a bench holding an anchor behind your head with knees tucked.",
-    execution: [
-      { phase: "Raise", instruction: "Pivot on upper back to lift tucked hips vertically." },
-      { phase: "Lower", instruction: "Lower slowly under control without resting weight on the neck." }
-    ]
+    setup: "Lie on a bench holding a firm anchor behind your head with your knees tucked toward your chest.",
+    steps: [
+      "Pivot on your upper back and shoulders to lift your tucked hips vertically.",
+      "Hold the top briefly without resting weight on your neck.",
+      "Lower slowly back down under control."
+    ],
+    cues: [
+      "Keep tension through your arms and upper back.",
+      "Do not stack weight onto the cervical spine.",
+      "Control the descent."
+    ],
+    pitfalls: [
+      "Rolling too far onto the neck.",
+      "Crashing down at the bottom.",
+      "Letting grip slip."
+    ],
+    muscles: ["Rectus Abdominis", "Upper Back", "Core"],
+    equipment: ["Bench and Anchor"]
   },
   "Straddle Dragon Flag Hold": {
-    engagement: ["Obliques", "Abs", "Adductors", "Core"],
-    setup: "Raise into a dragon flag position and open legs wide into a straddle.",
-    execution: [
-      { phase: "Hold", instruction: "Maintain a rigid horizontal or angled hover." }
-    ]
+    setup: "Raise up into a dragon flag position on a bench and open your legs wide into a straddle.",
+    steps: [
+      "Hold a rigid horizontal or angled hover with abs and glutes locked.",
+      "Breathe in short braces.",
+      "Lower smoothly or bring legs together to exit."
+    ],
+    cues: [
+      "Keep your body line straight from shoulders to hips.",
+      "Grip the anchor tightly.",
+      "Avoid sagging."
+    ],
+    pitfalls: [
+      "Dropping at the hips.",
+      "Losing shoulder stability.",
+      "Holding breath."
+    ],
+    muscles: ["Obliques", "Rectus Abdominis", "Adductors", "Core"],
+    equipment: ["Bench and Anchor"]
   },
   "Single-Leg Dragon Flag Lowers": {
-    engagement: ["Unilateral Core Chain", "Obliques"],
-    setup: "Start vertical on your upper back with secure hand grip.",
-    execution: [
-      { phase: "Lower", instruction: "Lower with asymmetric leg control while resisting pelvic twist." },
-      { phase: "Switch", instruction: "Alternate sides across sets." }
-    ]
+    setup: "Start vertical on your upper back holding a firm anchor behind your head.",
+    steps: [
+      "Lower slowly with asymmetric leg control while resisting any pelvic twist.",
+      "Pause briefly before touching down.",
+      "Return to vertical and alternate leg emphasis across sets."
+    ],
+    cues: [
+      "Keep hips squared to the ceiling.",
+      "Brace your obliques hard.",
+      "Lower evenly."
+    ],
+    pitfalls: [
+      "Twisting the pelvis to one side.",
+      "Dropping fast in the second half.",
+      "Neck strain."
+    ],
+    muscles: ["Rectus Abdominis", "Obliques", "Core"],
+    equipment: ["Bench and Anchor"]
   },
 
   "Full Dragon Flag Negatives": {
-    engagement: ["Full Core", "Lats", "Spinal Erectors", "Glutes"],
-    setup: "Anchor hands behind your head and start vertical in a straight-body plank.",
-    execution: [
-      { phase: "Descent", instruction: "Lower as one rigid body over 5 seconds without hip bending." }
-    ]
+    setup: "Anchor your hands behind your head on a bench and start vertical in a straight-body plank.",
+    steps: [
+      "Lower your entire straight body toward the bench over about 5 seconds without hip bending.",
+      "Touch lightly at the bottom without crashing.",
+      "Reset to vertical."
+    ],
+    cues: [
+      "Squeeze glutes, quads, and abs as one plank.",
+      "Keep your grip active.",
+      "Count out loud."
+    ],
+    pitfalls: [
+      "Piking at the hips.",
+      "Free-falling near the bottom.",
+      "Allowing the lower back to arch."
+    ],
+    muscles: ["Rectus Abdominis", "Latissimus Dorsi", "Glutes", "Erector Spinae"],
+    equipment: ["Bench and Anchor"]
   },
   "Full Straight-Body Dragon Flag": {
-    engagement: ["Elite Core & Posterior Chain", "Lats"],
-    setup: "Grip a bench or pole anchor with body flat and rigid.",
-    execution: [
-      { phase: "Ascent", instruction: "Lift your entire straight body to vertical." },
-      { phase: "Descent", instruction: "Lower smoothly back down under control." }
-    ]
+    setup: "Grip a bench or pole anchor behind your head with your body flat and rigid.",
+    steps: [
+      "Lift your entire straight body up to vertical using your core and upper back.",
+      "Hold vertical briefly.",
+      "Lower smoothly back down under control."
+    ],
+    cues: [
+      "Stay rigid like a plank from ankles to shoulders.",
+      "Exhale on the ascent.",
+      "Control the negative."
+    ],
+    pitfalls: [
+      "Bending at the waist.",
+      "Bouncing off the bench.",
+      "Losing grip."
+    ],
+    muscles: ["Rectus Abdominis", "Latissimus Dorsi", "Glutes", "Erector Spinae"],
+    equipment: ["Bench and Anchor"]
   },
   "Weighted Dragon Flag Negatives": {
-    engagement: ["Advanced Core", "Serratus", "Spinal Stabilizers"],
-    setup: "Secure a light ankle weight or dumbbell safely and start vertical.",
-    execution: [
-      { phase: "Descent", instruction: "Execute a slow, controlled negative against the added leverage." }
-    ]
+    setup: "Secure a light ankle weight or dumbbell safely and start vertical on your upper back holding the anchor.",
+    steps: [
+      "Lower slowly against the added leverage while keeping your body straight.",
+      "Touch down softly.",
+      "Reset safely."
+    ],
+    cues: [
+      "Use conservative weight increases.",
+      "Keep shoulders anchored.",
+      "Never sacrifice spinal alignment."
+    ],
+    pitfalls: [
+      "Hip piking under extra load.",
+      "Unsecured weight shifting.",
+      "Dropping too fast."
+    ],
+    muscles: ["Rectus Abdominis", "Serratus Anterior", "Core", "Erector Spinae"],
+    equipment: ["Bench and Anchor", "Ankle Weight or Dumbbell"]
   },
   "Dragon Flag Flutter Kicks": {
-    engagement: ["Deep Core", "Hip Flexors", "Obliques"],
-    setup: "Hold a rigid dragon flag hover with straight legs.",
-    execution: [
-      { phase: "Flutter", instruction: "Perform small vertical kicks while keeping hips completely still." }
-    ]
+    setup: "Hold a rigid dragon flag hover at a slight angle with straight legs and tight core.",
+    steps: [
+      "Perform small, controlled vertical kicks while keeping your hips completely still.",
+      "Maintain steady breathing.",
+      "Lower smoothly when finished."
+    ],
+    cues: [
+      "Keep the kicks small and fast from the hips/core.",
+      "Do not let the whole torso bob.",
+      "Keep toes pointed."
+    ],
+    pitfalls: [
+      "Huge sloppy kicks that break form.",
+      "Dropping into a lower-back arch.",
+      "Neck tension."
+    ],
+    muscles: ["Rectus Abdominis", "Hip Flexors", "Obliques"],
+    equipment: ["Bench and Anchor"]
   },
   "Straddle-to-Full Press Dragon Flag": {
-    engagement: ["Supreme Calisthenics Core", "Full Body Chain"],
-    setup: "Grip anchor firmly with body flat on the mat.",
-    execution: [
-      { phase: "Ascent", instruction: "Press up in a straddle and snap legs together at vertical." },
-      { phase: "Descent", instruction: "Lower closed and rigid without crashing." }
-    ]
+    setup: "Grip the anchor firmly with your body flat on the bench or mat.",
+    steps: [
+      "Press up into a straddle dragon flag and snap your legs together cleanly at vertical.",
+      "Hold vertical briefly.",
+      "Lower closed and rigid without crashing."
+    ],
+    cues: [
+      "Time the leg snap smoothly.",
+      "Keep arms and grip locked.",
+      "Control the entire descent."
+    ],
+    pitfalls: [
+      "Slamming down on the negative.",
+      "Piking at the hips.",
+      "Losing balance at the top."
+    ],
+    muscles: ["Rectus Abdominis", "Obliques", "Adductors", "Latissimus Dorsi"],
+    equipment: ["Bench and Anchor"]
   },
 
   "Wrist Conditioning": {
-    engagement: ["Wrist Flexors", "Forearm Extensors", "Finger Pointers"],
-    setup: "Kneel on a mat with hands under shoulders and fingers spread wide.",
-    execution: [
-      { phase: "Load", instruction: "Shift weight gently forward and laterally over locked elbows." },
-      { phase: "Decompress", instruction: "Press finger pads to lift palm heels slightly with control." }
-    ]
+    setup: "Kneel on a mat with hands under your shoulders, fingers spread wide, and elbows locked.",
+    steps: [
+      "Shift your weight gently forward and side-to-side over your wrists.",
+      "Press through your finger pads to lift the heels of your palms slightly with control.",
+      "Sit back to shake out tension between sets."
+    ],
+    cues: [
+      "Keep movements pain-free and gradual.",
+      "Explore slight finger rotations (forward, out, back) if comfortable.",
+      "Breathe calmly."
+    ],
+    pitfalls: [
+      "Forcing sharp pain at end range.",
+      "Bending elbows to dodge wrist stretch.",
+      "Skipping warm-ups before planche or handstand work."
+    ],
+    muscles: ["Wrist Flexors", "Forearm Extensors", "Intrinsic Hand Muscles"],
+    equipment: ["Floor or Mat"]
   },
   "Hollow Body Holds": {
-    engagement: ["Rectus Abdominis", "Transverse Abdominis", "Hip Flexors", "Glutes"],
-    setup: "Lie supine with arms overhead, glutes squeezed, and lower back pressed flat.",
-    execution: [
-      { phase: "Hold", instruction: "Lift shoulders and straight legs slightly off the floor while maintaining zero lumbar gap." }
-    ]
+    setup: "Lie on your back with arms extended overhead, legs straight, glutes squeezed, and lower back pressed flat into the floor.",
+    steps: [
+      "Lift your shoulders and straight legs slightly off the floor while keeping zero gap under your lower back.",
+      "Hold the curved hollow shape and breathe steadily.",
+      "Lower gently when your lower back begins to peel up."
+    ],
+    cues: [
+      "If your back arches, raise your legs higher or bend your knees slightly.",
+      "Glue your ribs to your hips.",
+      "Keep toes pointed."
+    ],
+    pitfalls: [
+      "Arching the lower back off the floor.",
+      "Pulling on the neck with the chin.",
+      "Holding breath."
+    ],
+    muscles: ["Rectus Abdominis", "Transverse Abdominis", "Hip Flexors", "Gluteus Maximus"],
+    equipment: ["Floor or Mat"]
   },
   "Chest-to-Wall Handstand Hold": {
-    engagement: ["Shoulders", "Upper Traps", "Triceps", "Core"],
-    setup: "Kick or walk up a wall until chest and thighs face the wall with hands near the base.",
-    execution: [
-      { phase: "Alignment", instruction: "Push the floor away, tuck ribs, and hold a straight vertical line." }
-    ]
+    setup: "Kick up or walk your feet up a wall until your chest and thighs face the wall and hands are shoulder-width apart near the base.",
+    steps: [
+      "Push the floor away to lock your elbows and elevate your shoulders.",
+      "Tuck your ribs and squeeze your glutes to hold a straight vertical line.",
+      "Walk down safely when the hold ends."
+    ],
+    cues: [
+      "Spread fingers and press through the knuckles.",
+      "Keep eyes looking slightly between your hands.",
+      "Lightly tap toes off the wall to test balance."
+    ],
+    pitfalls: [
+      "Banana-arching the back against the wall.",
+      "Collapsing the shoulders.",
+      "Holding breath."
+    ],
+    muscles: ["Anterior Deltoids", "Upper Trapezius", "Triceps Brachii", "Core"],
+    equipment: ["Wall", "Floor"]
   },
   "Wall-Facing Shoulder Taps": {
-    engagement: ["Shoulders", "Core", "Anti-Rotation Stabilizers"],
-    setup: "Hold a chest-to-wall handstand with feet narrow and hips steady.",
-    execution: [
-      { phase: "Tap", instruction: "Shift weight slightly and tap opposite shoulder without rotating hips." }
-    ]
+    setup: "Hold a chest-to-wall handstand with feet narrow, core braced, and hips steady.",
+    steps: [
+      "Shift your weight slightly onto one hand and tap the opposite shoulder without rotating your hips.",
+      "Return your hand to the floor.",
+      "Alternate sides with steady control."
+    ],
+    cues: [
+      "Keep your feet close to the wall for stability.",
+      "Move slowly—quality beats speed.",
+      "Brace your abs hard."
+    ],
+    pitfalls: [
+      "Hips swaying side-to-side.",
+      "Rushing taps and losing hand placement.",
+      "Bending the supporting elbow."
+    ],
+    muscles: ["Anterior Deltoids", "Core", "Serratus Anterior", "Triceps Brachii"],
+    equipment: ["Wall", "Floor"]
   },
   "Freestanding Handstand Hold": {
-    engagement: ["Full Body", "Shoulders", "Core", "Proprioceptors"],
-    setup: "Kick up into a balanced handstand with active fingers and locked elbows.",
-    execution: [
-      { phase: "Balance", instruction: "Use fingertip and heel pressure to stay stacked over your hands." }
-    ]
+    setup: "Kick up into a balanced handstand in an open space with fingers spread wide and elbows locked.",
+    steps: [
+      "Stack your wrists, shoulders, hips, and ankles vertically.",
+      "Make micro-corrections using fingertip and heel-of-palm pressure to stay balanced.",
+      "Cartwheel or step out safely if you lose balance."
+    ],
+    cues: [
+      "Fingers push toward your back to save an overbalance; palms save an underbalance.",
+      "Keep ribs tucked.",
+      "Breathe in short sips."
+    ],
+    pitfalls: [
+      "Over-arching the lower back to chase balance.",
+      "Locking knees loosely without glute tension.",
+      "Forgetting a safe bailout."
+    ],
+    muscles: ["Anterior Deltoids", "Core", "Triceps Brachii", "Forearm Stabilizers"],
+    equipment: ["Floor"]
   },
 
   "Pike Push-Ups": {
-    engagement: ["Anterior Deltoids", "Triceps", "Upper Chest", "Core"],
-    setup: "Set up in a high pike with hips stacked over shoulders and straight legs.",
-    execution: [
-      { phase: "Descent", instruction: "Lower head slightly forward of hands with elbows tucked." },
-      { phase: "Press", instruction: "Drive back to full lockout." }
-    ]
+    setup: "Start in a high plank and walk your feet in until your hips are stacked high over your shoulders with straight legs.",
+    steps: [
+      "Bend your elbows back and slightly out to lower your head slightly forward of your hands.",
+      "Touch the top of your head or forehead lightly to a mat.",
+      "Press back up to full elbow lockout."
+    ],
+    cues: [
+      "Keep your head moving in a slight triangle/arc, not straight down between hands.",
+      "Maintain a strong core brace.",
+      "Lock out fully."
+    ],
+    pitfalls: [
+      "Turning the rep into a flat chest push-up.",
+      "Flaring elbows wide.",
+      "Letting knees buckle."
+    ],
+    muscles: ["Anterior Deltoids", "Triceps Brachii", "Upper Pectorals", "Core"],
+    equipment: ["Floor or Mat"]
   },
   "Elevated Pike Push-Ups": {
-    engagement: ["Anterior Deltoids", "Upper Chest", "Triceps", "Upper Back"],
-    setup: "Elevate feet on a box or bench and walk hands inward toward vertical.",
-    execution: [
-      { phase: "Descent", instruction: "Lower head vertically ahead of hands while bracing core." },
-      { phase: "Press", instruction: "Press straight up to lockout." }
-    ]
+    setup: "Place your feet on a box or bench and walk your hands in so your torso angles steeply toward vertical.",
+    steps: [
+      "Lower your head vertically just ahead of your hands while keeping your core braced.",
+      "Pause briefly at the bottom.",
+      "Press straight up to full lockout."
+    ],
+    cues: [
+      "Keep elbows tucked enough to protect your shoulders.",
+      "Stay active through your upper back.",
+      "Control the descent."
+    ],
+    pitfalls: [
+      "Dropping hips backward into a shallow angle.",
+      "Bouncing off the floor.",
+      "Incomplete lockout."
+    ],
+    muscles: ["Anterior Deltoids", "Upper Pectorals", "Triceps Brachii", "Upper Trapezius"],
+    equipment: ["Box or Bench", "Floor"]
   },
   "Wall-Supported Eccentric HSPU": {
-    engagement: ["Shoulder Girdle", "Triceps", "Upper Traps", "Core"],
-    setup: "Start in a chest-to-wall handstand with tight body alignment.",
-    execution: [
-      { phase: "Descent", instruction: "Lower over 4 seconds with controlled elbow tuck." },
-      { phase: "Reset", instruction: "Walk down safely between reps." }
-    ]
+    setup: "Kick up into a chest-to-wall handstand with tight rib tuck and glute engagement.",
+    steps: [
+      "Lower your head toward the floor over about 4 seconds with controlled elbow tuck.",
+      "Touch lightly on a mat or abmat.",
+      "Walk down safely between reps."
+    ],
+    cues: [
+      "Keep elbows from flaring straight out.",
+      "Maintain a straight body line.",
+      "Count evenly."
+    ],
+    pitfalls: [
+      "Dropping the final inches uncontrollably.",
+      "Arching the back against the wall.",
+      "Landing hard on the neck."
+    ],
+    muscles: ["Anterior Deltoids", "Triceps Brachii", "Upper Trapezius", "Core"],
+    equipment: ["Wall", "Mat or Abmat"]
   },
   "Strict Wall Handstand Push-Ups": {
-    engagement: ["Shoulders", "Triceps", "Upper Back", "Core"],
-    setup: "Kick up to chest-to-wall handstand with hands slightly wider than shoulder-width.",
-    execution: [
-      { phase: "Descent", instruction: "Lower head smoothly to mat or abmat." },
-      { phase: "Press", instruction: "Press straight up and lock out overhead." }
-    ]
+    setup: "Kick up to a chest-to-wall handstand with hands slightly wider than shoulder-width and tight body alignment.",
+    steps: [
+      "Lower your head smoothly to a mat or abmat without kicking your legs.",
+      "Pause briefly at the bottom.",
+      "Press straight up and lock out overhead."
+    ],
+    cues: [
+      "Keep your ribs tucked so you do not arch.",
+      "Drive evenly through both hands.",
+      "Finish stacked overhead."
+    ],
+    pitfalls: [
+      "Kipping off the wall to cheat the press.",
+      "Flaring elbows out.",
+      "Cutting depth short."
+    ],
+    muscles: ["Anterior Deltoids", "Triceps Brachii", "Upper Trapezius", "Core"],
+    equipment: ["Wall", "Mat or Abmat"]
   },
   "Freestanding Handstand Push-Ups": {
-    engagement: ["Elite Shoulder & Core Chain", "Stabilizers"],
-    setup: "Balance in a freestanding handstand in an open area.",
-    execution: [
-      { phase: "Descent", instruction: "Lower under tight balance control." },
-      { phase: "Press", instruction: "Drive back up to locked-out balance." }
-    ]
+    setup: "Balance in a freestanding handstand in an open area with active shoulders and core.",
+    steps: [
+      "Lower under tight balance control until your head nears the floor.",
+      "Keep your body stacked without losing your center of gravity.",
+      "Drive back up to a locked-out freestanding handstand."
+    ],
+    cues: [
+      "Use small fingertip adjustments during the descent.",
+      "Keep core and glutes locked.",
+      "Exhale on the press."
+    ],
+    pitfalls: [
+      "Over-arching on the way up.",
+      "Rushing the eccentric and falling over.",
+      "Partial lockout."
+    ],
+    muscles: ["Anterior Deltoids", "Triceps Brachii", "Core", "Forearm Stabilizers"],
+    equipment: ["Floor"]
   },
 
   "Seated Pike Compression Lifts": {
-    engagement: ["Hip Flexors", "Lower Abs", "Quads"],
-    setup: "Sit tall with straight legs together and hands planted beside knees.",
-    execution: [
-      { phase: "Lift", instruction: "Depress shoulders and lift heels off the floor using compression." },
-      { phase: "Lower", instruction: "Lower smoothly without rounding excessively." }
-    ]
+    setup: "Sit tall on the floor with legs straight and together, hands planted beside your knees or hips.",
+    steps: [
+      "Depress your shoulders and lift your heels off the floor using hip flexor and lower-ab compression.",
+      "Hold the lift briefly without leaning far back.",
+      "Lower smoothly back to the floor."
+    ],
+    cues: [
+      "Keep your knees locked straight.",
+      "Try not to lean way back onto your hands.",
+      "Pulse or hold steadily."
+    ],
+    pitfalls: [
+      "Bending knees to lift higher.",
+      "Slumping completely into the upper back.",
+      "Jerking the legs up."
+    ],
+    muscles: ["Hip Flexors", "Rectus Abdominis", "Quadriceps"],
+    equipment: ["Floor or Mat"]
   },
   "Tuck L-Sit Hold": {
-    engagement: ["Abs", "Triceps", "Serratus Anterior", "Hip Flexors"],
-    setup: "Support on parallettes or floor with locked arms and knees pulled to chest.",
-    execution: [
-      { phase: "Hold", instruction: "Keep shoulders depressed and hold a clean tuck." }
-    ]
+    setup: "Support yourself on parallettes or the floor with locked elbows, depressed shoulders, and knees pulled to your chest.",
+    steps: [
+      "Lift your hips and feet clear of the ground.",
+      "Hold the tucked L-sit with steady breathing.",
+      "Lower down smoothly when finished."
+    ],
+    cues: [
+      "Push down hard to keep shoulders away from your ears.",
+      "Keep ankles lifted off the floor.",
+      "Brace your abs."
+    ],
+    pitfalls: [
+      "Shrugging up into the shoulders.",
+      "Bending elbows.",
+      "Resting feet on the ground."
+    ],
+    muscles: ["Rectus Abdominis", "Triceps Brachii", "Serratus Anterior", "Hip Flexors"],
+    equipment: ["Parallettes or Floor"]
   },
   "Single-Leg Extended L-Sit": {
-    engagement: ["Hip Flexors", "Quads", "Abs", "Triceps"],
-    setup: "Support on parallettes with straight arms.",
-    execution: [
-      { phase: "Extend", instruction: "Lock one leg straight horizontally while keeping the other tucked." },
-      { phase: "Switch", instruction: "Alternate legs across sets." }
-    ]
+    setup: "Support yourself on parallettes or floor with straight arms and depressed shoulders.",
+    steps: [
+      "Lock one leg straight horizontally while keeping the other tucked.",
+      "Hold the position with your core braced.",
+      "Lower and alternate legs across sets."
+    ],
+    cues: [
+      "Point the toes of the extended leg.",
+      "Keep hips lifted.",
+      "Avoid leaning back."
+    ],
+    pitfalls: [
+      "Dropping the extended leg to the floor.",
+      "Unlocking elbows.",
+      "Rounding into a slump."
+    ],
+    muscles: ["Hip Flexors", "Quadriceps", "Rectus Abdominis", "Triceps Brachii"],
+    equipment: ["Parallettes or Floor"]
   },
   "Freestanding L-Sit Hold": {
-    engagement: ["Rectus Abdominis", "Quads", "Hip Flexors", "Triceps"],
-    setup: "Support on parallettes, rings, or floor with arms locked.",
-    execution: [
-      { phase: "Lift", instruction: "Hold both straight legs parallel to the floor." }
-    ]
+    setup: "Support yourself on parallettes, rings, or the floor with locked elbows and shoulders depressed.",
+    steps: [
+      "Lift both straight legs up parallel to the floor.",
+      "Hold the L-shape with quads and abs tight.",
+      "Lower smoothly at the end of the interval."
+    ],
+    cues: [
+      "Lock your knees and point your toes.",
+      "Push down through your triceps.",
+      "Breathe in short braces."
+    ],
+    pitfalls: [
+      "Bending knees or letting heels sag.",
+      "Bending elbows.",
+      "Holding breath."
+    ],
+    muscles: ["Rectus Abdominis", "Quadriceps", "Hip Flexors", "Triceps Brachii"],
+    equipment: ["Parallettes, Rings, or Floor"]
   },
   "V-Sit Compression Hold": {
-    engagement: ["Upper/Lower Abs", "Hip Flexors", "Quads", "Shoulders"],
-    setup: "Support on parallettes or high blocks with locked arms.",
-    execution: [
-      { phase: "Compression", instruction: "Drive straight legs above horizontal into a sharp V-shape." }
-    ]
+    setup: "Support yourself on parallettes or high blocks with locked elbows and active shoulders.",
+    steps: [
+      "Drive both straight legs above horizontal into a sharp V-shape.",
+      "Hold the compression angle while keeping your torso lifted.",
+      "Lower down under control."
+    ],
+    cues: [
+      "Lean slightly back only as much as needed to balance the V.",
+      "Keep knees locked straight.",
+      "Squeeze quads and abs."
+    ],
+    pitfalls: [
+      "Collapsing the chest inward.",
+      "Bending the knees.",
+      "Dropping out of the hold abruptly."
+    ],
+    muscles: ["Rectus Abdominis", "Hip Flexors", "Quadriceps", "Triceps Brachii"],
+    equipment: ["Parallettes or High Blocks"]
   },
 
   // ==========================================
   // ACCESSORY & CONDITIONING POOL
   // ==========================================
+  "Prone Reverse Snow Angels": {
+    setup: "Lie face down on a mat with your forehead resting lightly or hovering just above the floor, arms straight at your sides, and palms facing down.",
+    steps: [
+      "Lift your chest slightly and sweep your straight arms out and overhead in a wide arc like a snow angel.",
+      "Pause at the top with your shoulder blades squeezed and thumbs gently rotated upward.",
+      "Sweep your arms back down to your sides under control and lower your chest."
+    ],
+    cues: [
+      "Keep your elbows straight and hover your hands just off the floor.",
+      "Think 'reach long and squeeze between the shoulder blades.'",
+      "Keep your neck neutral—do not crank your chin up."
+    ],
+    pitfalls: [
+      "Over-arching the lower back to lift the arms higher.",
+      "Bending the elbows and turning it into a sloppy shrug.",
+      "Straining the neck by staring forward."
+    ],
+    muscles: ["Lower Trapezius", "Middle Trapezius", "Posterior Deltoids", "Rhomboids"],
+    equipment: ["Floor or Mat"]
+  },
   "Scapular Push-Ups": {
-    engagement: ["Serratus Anterior", "Pectorals", "Core"],
-    setup: "Hold a high plank with locked elbows.",
-    execution: [
-      { phase: "Protract", instruction: "Push floor away to round upper back." },
-      { phase: "Retract", instruction: "Squeeze shoulder blades together without bending elbows." }
-    ]
+    setup: "Assume a high plank with hands under shoulders, elbows locked straight, and core braced.",
+    steps: [
+      "Squeeze your shoulder blades together without bending your elbows to let your chest sink slightly.",
+      "Pause briefly at the retracted position.",
+      "Push the floor away to protract and slightly round your upper back."
+    ],
+    cues: [
+      "Keep your elbows locked like bars.",
+      "Move only the shoulder blades.",
+      "Keep hips level."
+    ],
+    pitfalls: [
+      "Bending the elbows and turning it into a normal push-up.",
+      "Sagging the hips.",
+      "Rushing the motion."
+    ],
+    muscles: ["Serratus Anterior", "Pectorals", "Core"],
+    equipment: ["Floor"]
   },
   "Band Pull-Aparts": {
-    engagement: ["Rear Delts", "Mid Traps", "Rhomboids"],
-    setup: "Hold a light band at shoulder height with arms extended.",
-    execution: [
-      { phase: "Pull", instruction: "Pull band apart to chest level with controlled return." }
-    ]
+    setup: "Stand tall holding a light resistance band at shoulder height with arms straight and palms up or neutral.",
+    steps: [
+      "Pull the band apart until your arms are wide and your chest touches the band.",
+      "Pause briefly while squeezing your shoulder blades together.",
+      "Return slowly to the starting width without letting the band snap."
+    ],
+    cues: [
+      "Keep shoulders down away from your ears.",
+      "Do not flare your ribs forward.",
+      "Control the return."
+    ],
+    pitfalls: [
+      "Shrugging the traps on every pull.",
+      "Arching the lower back to finish the rep.",
+      "Letting the band yank your arms back."
+    ],
+    muscles: ["Posterior Deltoids", "Middle Trapezius", "Rhomboids"],
+    equipment: ["Resistance Band"]
   },
   "Ring Face Pulls": {
-    engagement: ["External Rotators", "Rear Delts", "Rhomboids"],
-    setup: "Lean back from low rings with arms extended.",
-    execution: [
-      { phase: "Pull", instruction: "Pull rings toward temples while rotating thumbs back." }
-    ]
+    setup: "Hold low gymnastics rings with arms extended and walk your feet forward for a light lean.",
+    steps: [
+      "Pull the rings toward your temples or ears while keeping elbows high.",
+      "Externally rotate at the finish so your thumbs point back.",
+      "Extend your arms back out under control."
+    ],
+    cues: [
+      "Lead with your elbows and rear shoulders.",
+      "Keep your torso rigid.",
+      "Use light-to-moderate tension."
+    ],
+    pitfalls: [
+      "Pulling low to the belly like a row.",
+      "Letting the torso sag.",
+      "Rushing the eccentric."
+    ],
+    muscles: ["Infraspinatus", "Posterior Deltoids", "Rhomboids", "Middle Trapezius"],
+    equipment: ["Gymnastics Rings"]
   },
   "Wall Slides": {
-    engagement: ["Lower Traps", "Serratus Anterior", "Rotator Cuff"],
-    setup: "Stand with back, head, and forearms against a wall.",
-    execution: [
-      { phase: "Slide", instruction: "Raise arms overhead while maintaining wall contact." }
-    ]
+    setup: "Stand with your back, head, and forearms resting against a wall, elbows bent near 90 degrees.",
+    steps: [
+      "Slide your forearms upward overhead while keeping wrist and elbow contact with the wall.",
+      "Pause briefly at the top without arching your ribs.",
+      "Slide back down to the starting position."
+    ],
+    cues: [
+      "Gently tuck your lower ribs toward the wall.",
+      "Move only as high as you can without losing contact.",
+      "Breathe steadily."
+    ],
+    pitfalls: [
+      "Arching the lower back off the wall.",
+      "Shrugging shoulders into the ears.",
+      "Forcing range past shoulder comfort."
+    ],
+    muscles: ["Lower Trapezius", "Serratus Anterior", "Rotator Cuff"],
+    equipment: ["Wall"]
   },
   "External Rotations": {
-    engagement: ["Infraspinatus", "Teres Minor", "Rear Delts"],
-    setup: "Anchor a band at elbow height with elbow tucked to ribs.",
-    execution: [
-      { phase: "Rotate", instruction: "Rotate forearm outward slowly and return with control." }
-    ]
+    setup: "Anchor a light band or cable at elbow height, stand sideways, and tuck your working elbow tightly to your ribs.",
+    steps: [
+      "Rotate your forearm outward away from your belly while keeping your elbow pinned.",
+      "Pause briefly at end range.",
+      "Return slowly to the starting angle."
+    ],
+    cues: [
+      "Imagine a rolled towel trapped between your elbow and ribs.",
+      "Use light resistance and high control.",
+      "Keep your wrist straight."
+    ],
+    pitfalls: [
+      "Pulling the elbow away from the torso.",
+      "Using heavy weight and jerking.",
+      "Twisting the whole body."
+    ],
+    muscles: ["Infraspinatus", "Teres Minor", "Posterior Deltoids"],
+    equipment: ["Resistance Band or Cable"]
   },
   "Jefferson Curls": {
-    engagement: ["Spinal Erectors", "Hamstrings", "Glutes"],
-    setup: "Stand on a low box holding a light weight.",
-    execution: [
-      { phase: "Roll", instruction: "Segmentally curl spine down one vertebra at a time, then reverse." }
-    ]
+    setup: "Stand tall on a low box or step holding a very light dumbbell, kettlebell, or plate with straight arms.",
+    steps: [
+      "Tuck your chin and segmentally curl your spine down one vertebra at a time until your hands reach near your shins.",
+      "Pause briefly at a comfortable stretch.",
+      "Reverse smoothly back to standing by stacking your spine from the pelvis up."
+    ],
+    cues: [
+      "Keep knees soft and weight light.",
+      "Move slowly with full awareness.",
+      "Stop immediately if you feel sharp pain."
+    ],
+    pitfalls: [
+      "Using heavy weights.",
+      "Hinging all at once from the hips instead of segmenting.",
+      "Rushing the ascent."
+    ],
+    muscles: ["Erector Spinae", "Hamstrings", "Gluteus Maximus"],
+    equipment: ["Light Weight", "Low Box or Step"]
   },
   "Single-Leg Calf Raises": {
-    engagement: ["Gastrocnemius", "Soleus", "Achilles"],
-    setup: "Stand on one foot near a wall or ledge for light balance.",
-    execution: [
-      { phase: "Rise", instruction: "Press onto ball of foot to peak height and lower slowly." }
-    ]
+    setup: "Stand on the ball of one foot on a step or flat floor with one hand lightly touching a wall for balance.",
+    steps: [
+      "Press up onto your forefoot to reach peak calf height.",
+      "Pause briefly at the top.",
+      "Lower slowly all the way down to a controlled stretch."
+    ],
+    cues: [
+      "Keep your knee straight for gastrocnemius emphasis.",
+      "Pause at the bottom so you do not bounce.",
+      "Match reps on both sides."
+    ],
+    pitfalls: [
+      "Bouncing out of the bottom.",
+      "Rolling onto the outside edge of the foot.",
+      "Shortening the top squeeze."
+    ],
+    muscles: ["Gastrocnemius", "Soleus", "Achilles Tendon"],
+    equipment: ["Step or Floor", "Wall for Balance"]
   },
   "Tibialis Raises": {
-    engagement: ["Tibialis Anterior", "Shin Stabilizers"],
-    setup: "Lean upper back against a wall with heels slightly forward.",
-    execution: [
-      { phase: "Lift", instruction: "Pull toes up toward shins and lower with control." }
-    ]
+    setup: "Lean your upper back against a wall with your legs straight and heels walked slightly forward.",
+    steps: [
+      "Pull your toes and forefeet up toward your shins while keeping heels planted.",
+      "Pause briefly at peak contraction.",
+      "Lower your feet back down under control."
+    ],
+    cues: [
+      "Keep knees locked straight.",
+      "Move further from the wall to increase difficulty.",
+      "Control the descent."
+    ],
+    pitfalls: [
+      "Pushing hips off the wall.",
+      "Bending knees to cheat the lift.",
+      "Rushing reps."
+    ],
+    muscles: ["Tibialis Anterior", "Anterior Lower Leg Stabilizers"],
+    equipment: ["Wall"]
   },
 
   "Ring Turned-Out Support Hold": {
-    engagement: ["Chest", "Biceps", "Anterior Delts", "Stabilizers"],
-    setup: "Support on rings with arms locked and rings turned outward.",
-    execution: [
-      { phase: "Hold", instruction: "Keep shoulders depressed and body rigid." }
-    ]
+    setup: "Support yourself on gymnastics rings with elbows locked, shoulders depressed, and rings turned outward.",
+    steps: [
+      "Hold the turned-out support with glutes and core braced.",
+      "Breathe in short, steady braces.",
+      "Step down safely when finished."
+    ],
+    cues: [
+      "Keep your elbows locked straight.",
+      "Engage chest and biceps to stabilize the turn-out.",
+      "Avoid shrugging."
+    ],
+    pitfalls: [
+      "Turning rings out before building basic support strength.",
+      "Bending elbows under load.",
+      "Arching the lower back."
+    ],
+    muscles: ["Pectorals", "Biceps Brachii", "Anterior Deltoids", "Shoulder Stabilizers"],
+    equipment: ["Gymnastics Rings"]
   },
   "Ring Bulgarian Dips": {
-    engagement: ["Chest", "Triceps", "Shoulders", "Core"],
-    setup: "Support on rings with hands turned out and torso leaned forward.",
-    execution: [
-      { phase: "Descent", instruction: "Lower deep while keeping rings angled outward." },
-      { phase: "Press", instruction: "Drive back to support." }
-    ]
+    setup: "Support yourself on rings with hands turned slightly outward, elbows locked, and torso leaned forward.",
+    steps: [
+      "Lower deep under control while keeping the rings angled outward.",
+      "Pause briefly at the bottom without losing shoulder tension.",
+      "Drive back up to full support lockout."
+    ],
+    cues: [
+      "Stay tight through your core.",
+      "Keep straps clear of your shoulders.",
+      "Control the tempo."
+    ],
+    pitfalls: [
+      "Flaring out of control on the descent.",
+      "Swinging the rings.",
+      "Incomplete lockout."
+    ],
+    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Core"],
+    equipment: ["Gymnastics Rings"]
   },
   "Pelican Curls": {
-    engagement: ["Biceps", "Brachialis", "Anterior Delts"],
-    setup: "Grip low rings behind your body with elbows extended.",
-    execution: [
-      { phase: "Curl", instruction: "Pull shoulders forward and curl body up using biceps." }
-    ]
+    setup: "Grip low gymnastics rings behind your body with elbows extended and a slight forward lean.",
+    steps: [
+      "Pull your shoulders forward and curl your body up using your biceps while keeping control.",
+      "Hold the peak contraction briefly.",
+      "Lower back down smoothly to straight arms."
+    ],
+    cues: [
+      "Keep your core braced so your hips do not sag.",
+      "Adjust ring height so the stretch is manageable.",
+      "Move slowly."
+    ],
+    pitfalls: [
+      "Using too low a ring height for cold biceps.",
+      "Jerking your torso forward.",
+      "Dropping out of the bottom."
+    ],
+    muscles: ["Biceps Brachii", "Brachialis", "Anterior Deltoids"],
+    equipment: ["Low Gymnastics Rings"]
   },
 
   "Burpees": {
-    engagement: ["Full Body", "Cardiovascular System"],
-    setup: "Stand tall with feet hip-width apart.",
-    execution: [
-      { phase: "Transition", instruction: "Drop to plank, complete a clean push-up if programmed, snap feet forward, and jump." }
-    ]
+    setup: "Stand tall with feet hip-width apart and core braced.",
+    steps: [
+      "Hinge and squat to plant your hands, then jump or step back into a rigid plank.",
+      "Complete a clean push-up if programmed, then snap your feet back under your hips.",
+      "Jump vertically with arms reaching overhead and land softly."
+    ],
+    cues: [
+      "Land with soft knees and mid-foot contact.",
+      "Keep your plank tight before jumping back.",
+      "Pace your breathing."
+    ],
+    pitfalls: [
+      "Flopping onto the floor without core tension.",
+      "Landing stiff-legged.",
+      "Skipping full hip extension on the jump."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Pectorals", "Core"],
+    equipment: ["Floor"]
   },
   "Mountain Climbers": {
-    engagement: ["Core", "Hip Flexors", "Shoulders"],
-    setup: "Start in a high plank with hands under shoulders.",
-    execution: [
-      { phase: "Drive", instruction: "Alternate driving knees toward chest while keeping hips level." }
-    ]
+    setup: "Start in a high plank with hands directly under your shoulders and hips level.",
+    steps: [
+      "Drive one knee toward your chest without lifting your hips high.",
+      "Switch legs smoothly so one knee drives forward as the other extends back.",
+      "Maintain steady rhythm and core tension."
+    ],
+    cues: [
+      "Keep shoulders stacked over wrists.",
+      "Tap toes lightly on the floor.",
+      "Breathe consistently."
+    ],
+    pitfalls: [
+      "Piking the hips up into a downward dog.",
+      "Letting the lower back sag.",
+      "Bouncing the shoulders."
+    ],
+    muscles: ["Rectus Abdominis", "Hip Flexors", "Anterior Deltoids", "Core"],
+    equipment: ["Floor"]
   },
   "Jumping Jacks": {
-    engagement: ["Calves", "Shoulders", "Cardiovascular System"],
-    setup: "Stand upright with arms at sides.",
-    execution: [
-      { phase: "Cycle", instruction: "Jump feet wide while raising arms overhead, then return." }
-    ]
+    setup: "Stand tall with feet together, knees soft, and arms at your sides.",
+    steps: [
+      "Jump your feet out wider than shoulder-width while sweeping your arms overhead.",
+      "Jump your feet back together while lowering your arms to your sides.",
+      "Repeat at a smooth, rhythmic pace."
+    ],
+    cues: [
+      "Stay on the balls of your feet.",
+      "Keep shoulders relaxed.",
+      "Breathe evenly."
+    ],
+    pitfalls: [
+      "Landing flat-footed and jarring the knees.",
+      "Slouching forward.",
+      "Holding breath."
+    ],
+    muscles: ["Gastrocnemius", "Deltoids", "Adductors", "Abductors"],
+    equipment: ["Floor"]
   },
   "High Knees": {
-    engagement: ["Hip Flexors", "Calves", "Core"],
-    setup: "Stand tall with arms ready.",
-    execution: [
-      { phase: "Drive", instruction: "Jog in place driving knees to hip height with quick cadence." }
-    ]
+    setup: "Stand tall with feet hip-width apart and arms bent ready to pump.",
+    steps: [
+      "Jog in place driving one knee up to hip height while pumping the opposite arm.",
+      "Land lightly on the ball of your foot and immediately switch legs.",
+      "Keep your torso upright and braced."
+    ],
+    cues: [
+      "Think 'quick ground contact.'",
+      "Drive with your arms to match leg speed.",
+      "Keep chest tall."
+    ],
+    pitfalls: [
+      "Leaning far backward to fake knee height.",
+      "Heavy heel strikes.",
+      "Losing posture as fatigue rises."
+    ],
+    muscles: ["Hip Flexors", "Gastrocnemius", "Quadriceps", "Core"],
+    equipment: ["Floor"]
   },
   "Box Jumps": {
-    engagement: ["Glutes", "Quads", "Calves", "Core"],
-    setup: "Face a sturdy plyo box with feet shoulder-width apart.",
-    execution: [
-      { phase: "Jump", instruction: "Swing arms and land softly on top with full hip extension." },
-      { phase: "Exit", instruction: "Step down carefully." }
-    ]
+    setup: "Stand facing a sturdy plyo box with feet shoulder-width apart and arms relaxed.",
+    steps: [
+      "Dip slightly into a quarter-squat and swing your arms forward to jump onto the box.",
+      "Land softly with both feet flat and stand up to full hip extension.",
+      "Step down one foot at a time rather than jumping off."
+    ],
+    cues: [
+      "Aim for a quiet landing on top of the box.",
+      "Use a box height you can land with knees tracked.",
+      "Reset completely before the next jump."
+    ],
+    pitfalls: [
+      "Jumping down off the box and risking Achilles strain.",
+      "Landing with knees caving inward.",
+      "Staying crouched on top instead of standing tall."
+    ],
+    muscles: ["Gluteus Maximus", "Quadriceps", "Gastrocnemius", "Core"],
+    equipment: ["Plyo Box"]
   },
   "Broad Jumps": {
-    engagement: ["Glutes", "Hamstrings", "Quads", "Core"],
     setup: "Stand with feet hip-width apart in a balanced athletic stance.",
-    execution: [
-      { phase: "Launch", instruction: "Hinge, swing arms forward, and stick the landing softly." }
-    ]
+    steps: [
+      "Hinge and dip slightly while swinging your arms back, then drive forward and up.",
+      "Extend your hips fully in flight and pull your knees up to land.",
+      "Absorb the landing softly with bent knees and hips back."
+    ],
+    cues: [
+      "Stick the landing before stepping forward to reset.",
+      "Keep chest up on takeoff.",
+      "Drive through both feet evenly."
+    ],
+    pitfalls: [
+      "Landing stiff-legged.",
+      "Falling backward on touchdown.",
+      "Uneven takeoff."
+    ],
+    muscles: ["Gluteus Maximus", "Hamstrings", "Quadriceps", "Core"],
+    equipment: ["Floor"]
   },
   "Superman Holds": {
-    engagement: ["Spinal Erectors", "Glutes", "Rear Delts"],
-    setup: "Lie prone with arms extended overhead and legs straight.",
-    execution: [
-      { phase: "Hold", instruction: "Lift chest, arms, and thighs off the floor without neck strain." }
-    ]
+    setup: "Lie face down with arms extended overhead, legs straight, and neck neutral.",
+    steps: [
+      "Lift your chest, arms, and thighs a few inches off the floor using your back and glutes.",
+      "Hold the lift while breathing steadily.",
+      "Lower smoothly back to the floor."
+    ],
+    cues: [
+      "Reach long through your fingertips and toes.",
+      "Squeeze glutes to protect the lower back.",
+      "Keep eyes looking down."
+    ],
+    pitfalls: [
+      "Cranking the neck up to stare forward.",
+      "Jerking violently.",
+      "Holding breath."
+    ],
+    muscles: ["Erector Spinae", "Gluteus Maximus", "Posterior Deltoids"],
+    equipment: ["Floor or Mat"]
   },
   "Reverse Hyperextensions": {
-    engagement: ["Glutes", "Hamstrings", "Lower Back"],
-    setup: "Lie face down with hips at the edge of a bench or machine.",
-    execution: [
-      { phase: "Lift", instruction: "Raise straight legs to hip height using glutes and lower smoothly." }
-    ]
+    setup: "Lie face down across a bench or reverse hyper machine with your hips near the edge and hands gripping the sides.",
+    steps: [
+      "Brace your core and raise your straight legs up to hip height using your glutes.",
+      "Pause briefly at the top without over-arching.",
+      "Lower your legs smoothly back down under control."
+    ],
+    cues: [
+      "Keep your torso anchored to the bench.",
+      "Squeeze glutes at the top.",
+      "Avoid swinging."
+    ],
+    pitfalls: [
+      "Kicking legs up with momentum.",
+      "Arching excessively through the lumbar spine.",
+      "Dropping abruptly."
+    ],
+    muscles: ["Gluteus Maximus", "Hamstrings", "Erector Spinae"],
+    equipment: ["Bench or Reverse Hyper Machine"]
   },
 
   "Walking Lunges": {
-    engagement: ["Quads", "Glutes", "Hamstrings", "Core"],
-    setup: "Stand tall with hands on hips or at sides.",
-    execution: [
-      { phase: "Step", instruction: "Step forward into a lunge, lower gently, and drive through to step forward with the opposite leg." }
-    ]
+    setup: "Stand tall with feet hip-width apart, core braced, and hands on hips or at your sides.",
+    steps: [
+      "Step forward into a lunge and lower gently until your back knee nears the floor.",
+      "Drive through your front heel to step straight into the next lunge.",
+      "Keep your torso tall and hips squared."
+    ],
+    cues: [
+      "Take long enough strides to keep your front knee safe.",
+      "Track knees in line with toes.",
+      "Maintain steady breathing."
+    ],
+    pitfalls: [
+      "Stepping on a tightrope and losing balance.",
+      "Banging the back knee on the floor.",
+      "Leaning forward into the front knee."
+    ],
+    muscles: ["Quadriceps", "Gluteus Maximus", "Hamstrings", "Core"],
+    equipment: ["Floor"]
   },
   "Sissy Squats": {
-    engagement: ["Quads", "Rectus Femoris", "Core"],
-    setup: "Hold a light support for balance with heels slightly elevated.",
-    execution: [
-      { phase: "Lean", instruction: "Keep hips extended as knees travel forward and torso leans back smoothly." }
-    ]
+    setup: "Stand holding a light support (rack, pole, or counter) with feet hip-width apart and heels slightly elevated.",
+    steps: [
+      "Keep your hips extended forward as your knees travel forward and your torso leans back smoothly.",
+      "Pause briefly at a comfortable quad stretch.",
+      "Drive through your quads and toes to return upright."
+    ],
+    cues: [
+      "Maintain a straight line from knees through hips to shoulders.",
+      "Use minimal hand support for balance.",
+      "Start with shallow depth."
+    ],
+    pitfalls: [
+      "Sitting the hips back into a regular squat.",
+      "Forcing deep knee flexion with cold tendons.",
+      "Pulling hard with the arms."
+    ],
+    muscles: ["Quadriceps", "Rectus Femoris", "Core"],
+    equipment: ["Support Pole or Rack"]
   },
   "Seated Straddle Leg Lifts": {
-    engagement: ["Hip Flexors", "Adductors", "Lower Abs"],
-    setup: "Sit upright with legs spread wide in a straddle and hands supporting in front.",
-    execution: [
-      { phase: "Lift", instruction: "Lift one or both legs off the floor and lower under control." }
-    ]
+    setup: "Sit upright with your legs spread wide in a straddle and hands supporting lightly in front of your hips.",
+    steps: [
+      "Lift one leg—or both legs together—off the floor using your hip flexors and adductors.",
+      "Hold the lift briefly with straight knees.",
+      "Lower smoothly back to the floor."
+    ],
+    cues: [
+      "Sit on your sit bones and stay tall.",
+      "Keep toes pointed or gently active.",
+      "Control the lowering phase."
+    ],
+    pitfalls: [
+      "Leaning far back and turning it into a crunch.",
+      "Bending the knees.",
+      "Jerking the legs up."
+    ],
+    muscles: ["Hip Flexors", "Adductors", "Rectus Abdominis"],
+    equipment: ["Floor or Mat"]
   },
   "RKC Plank": {
-    engagement: ["Rectus Abdominis", "Glutes", "Quads", "Lats"],
-    setup: "Set up in a forearm plank with elbows packed.",
-    execution: [
-      { phase: "Tension", instruction: "Pull elbows toward toes while squeezing glutes and quads maximally for short intervals." }
-    ]
+    setup: "Set up in a forearm plank with elbows under shoulders, forearms parallel, and toes tucked.",
+    steps: [
+      "Pull your elbows toward your toes while simultaneously squeezing your glutes and quads as hard as possible.",
+      "Hold maximum full-body tension for short intervals (typically 10 to 20 seconds).",
+      "Relax and reset."
+    ],
+    cues: [
+      "Think 'maximal tension, short sets.'",
+      "Keep ribs tucked.",
+      "Take short, sharp breaths."
+    ],
+    pitfalls: [
+      "Holding a loose plank for 60+ seconds instead of bracing hard.",
+      "Letting hips sag or pike.",
+      "Holding breath until lightheaded."
+    ],
+    muscles: ["Rectus Abdominis", "Gluteus Maximus", "Quadriceps", "Latissimus Dorsi"],
+    equipment: ["Floor or Mat"]
   }
 };
 
