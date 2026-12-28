@@ -2,8 +2,7 @@ export const EXERCISE_GUIDES = {
   // ==========================================
   // PUSHING FAMILY
   // ==========================================
- {
-    name: "Incline Push-Ups",
+ "Incline Push-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Bench, Sturdy Box, or Wall"],
     musclesTargeted: ["Chest (Lower Pectorals)", "Anterior Deltoids", "Triceps", "Core"],
@@ -25,8 +24,7 @@ export const EXERCISE_GUIDES = {
       "Letting the lower back arch or hips pike upward mid-rep."
     ]
   },
-  {
-    name: "Strict Standard Push-Ups",
+  "Strict Standard Push-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Floor or Mat"],
     musclesTargeted: ["Chest (Pectorals)", "Triceps", "Anterior Deltoids", "Core"],
@@ -48,8 +46,7 @@ export const EXERCISE_GUIDES = {
       "Letting the shoulders shrug up toward the ears during the descent."
     ]
   },
-  {
-    name: "Diamond Push-Ups",
+  "Diamond Push-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Floor or Mat"],
     musclesTargeted: ["Triceps", "Inner Chest", "Anterior Deltoids", "Core"],
@@ -72,8 +69,7 @@ export const EXERCISE_GUIDES = {
     ],
     tendonJointNote: "If touching your thumbs causes wrist or inner-elbow pinching, widen your hands slightly to 2–4 inches apart while keeping the same triceps-focused elbow path."
   },
-  {
-    name: "Decline Push-Ups",
+  "Decline Push-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Bench, Box, or Step", "Floor or Mat"],
     musclesTargeted: ["Upper Chest (Clavicular Pectorals)", "Anterior Deltoids", "Triceps", "Core"],
@@ -95,8 +91,7 @@ export const EXERCISE_GUIDES = {
       "Shrugging the shoulders upward toward the neck at the bottom of the rep."
     ]
   },
-  {
-    name: "Pseudo Planche Push-Ups",
+  "Pseudo Planche Push-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Floor or Mat", "Parallettes (Optional)"],
     musclesTargeted: ["Anterior Deltoids", "Chest (Pectorals)", "Biceps Tendons", "Scapular Protractors"],
