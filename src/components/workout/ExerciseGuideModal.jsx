@@ -124,14 +124,14 @@ function formatSetupText(value) {
 
 function formatTendonNote(guide, exercise) {
   const raw =
-    guide.tendonNote ??
-    exercise.tendonNote ??
-    guide.jointNote ??
-    exercise.jointNote;
+    guide?.tendonNote ??
+    guide?.tendonJointNote ??
+    exercise?.tendonNote ??
+    exercise?.tendonJointNote;
 
   if (!raw) return '';
   if (typeof raw === 'string') return raw.trim();
-  if (Array.isArray(raw)) return toStringList(raw).join(' ');
+  if (Array.isArray(raw)) return toStringList(raw).join(' ').trim();
   if (typeof raw === 'object') {
     return (raw.note || raw.text || raw.description || raw.summary || '').toString().trim();
   }
@@ -199,7 +199,15 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
     guide.pitfalls?.length ? guide.pitfalls : exercise.pitfalls
   );
 
-  const tendonNote = formatTendonNote(guide, exercise);
+  const rawTendonNote =
+    guide?.tendonNote ??
+    guide?.tendonJointNote ??
+    exercise?.tendonNote ??
+    exercise?.tendonJointNote;
+  const tendonNote =
+    typeof rawTendonNote === 'string'
+      ? rawTendonNote.trim()
+      : formatTendonNote(guide, exercise);
 
   const fallbackSummary =
     !setupText && executionSteps.length === 0 && cues.length === 0 && pitfalls.length === 0
@@ -398,7 +406,7 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
         )}
 
         {/* Tendon / Joint Note (Conditional) */}
-        {tendonNote && (
+        {Boolean(tendonNote) && (
           <div className="mb-6 p-3.5 bg-amber-950/25 border border-amber-500/30 rounded-xl">
             <h3 className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
               Tendon / Joint Note
