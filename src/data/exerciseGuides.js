@@ -2,106 +2,124 @@ export const EXERCISE_GUIDES = {
   // ==========================================
   // PUSHING FAMILY
   // ==========================================
-  "Incline Push-Ups": {
-    setup: "Place both hands slightly wider than shoulder-width on a sturdy bench, bar, or counter, and walk your feet back into a straight plank with glutes and abs braced.",
-    steps: [
-      "Bend your elbows back at roughly a 45-degree angle to lower your chest toward the ledge.",
-      "Press through your palms and slightly round your upper back at the top to finish lockout.",
-      "Lower back down smoothly in one controlled line without letting your hips sag."
+ {
+    name: "Incline Push-Ups",
+    movementType: "Dynamic Reps",
+    equipment: ["Bench, Sturdy Box, or Wall"],
+    musclesTargeted: ["Chest (Lower Pectorals)", "Anterior Deltoids", "Triceps", "Core"],
+    setup: "Place your hands slightly wider than shoulder-width on the edge of a sturdy elevated surface, fingers pointing forward or slightly out. Walk your feet back until your body forms a straight diagonal line from head to heels. Squeeze your glutes, brace your abs, and actively push your shoulders away from the surface.",
+    execution: [
+      "Bend your elbows to lower your chest straight toward the edge of the bench, keeping your elbows tucked at roughly a 45-degree angle from your torso.",
+      "Descend until your lower chest lightly touches or comes within an inch of the surface while your body remains completely rigid.",
+      "Pause briefly at the bottom without relaxing your core or letting your hips sag toward the floor.",
+      "Drive forcefully through your palms to extend your elbows and return to the top position, finishing with a subtle push of your shoulder blades apart."
     ],
     cues: [
-      "Keep your ribs tucked down toward your belt.",
-      "Move your chest and hips as a single rigid board.",
-      "Spread your fingers to grip the ledge."
+      "Keep your neck neutral by looking just ahead of your hands.",
+      "Screw your palms slightly outward into the surface to engage your lats.",
+      "Move your shoulders and hips together as one solid plank."
     ],
     pitfalls: [
-      "Flaring elbows straight out to 90 degrees and straining the shoulders.",
-      "Dropping the hips or letting the lower back arch.",
-      "Cutting reps short without locking out the elbows."
-    ],
-    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Serratus Anterior"],
-    equipment: ["Elevated Bench or Bar"]
+      "Flaring elbows out to 90 degrees, which places excess strain on the front of the shoulders.",
+      "Dropping the head toward the bench before the chest arrives.",
+      "Letting the lower back arch or hips pike upward mid-rep."
+    ]
   },
-  "Strict Standard Push-Ups": {
-    setup: "Start in a high plank on the floor with hands directly under your shoulders, fingers spread, legs straight, and glutes squeezed.",
-    steps: [
-      "Lower your chest straight down until it hovers an inch or two above the floor.",
-      "Pause briefly with shoulders packed and body rigid.",
-      "Drive through your whole palm to press back to full elbow lockout."
+  {
+    name: "Strict Standard Push-Ups",
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: ["Chest (Pectorals)", "Triceps", "Anterior Deltoids", "Core"],
+    setup: "Start in a high plank with hands planted directly under your shoulders and feet together or hip-width apart. Tuck your pelvis slightly under to flatten your lower back, squeeze your glutes and quads hard, and press the floor away to spread your shoulder blades.",
+    execution: [
+      "Initiate the descent by bending your elbows backward and slightly out at roughly a 45-degree angle relative to your ribcage.",
+      "Shift your weight slightly forward as you lower so your nose and chest move past your fingertips rather than dropping straight between your wrists.",
+      "Lower until your chest lightly taps the floor while keeping your hips and thighs elevated off the ground.",
+      "Press evenly through your palms to straighten your arms completely, ending with a slight rounding (protraction) of the upper back at the top."
     ],
     cues: [
-      "Screw your hands slightly outward into the floor for tension.",
-      "Keep the back of your neck long and eyes looking slightly ahead.",
-      "Squeeze your quads and glutes before every rep."
+      "Keep your elbows tracking over your wrists throughout the entire rep.",
+      "Maintain a rigid, straight line from the back of your head to your heels.",
+      "Finish every rep at full elbow lockout before starting the next."
     ],
     pitfalls: [
-      "Worming up by lifting the chest before the hips.",
-      "Letting the belly sag toward the floor.",
-      "Bouncing off the chest at the bottom."
-    ],
-    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Core"],
-    equipment: ["Floor"]
+      "Cutting the range of motion short by stopping halfway down or failing to lock out at the top.",
+      "Snaking the rep by lifting the chest before the hips.",
+      "Letting the shoulders shrug up toward the ears during the descent."
+    ]
   },
-  "Diamond Push-Ups": {
-    setup: "Get into a plank with your hands close together beneath your chest so your thumbs and index fingers form a diamond or triangle.",
-    steps: [
-      "Lower your sternum toward your hands while keeping your elbows tucked tightly along your ribs.",
-      "Hold the bottom position for a beat without losing shoulder tension.",
-      "Extend your triceps forcefully to return to a locked-out plank."
+  {
+    name: "Diamond Push-Ups",
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: ["Triceps", "Inner Chest", "Anterior Deltoids", "Core"],
+    setup: "Set up in a high plank with your hands brought together directly beneath your chest so your thumbs and index fingers touch to form a diamond or triangle shape. Set your feet hip-width apart for lateral stability, brace your abs, and lock your glutes tight.",
+    execution: [
+      "Lower your chest straight down toward the gap between your hands while letting your elbows bend outward slightly—do not force them completely glued to your ribs.",
+      "Continue descending until your sternum lightly touches the backs of your thumbs or hands.",
+      "Hold tension in your triceps and core at the bottom without letting your lower back collapse.",
+      "Drive hard through the inner edges of your palms and fingers to extend your arms fully back to the top."
     ],
     cues: [
-      "Keep your elbows grazing your ribcage on the way down.",
-      "Brace your core extra hard to prevent hip sway.",
-      "Finish with full elbow extension."
+      "Keep the diamond shape centered under your sternum, not under your face.",
+      "Press through the base of your thumbs and index fingers to maximize triceps leverage.",
+      "Keep your torso completely flat from shoulders to ankles."
     ],
     pitfalls: [
-      "Letting elbows flare wide and turning it into a sloppy chest press.",
-      "Shrugging the shoulders up toward the ears.",
-      "Wider feet-to-hand distance causing wrist discomfort."
+      "Placing hands too far forward near the chin, which turns the rep into an awkward shoulder grind.",
+      "Flaring the elbows high toward the ears instead of letting them track naturally down and back.",
+      "Sagging the hips down to reduce the load on the triceps."
     ],
-    muscles: ["Triceps Brachii", "Inner Pectorals", "Anterior Deltoids"],
-    equipment: ["Floor"]
+    tendonJointNote: "If touching your thumbs causes wrist or inner-elbow pinching, widen your hands slightly to 2–4 inches apart while keeping the same triceps-focused elbow path."
   },
-  "Decline Push-Ups": {
-    setup: "Place the tops of your feet or toes on a bench, plyo box, or low step, and plant your hands on the floor slightly wider than shoulder-width.",
-    steps: [
-      "Lower your upper chest smoothly toward the floor with elbows angled about 45 degrees back.",
-      "Hold the bottom hover without letting your shoulders roll forward.",
-      "Press back to full lockout while keeping your torso aligned with your legs."
+  {
+    name: "Decline Push-Ups",
+    movementType: "Dynamic Reps",
+    equipment: ["Bench, Box, or Step", "Floor or Mat"],
+    musclesTargeted: ["Upper Chest (Clavicular Pectorals)", "Anterior Deltoids", "Triceps", "Core"],
+    setup: "Place your toes or insteps securely on an elevated surface behind you and walk your hands out on the floor slightly wider than shoulder-width. Position your hands directly under your shoulders, squeeze your glutes, and brace your core to eliminate any sag in the lower back.",
+    execution: [
+      "Bend your elbows at roughly a 45-degree angle to your torso as you lower your upper chest and forehead toward the floor.",
+      "Track slightly forward at the bottom so your chest lands just in front of your hands.",
+      "Lower until your chest nearly touches or lightly grazes the floor without dropping your chin.",
+      "Drive forcefully through your palms to return to the top, maintaining full core tension and a straight body line."
     ],
     cues: [
-      "Keep your chin slightly tucked so your neck stays neutral.",
-      "Push the floor away evenly through both hands.",
-      "Maintain a straight line from ankles to shoulders."
+      "Tuck your ribs down toward your pelvis to prevent your lower back from arching under gravity.",
+      "Keep your gaze fixed on the floor a few inches ahead of your fingertips.",
+      "Push all the way through at the top until your shoulder blades spread apart."
     ],
     pitfalls: [
-      "Pikeing the hips too high and turning the movement into a pike push-up.",
-      "Sagging the lower back under the elevated load.",
-      "Rushing the descent and losing shoulder control."
-    ],
-    muscles: ["Upper Pectorals", "Anterior Deltoids", "Triceps Brachii", "Core"],
-    equipment: ["Box or Bench", "Floor"]
+      "Letting the hips drop below the shoulder-to-heel line, which stresses the lumbar spine.",
+      "Using an elevation so high that the movement turns into a vertical pike push-up before you intend it to.",
+      "Shrugging the shoulders upward toward the neck at the bottom of the rep."
+    ]
   },
-  "Pseudo Planche Push-Ups": {
-    setup: "Assume a push-up stance with your hands turned out 30 to 45 degrees and positioned lower near your ribs or waist.",
-    steps: [
-      "Shift your shoulders forward past your wrists and push your upper back into protraction.",
-      "Lower your body while keeping that forward lean and elbows tucked.",
-      "Press back up to lockout without letting your shoulders drift backward behind your wrists."
+  {
+    name: "Pseudo Planche Push-Ups",
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat", "Parallettes (Optional)"],
+    musclesTargeted: ["Anterior Deltoids", "Chest (Pectorals)", "Biceps Tendons", "Scapular Protractors"],
+    setup: "Start in a high plank with your hands turned out roughly 45 degrees (or sideways) so your wrists can comfortably handle a forward lean. Push your shoulders fully apart into a rounded upper-back position (protraction), tuck your pelvis under into a hollow body, and lean forward until your shoulders sit well past your wrists.",
+    execution: [
+      "Maintain the exact forward lean as you bend your elbows tightly alongside your ribs, lowering your hips and chest straight down together.",
+      "Descend until your lower chest or stomach approaches the height of your wrists, keeping your forearms angled backward.",
+      "Pause briefly at the bottom without letting your shoulders drift backward over your wrists.",
+      "Drive straight up through the palms while keeping the forward lean locked in, finishing at full elbow lockout with maximal upper-back rounding."
     ],
     cues: [
-      "Think 'shoulders stay over fingers' throughout the entire rep.",
-      "Posteriorly tilt your pelvis to protect your lower back.",
-      "Grip the floor hard with your fingertips."
+      "Keep your shoulders pushed forward over your fingertips during the entire upward drive.",
+      "Glue your elbows close to your sides to keep the load concentrated on the front delts.",
+      "Maintain a slight posterior pelvic tuck (tailbone tucked) from start to finish."
     ],
     pitfalls: [
-      "Rocking backward into a normal push-up on the way up.",
-      "Collapsing the shoulder blades together at the bottom.",
-      "Overloading the wrists without prior warm-up."
+      "Drifting the hips and shoulders backward during the push to make the rep easier like a standard push-up.",
+      "Allowing the lower back to arch and the stomach to sag toward the floor.",
+      "Flaring elbows outward away from the ribs, which takes tension off the anterior delts."
     ],
-    muscles: ["Anterior Deltoids", "Upper Pectorals", "Serratus Anterior", "Core"],
-    equipment: ["Floor or Parallettes"]
-  },
+    tendonJointNote: "This movement places high straight-arm and bent-arm load on the wrists and distal biceps tendons; warm up your wrists thoroughly and start with a modest forward lean before progressing deeper."
+  }
+];
 
   "Incline One-Arm Push-Ups": {
     setup: "Place one hand on an elevated bench, bar, or counter and spread your feet wider than shoulder-width for lateral stability.",
