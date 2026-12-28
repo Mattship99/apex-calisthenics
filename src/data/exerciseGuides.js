@@ -113,9 +113,7 @@ export const EXERCISE_GUIDES = {
       "Flaring elbows outward away from the ribs, which takes tension off the anterior delts."
     ],
     tendonJointNote: "This movement places high straight-arm and bent-arm load on the wrists and distal biceps tendons; warm up your wrists thoroughly and start with a modest forward lean before progressing deeper."
-  }
-];
-
+  },
   "Incline One-Arm Push-Ups": {
     setup: "Place one hand on an elevated bench, bar, or counter and spread your feet wider than shoulder-width for lateral stability.",
     steps: [
