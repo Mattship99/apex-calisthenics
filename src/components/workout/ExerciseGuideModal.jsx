@@ -92,7 +92,7 @@ function toExecutionSteps(value) {
         return { title: `Step ${index + 1}`, description: trimmed };
       }
       if (step && typeof step === 'object') {
-        const title = (step.phase || step.title || step.name || `Step ${index + 1}`)
+        const title = (step.phase || step.title || step.name || '')
           .toString()
           .trim();
         const description = (
@@ -122,30 +122,20 @@ function formatSetupText(value) {
   return '';
 }
 
-function formatTendonFlags(guide, exercise) {
+function formatTendonNote(guide, exercise) {
   const raw =
-    guide.tendonIntensity ??
-    guide.tendonFlags ??
-    guide.tendonLoad ??
-    guide.jointStress ??
-    exercise.tendonIntensity ??
-    exercise.tendonFlags ??
-    exercise.tendonLoad ??
-    exercise.jointStress;
+    guide.tendonNote ??
+    exercise.tendonNote ??
+    guide.jointNote ??
+    exercise.jointNote;
 
-  if (!raw) return [];
-  if (typeof raw === 'string') {
-    return raw.trim() ? [raw.trim()] : [];
-  }
-  if (Array.isArray(raw)) {
-    return toStringList(raw);
-  }
+  if (!raw) return '';
+  if (typeof raw === 'string') return raw.trim();
+  if (Array.isArray(raw)) return toStringList(raw).join(' ');
   if (typeof raw === 'object') {
-    return Object.entries(raw)
-      .filter(([, level]) => Boolean(level))
-      .map(([area, level]) => `${area}: ${level}`);
+    return (raw.note || raw.text || raw.description || raw.summary || '').toString().trim();
   }
-  return [];
+  return '';
 }
 
 export default function ExerciseGuideModal({ exercise, onClose }) {
@@ -173,16 +163,17 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
   const name = (exercise.name || guide.name || 'Exercise Guide').toString().trim();
   const target = (exercise.target || guide.target || 'Standard').toString().trim();
   const isIsometric = Boolean(exercise.isIsometric ?? guide.isIsometric);
-  const defaultRest = exercise.defaultRest ?? guide.defaultRest ?? 90;
-  const focus = (exercise.focus || guide.focus || '').toString().trim();
 
   const equipmentList = toStringList(
     guide.equipment ?? exercise.equipment ?? guide.gear ?? exercise.gear
   );
-  const tendonFlags = formatTendonFlags(guide, exercise);
 
-  const primaryMuscles = toMuscleLabels(
-    guide.engagement ?? guide.primaryMuscles ?? exercise.primaryMuscles ?? exercise.muscles
+  const musclesTargeted = toMuscleLabels(
+    guide.muscles ??
+      exercise.primaryMuscles ??
+      guide.engagement ??
+      guide.primaryMuscles ??
+      exercise.muscles
   );
 
   const setupText =
@@ -191,9 +182,15 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
     formatSetupText(guide.summary) ||
     formatSetupText(exercise.summary);
 
-  const executionSteps = toExecutionSteps(
-    guide.execution?.length ? guide.execution : exercise.execution
-  );
+  const rawSteps =
+    guide.steps?.length
+      ? guide.steps
+      : guide.execution?.length
+        ? guide.execution
+        : exercise.steps?.length
+          ? exercise.steps
+          : exercise.execution;
+  const executionSteps = toExecutionSteps(rawSteps);
 
   const cues = toStringList(
     guide.cues?.length ? guide.cues : exercise.cues
@@ -201,6 +198,8 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
   const pitfalls = toStringList(
     guide.pitfalls?.length ? guide.pitfalls : exercise.pitfalls
   );
+
+  const tendonNote = formatTendonNote(guide, exercise);
 
   const fallbackSummary =
     !setupText && executionSteps.length === 0 && cues.length === 0 && pitfalls.length === 0
@@ -243,8 +242,8 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
           </h2>
         </div>
 
-        {/* Quick Stats Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 p-4 bg-zinc-800/40 rounded-xl border border-zinc-800">
+        {/* Top Meta Bar: Target & Type */}
+        <div className="grid grid-cols-2 gap-3 mb-6 p-4 bg-zinc-800/40 rounded-xl border border-zinc-800">
           <div>
             <span className="block text-xs font-medium text-zinc-400 uppercase">Target</span>
             <span className="text-sm font-bold text-amber-400">{target}</span>
@@ -255,78 +254,52 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
               {isIsometric ? 'Isometric Hold' : 'Dynamic Reps'}
             </span>
           </div>
-          <div>
-            <span className="block text-xs font-medium text-zinc-400 uppercase">Default Rest</span>
-            <span className="text-sm font-semibold text-zinc-200">{defaultRest}s</span>
+        </div>
+
+        {/* Equipment + Muscles Targeted Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div className="p-3.5 bg-zinc-800/30 rounded-xl border border-zinc-800/80">
+            <span className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+              Equipment
+            </span>
+            {equipmentList.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {equipmentList.map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 text-xs font-medium bg-zinc-800 text-zinc-200 rounded-lg border border-zinc-700/60"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <span className="text-xs text-zinc-500">Bodyweight</span>
+            )}
+          </div>
+
+          <div className="p-3.5 bg-zinc-800/30 rounded-xl border border-zinc-800/80">
+            <span className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+              Muscles Targeted
+            </span>
+            {musclesTargeted.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {musclesTargeted.map((muscle, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 text-xs font-medium bg-zinc-800 text-zinc-200 rounded-lg border border-zinc-700/60"
+                  >
+                    {muscle}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <span className="text-xs text-zinc-500">{target}</span>
+            )}
           </div>
         </div>
 
-        {/* Equipment & Tendon Intensity Flags */}
-        {(equipmentList.length > 0 || tendonFlags.length > 0) && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            {equipmentList.length > 0 && (
-              <div className="p-3.5 bg-zinc-800/30 rounded-xl border border-zinc-800/80">
-                <span className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                  Equipment
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {equipmentList.map((item, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 text-xs font-medium bg-zinc-800 text-zinc-200 rounded-lg border border-zinc-700/60"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {tendonFlags.length > 0 && (
-              <div className="p-3.5 bg-amber-950/20 rounded-xl border border-amber-800/40">
-                <span className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">
-                  Tendon Intensity
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {tendonFlags.map((flag, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 text-xs font-medium bg-amber-500/10 text-amber-200 rounded-lg border border-amber-500/25"
-                    >
-                      {flag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Primary Muscles / Engagement / Focus Area */}
-        {(primaryMuscles.length > 0 || focus) && (
-          <div className="mb-6">
-            <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-              Primary Engagement
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {primaryMuscles.map((label, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1 text-xs font-medium bg-zinc-800 text-zinc-300 rounded-lg border border-zinc-700/50"
-                >
-                  {label}
-                </span>
-              ))}
-              {focus && (
-                <span className="px-3 py-1 text-xs font-medium bg-amber-950/40 text-amber-300 rounded-lg border border-amber-800/40">
-                  {focus}
-                </span>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Setup & Positioning */}
+        {/* 1. Setup & Positioning */}
         {setupText && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-2">
@@ -338,7 +311,7 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
           </div>
         )}
 
-        {/* Step-by-Step Execution */}
+        {/* 2. Step-by-Step Execution */}
         {executionSteps.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-2">
@@ -354,8 +327,14 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
                     {index + 1}
                   </span>
                   <span>
-                    <strong className="text-white">{step.title}:</strong>{' '}
-                    {step.description}
+                    {step.title ? (
+                      <>
+                        <strong className="text-white">{step.title}:</strong>{' '}
+                        {step.description}
+                      </>
+                    ) : (
+                      step.description
+                    )}
                   </span>
                 </li>
               ))}
@@ -375,7 +354,7 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
           </div>
         )}
 
-        {/* Form Cues & Common Pitfalls Grid */}
+        {/* Key Form Cues & Common Pitfalls */}
         {(cues.length > 0 || pitfalls.length > 0) && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             {cues.length > 0 && (
@@ -415,6 +394,18 @@ export default function ExerciseGuideModal({ exercise, onClose }) {
                 </ul>
               </div>
             )}
+          </div>
+        )}
+
+        {/* Tendon / Joint Note (Conditional) */}
+        {tendonNote && (
+          <div className="mb-6 p-3.5 bg-amber-950/25 border border-amber-500/30 rounded-xl">
+            <h3 className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
+              Tendon / Joint Note
+            </h3>
+            <p className="text-sm text-amber-100/90 leading-relaxed">
+              {tendonNote}
+            </p>
           </div>
         )}
 
