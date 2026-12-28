@@ -229,86 +229,99 @@ export const EXERCISE_GUIDES = {
   ],
   tendonJointNote: "Maximum unilateral pressing places intense load on the working wrist, elbow joint, and anterior shoulder; warm up thoroughly and cease reps if sharp joint pinching occurs."
 },
-  "Planche Leans": {
-    setup: "Start in a hollow-body plank with hands turned slightly outward, fingers spread, and shoulders protracted.",
-    steps: [
-      "Shift your shoulders forward past your wrists while keeping your elbows locked straight.",
-      "Hold the forward lean with glutes and abs squeezed tight.",
-      "Return smoothly to a neutral plank at the end of the hold."
-    ],
-    cues: [
-      "Lock your elbows like steel rods.",
-      "Push the floor down and slightly forward.",
-      "Keep ribs tucked with zero lower-back sag."
-    ],
-    pitfalls: [
-      "Bending the elbows to fake a deeper lean.",
-      "Allowing the hips to drop.",
-      "Holding breath instead of taking shallow braces."
-    ],
-    muscles: ["Anterior Deltoids", "Serratus Anterior", "Core", "Wrist Flexors"],
-    equipment: ["Floor or Parallettes"]
-  },
-  "Frog Stand": {
-    setup: "Squat down with hands shoulder-width apart, fingers spread wide, and elbows slightly bent.",
-    steps: [
-      "Tuck your inner knees onto the backs of your upper arms or elbows.",
-      "Look a few inches ahead on the floor and lean your weight forward.",
-      "Lift both feet off the floor and balance using finger and palm pressure."
-    ],
-    cues: [
-      "Press through your fingertips to stop tipping onto your face.",
-      "Keep your chin slightly up, not tucked to your chest.",
-      "Squeeze your feet together once airborne."
-    ],
-    pitfalls: [
-      "Looking straight down between the hands and losing balance.",
-      "Letting knees slide off the elbows.",
-      "Jumping off the ground instead of shifting smoothly."
-    ],
-    muscles: ["Anterior Deltoids", "Triceps Brachii", "Core", "Wrist Flexors"],
-    equipment: ["Floor"]
-  },
+ "Planche Leans": {
+  movementType: "Isometric Hold",
+  equipment: ["Floor or Mat", "Parallettes (Optional)"],
+  musclesTargeted: ["Anterior Deltoids", "Scapular Protractors", "Biceps Tendons", "Core"],
+  setup: "Start in a high plank with your hands planted shoulder-width apart and fingers turned outward roughly 45 degrees (or sideways) for wrist comfort. Lock your elbows completely straight, press your shoulders away from the floor to round your upper back (protraction), and tuck your tailbone under with your glutes and quads squeezed tight.",
+  execution: [
+    "Push forward through your toes to shift your entire body forward as one rigid unit while keeping your arms completely straight.",
+    "Lean until your shoulders sit noticeably past your wrists, stopping at the deepest forward angle where you can hold full elbow lockout and upper-back rounding.",
+    "Hold this leaned position actively—keep pushing the floor away, keep your pits facing forward, and maintain a flat-to-slightly-tucked lower back without letting your hips sag or pike.",
+    "To exit safely, gently rock your weight backward over your wrists until your shoulders stack over your hands, then lower your knees to the floor."
+  ],
+  cues: [
+    "Lock your elbows completely straight and rotate your elbow creases forward.",
+    "Push your shoulder blades apart toward the ceiling to maintain a strong hollow upper back.",
+    "Keep your glutes squeezed and pelvis tucked so your stomach does not drop toward the ground."
+  ],
+  pitfalls: [
+    "Bending the elbows even slightly, which shifts load off the straight-arm biceps tendons and anterior delts.",
+    "Letting the chest sink between the shoulder blades (retraction) instead of actively pushing away.",
+    "Arching the lower back or hiking the hips upward to fake a deeper forward lean."
+  ],
+  tendonJointNote: "Places high straight-arm load on the wrists and distal biceps tendons; warm up your wrists and elbows thoroughly before leaning past your fingertips."
+},
+ "Frog Stand": {
+  movementType: "Isometric Hold",
+  equipment: ["Floor or Mat"],
+  musclesTargeted: ["Anterior Deltoids", "Triceps", "Wrists & Forearms", "Core"],
+  setup: "Start in a deep squat with your feet close together and knees flared wide. Plant your hands on the floor shoulder-width apart in front of you with fingers spread wide and slightly angled out, bending your elbows slightly to create a flat shelf on the backs of your upper arms.",
+  execution: [
+    "Place the insides of your knees securely against the backs of your triceps (just above the elbows) and look slightly forward on the floor ahead of your fingertips.",
+    "Slowly lean your shoulders forward over your wrists until your weight shifts fully into your palms and elbows.",
+    "Gently lift one foot, then the other, off the ground, bringing your heels close to your glutes to find your balance point.",
+    "Hold the balance by pressing firmly into the floor with your fingertips to prevent tipping forward and through the heel of your palm if you rock back.",
+    "To exit safely, slowly tip your weight back toward your heels and set both feet softly back on the floor."
+  ],
+  cues: [
+    "Grip the floor hard with your fingertips—they act as your brakes against falling forward.",
+    "Keep your gaze anchored 12 to 18 inches ahead of your hands instead of looking straight down at your feet.",
+    "Actively push the floor away with your shoulders to keep your upper back rounded and stable."
+  ],
+  pitfalls: [
+    "Keeping the weight too far back over the heels, making it impossible for the feet to lift off.",
+    "Letting the elbows flare wide away from the torso, which collapses the shelf supporting the knees.",
+    "Looking back at the feet, which drops the head and pulls the hips out of alignment."
+  ],
+  tendonJointNote: "Places concentrated wrist extension load on the hands; turn your fingers slightly outward and warm up your wrists thoroughly before balancing."
+},
   "Tuck Planche Hold": {
-    setup: "Support yourself on parallettes or floor hands with locked elbows, protracted shoulders, and feet off the ground.",
-    steps: [
-      "Pull your knees tightly to your chest and lift your hips to shoulder height.",
-      "Lean your shoulders forward enough to balance your center of gravity over your hands.",
-      "Hold the tucked horizontal shape with straight elbows."
-    ],
-    cues: [
-      "Keep hips high—do not let them sink below the shoulders.",
-      "Round the upper back actively.",
-      "Breathe in short, controlled sips."
-    ],
-    pitfalls: [
-      "Bending the elbows to keep the hips up.",
-      "Sitting back over the wrists so feet drop.",
-      "Arching the lower back."
-    ],
-    muscles: ["Anterior Deltoids", "Pectorals", "Serratus Anterior", "Core"],
-    equipment: ["Parallettes or Floor"]
-  },
+  movementType: "Isometric Hold",
+  equipment: ["Floor or Mat", "Parallettes"],
+  musclesTargeted: ["Anterior Deltoids", "Scapular Protractors", "Biceps Tendons", "Core"],
+  setup: "Set your hands shoulder-width apart on the floor (fingers turned out roughly 45 degrees) or grip parallettes firmly. Start in a deep crouch with your knees pulled tightly toward your chest, lock your elbows completely straight, and push your shoulders down (depression) and apart (protraction).",
+  execution: [
+    "Lean your shoulders well forward past your wrists while keeping your elbows locked completely straight and your knees tucked tight to your chest.",
+    "Shift forward until your feet naturally float off the floor and your hips sit roughly level with your shoulders.",
+    "Hold the position with active straight-arm pushing—keep your knees tightly compressed against your torso, your upper back rounded, and your shoulders pushed down away from your ears.",
+    "To exit safely, lean your shoulders gently backward over your wrists and lower your feet smoothly to the floor."
+  ],
+  cues: [
+    "Lock your elbows completely straight with your elbow creases turned forward.",
+    "Continuously push the floor or parallettes away so your shoulder blades stay spread apart.",
+    "Keep your knees hugged tight to your chest to keep the lever short and hips level with your shoulders."
+  ],
+  pitfalls: [
+    "Letting the elbows bend to compensate for insufficient shoulder strength.",
+    "Dropping the hips well below shoulder height, which turns the hold into a dangling tuck support.",
+    "Shrugging the shoulders up toward the ears instead of actively pushing down and away."
+  ],
+  tendonJointNote: "High straight-arm load on the wrists, distal biceps tendons, and anterior deltoids; stop the hold immediately if sharp pinching occurs in the elbows or wrists."
+},
   "Tuck Planche Push-Ups": {
-    setup: "Enter a solid tuck planche hold on parallettes or the floor with straight arms and elevated hips.",
-    steps: [
-      "Bend your elbows back and slightly inward while keeping your knees tucked high.",
-      "Pause briefly at the bottom without resting your knees on the ground.",
-      "Press back up to a locked-out tuck planche."
-    ],
-    cues: [
-      "Keep forearms close to vertical.",
-      "Maintain forward shoulder lean on the press.",
-      "Finish with full elbow extension."
-    ],
-    pitfalls: [
-      "Dropping the knees to the floor mid-rep.",
-      "Flaring elbows out wide.",
-      "Losing hip height during the descent."
-    ],
-    muscles: ["Anterior Deltoids", "Upper Pectorals", "Triceps Brachii", "Core"],
-    equipment: ["Parallettes or Floor"]
-  },
+  movementType: "Dynamic Reps",
+  equipment: ["Parallettes", "Floor or Mat"],
+  musclesTargeted: ["Anterior Deltoids", "Chest (Pectorals)", "Triceps", "Core"],
+  setup: "Enter a solid Tuck Planche Hold on parallettes or the floor (fingers turned out roughly 45 degrees) with arms locked completely straight, shoulders leaned well past your wrists, knees tucked tightly to your chest, and hips stacked roughly level with your shoulders.",
+  execution: [
+    "Maintain your forward lean and tight knee tuck as you bend your elbows straight back tightly along your ribs.",
+    "Lower your chest and hips together under control until your elbows reach roughly 90 degrees or your shoulders dip near hand level—do not let your feet drop.",
+    "Pause briefly at the bottom while keeping your hips high and knees tucked tightly against your torso.",
+    "Drive powerfully through your palms to press back up along the same forward-leaned path, finishing at full elbow lockout with maximal upper-back rounding (protraction)."
+  ],
+  cues: [
+    "Keep your shoulders pushed forward over your fingertips during both the lowering and pressing phases.",
+    "Keep your knees tightly glued to your chest throughout the entire repetition.",
+    "Move your shoulders and hips vertically together without letting your hips drift upward or downward."
+  ],
+  pitfalls: [
+    "Rocking the shoulders backward as you press up, turning the rep into a vertical dip or squat.",
+    "Letting the feet drop down toward the floor at the bottom of the rep.",
+    "Flaring the elbows wide instead of tracking them straight back alongside the ribcage."
+  ],
+  tendonJointNote: "Combines dynamic pressing with high straight-arm and bent-arm planche loading on the wrists, elbows, and front shoulders; use parallettes if floor wrists feel pinched and warm up thoroughly."
+},
   "Advanced Tuck Planche Hold": {
     setup: "Support on parallettes or the floor with locked elbows and protracted shoulder blades.",
     steps: [
@@ -330,46 +343,29 @@ export const EXERCISE_GUIDES = {
     equipment: ["Parallettes or Floor"]
   },
 
-  "Advanced Tuck Planche Push-Ups": {
-    setup: "Hold an advanced tuck planche with straight arms, flat back, and depressed, protracted shoulders.",
-    steps: [
-      "Lower your chest toward hand height while maintaining hip elevation and forward lean.",
-      "Keep elbows tucked close to your sides at the bottom.",
-      "Press smoothly back to full straight-arm lockout."
-    ],
-    cues: [
-      "Control the negative so momentum does not swing you.",
-      "Keep your head neutral.",
-      "Lock out every rep."
-    ],
-    pitfalls: [
-      "Piking the hips up on the descent.",
-      "Allowing elbows to flare.",
-      "Falling out of the lean at lockout."
-    ],
-    muscles: ["Anterior Deltoids", "Upper Pectorals", "Triceps Brachii", "Core"],
-    equipment: ["Parallettes or Floor"]
-  },
-  "Straddle Planche Hold": {
-    setup: "Press or kick up into a horizontal body line on parallettes or the floor with legs spread wide.",
-    steps: [
-      "Push your shoulders far forward over your wrists with elbows locked.",
-      "Point your toes and align your hips with your shoulders.",
-      "Lower down smoothly at the end of the hold."
-    ],
-    cues: [
-      "Squeeze your glutes and inner thighs to keep legs level.",
-      "Keep upper back protracted.",
-      "Maintain steady breathing."
-    ],
-    pitfalls: [
-      "Dropping the legs below horizontal.",
-      "Unlocking elbows under fatigue.",
-      "Over-arching the lumbar spine."
-    ],
-    muscles: ["Anterior Deltoids", "Pectorals", "Core", "Adductors"],
-    equipment: ["Parallettes or Floor"]
-  },
+  "Advanced Tuck Planche Hold": {
+  movementType: "Isometric Hold",
+  equipment: ["Parallettes", "Floor or Mat"],
+  musclesTargeted: ["Anterior Deltoids", "Scapular Protractors", "Biceps Tendons", "Lower Back & Core"],
+  setup: "Place your hands shoulder-width apart on parallettes or on the floor with fingers turned outward roughly 45 degrees. Lock your elbows completely straight, push your shoulders down and apart into full protraction, and pull your knees toward your chest.",
+  execution: [
+    "Lean forward past your wrists until your feet lift off the floor into a tuck planche, then carefully extend your hips backward so your thighs angle straight down (roughly 90 degrees to your torso) instead of being crushed against your chest.",
+    "Flatten your lower back out parallel to the floor while keeping your hips level with your shoulders and your shoulders pushed well forward over your hands.",
+    "Hold this extended line with maximum straight-arm pushing, keeping your elbow creases turned forward and your shoulder blades actively spread apart.",
+    "To exit safely, pull your knees back tightly toward your chest, rock your shoulders gently back over your wrists, and lower your feet softly to the ground."
+  ],
+  cues: [
+    "Push your knees away from your chest until your thighs hang nearly perpendicular to your torso.",
+    "Keep your back flat and horizontal while maintaining rounded protraction through the upper back.",
+    "Maintain rigid elbow lockout and lean far enough forward that your shoulders counterbalance your extended hips."
+  ],
+  pitfalls: [
+    "Keeping the knees tucked tight against the chest with a rounded lower back instead of opening the hip angle.",
+    "Allowing the hips to sag below shoulder height or bending the elbows under the increased leverage.",
+    "Failing to lean further forward as the knees move back, causing the feet to drop immediately."
+  ],
+  tendonJointNote: "Substantial straight-arm stress on the distal biceps tendons, anterior deltoids, and wrists; maintain strict elbow lockout and exit safely before form breaks down."
+},
   "Straddle Planche Push-Ups": {
     setup: "Establish a straddle planche hold with locked elbows, spread legs, and rigid core tension.",
     steps: [
