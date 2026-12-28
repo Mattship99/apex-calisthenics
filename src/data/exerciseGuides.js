@@ -115,106 +115,120 @@ export const EXERCISE_GUIDES = {
     tendonJointNote: "This movement places high straight-arm and bent-arm load on the wrists and distal biceps tendons; warm up your wrists thoroughly and start with a modest forward lean before progressing deeper."
   },
   "Incline One-Arm Push-Ups": {
-    setup: "Place one hand on an elevated bench, bar, or counter and spread your feet wider than shoulder-width for lateral stability.",
-    steps: [
-      "Tuck your non-working hand behind your back and lower your chest toward the support at a 45-degree elbow angle.",
-      "Pause briefly at the bottom while keeping your hips square to the bench.",
-      "Drive through your palm and triceps to return to full lockout."
-    ],
-    cues: [
-      "Wider feet equal easier balance; narrow feet increase core demand.",
-      "Keep your working shoulder packed down.",
-      "Resist rotating your torso."
-    ],
-    pitfalls: [
-      "Twisting the hips open to cheat the press.",
-      "Flaring the working elbow out to the side.",
-      "Using too low a surface before building control."
-    ],
-    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Obliques"],
-    equipment: ["Elevated Bench or Bar"]
-  },
+  movementType: "Dynamic Reps",
+  equipment: ["Bench, Sturdy Box, or Elevated Bar"],
+  musclesTargeted: ["Chest (Pectorals)", "Anterior Deltoids", "Triceps", "Core (Anti-Rotation)"],
+  setup: "Place your working palm directly beneath your shoulder on the edge of a sturdy elevated surface, fingers pointing forward or slightly outward. Set your feet wider than shoulder-width for rotational stability, tuck your non-working arm behind your lower back, and brace your abs and glutes hard to keep your hips square.",
+  execution: [
+    "Bend your working elbow to lower your chest straight toward your hand, keeping the elbow tucked at roughly a 45-degree angle to your ribcage.",
+    "Descend under control until your chest lightly touches or comes within an inch of the surface while resisting any twisting in your torso.",
+    "Pause briefly at the bottom with your shoulders and hips still facing parallel to the surface.",
+    "Drive forcefully through your working palm to extend your arm to full lockout, keeping your free hip from dropping toward the floor."
+  ],
+  cues: [
+    "Screw your working palm slightly outward into the surface to engage your lat and stabilize the shoulder.",
+    "Keep your chest and hips facing straight forward like headlights on a car.",
+    "Press your feet firmly into the ground to anchor your lower body against rotation."
+  ],
+  pitfalls: [
+    "Twisting the torso open toward the non-working side to shift load off the chest and shoulder.",
+    "Flaring the working elbow out to 90 degrees, which places excess strain on the shoulder joint.",
+    "Letting the hips sag or drop on the unsupported side mid-rep."
+  ],
+  tendonJointNote: "Single-arm pressing places concentrated load on the working wrist and front shoulder; ensure your wrists are warmed up and keep the elbow tucked rather than flared."
+},
   "Archer Push-Ups": {
-    setup: "Set your hands significantly wider than shoulder-width on the floor in a strong plank with feet slightly wider than hip-width.",
-    steps: [
-      "Shift your weight toward one hand, bending that elbow while keeping the opposite arm straight.",
-      "Lower until your chest nears the working hand with minimal hip twist.",
-      "Press back to center and repeat on the opposite side."
-    ],
-    cues: [
-      "Slide the straight arm's fingers lightly along the floor as a guide.",
-      "Keep your chest facing the floor, not the wall.",
-      "Control the shift on both sides."
-    ],
-    pitfalls: [
-      "Bending both elbows equally instead of loading one side.",
-      "Dropping the hips into a side-plank twist.",
-      "Jerking back to center."
-    ],
-    muscles: ["Pectorals", "Triceps Brachii", "Serratus Anterior", "Core"],
-    equipment: ["Floor"]
-  },
-  "Band-Assisted One-Arm Push-Up": {
-    setup: "Anchor a resistance band high or across a rig and loop it around your torso or hips in a wide-stance one-arm plank.",
-    steps: [
-      "Keep your free hand behind your back and let the band lightly support your hips as you lower.",
-      "Pause with control at the bottom while keeping shoulders square.",
-      "Press up through your working arm to full lockout."
-    ],
-    cues: [
-      "Use the lightest band that still lets you keep hips level.",
-      "Brace your obliques against anti-rotation.",
-      "Lock the elbow firmly at the top."
-    ],
-    pitfalls: [
-      "Relying on the band to rebound you out of the bottom.",
-      "Allowing the band to pull your hips up into a pike.",
-      "Letting the working shoulder roll forward."
-    ],
-    muscles: ["Pectorals", "Triceps Brachii", "Obliques", "Core"],
-    equipment: ["Resistance Band", "Floor"]
-  },
+  movementType: "Dynamic Reps",
+  equipment: ["Floor or Mat"],
+  musclesTargeted: ["Chest (Pectorals)", "Anterior Deltoids", "Triceps", "Core"],
+  setup: "Start in a wide high plank with your hands set noticeably wider than shoulder-width and fingers turned outward roughly 45 degrees. Set your feet hip- to shoulder-width apart, squeeze your glutes, and brace your core to flatten your lower back.",
+  execution: [
+    "Shift your body weight laterally toward your working arm by bending that elbow at roughly a 45-degree angle while keeping the opposite arm completely straight.",
+    "Lower your chest straight toward your working hand until it comes within an inch of the floor, letting your straight assisting arm glide out to the side with only your palm or fingertips planted.",
+    "Pause briefly at the bottom with maximum tension in the working chest and shoulder.",
+    "Drive hard through your working palm to push your torso back up and across to the centered starting plank, then repeat on the opposite side."
+  ],
+  cues: [
+    "Keep the assisting arm locked out straight—do not bend it to help press up.",
+    "Point your fingers outward on both hands so your wrists align comfortably as you shift sideways.",
+    "Move your shoulders and hips together laterally so your torso stays flat."
+  ],
+  pitfalls: [
+    "Bending the assisting elbow, which turns the rep into a wide standard push-up.",
+    "Twisting the hips or lifting the glutes high to shorten the lowering distance.",
+    "Dropping the head toward the working hand instead of bringing the chest down."
+  ],
+  tendonJointNote: "Turning the fingers outward protects the wrists and inner elbows during the wide lateral shift."
+},
+"Band-Assisted One-Arm Push-Up": {
+  movementType: "Dynamic Reps",
+  equipment: ["Floor or Mat", "Loop Resistance Band", "Overhead Anchor or Pull-Up Bar"],
+  musclesTargeted: ["Chest (Pectorals)", "Anterior Deltoids", "Triceps", "Core (Anti-Rotation)"],
+  setup: "Anchor a loop resistance band overhead and loop the bottom end securely around your waist or upper torso so it supports you vertically from above. Set up in a wide-footed high plank with your working hand directly under your shoulder, tuck your non-working hand behind your lower back, and brace your core and glutes tight.",
+  execution: [
+    "Lower your chest toward the floor by bending your working elbow at roughly a 45-degree angle, keeping your torso completely square to the ground.",
+    "Descend under control until your chest lightly touches or hovers an inch above the floor, maintaining full tension in your working arm.",
+    "Hold briefly at the bottom without letting the band yank your hips upward or relaxing your abs.",
+    "Press firmly through your working palm to drive straight back up to full elbow lockout while resisting any side-to-side twist."
+  ],
+  cues: [
+    "Keep the band positioned evenly around your torso so it pulls straight up rather than twisting you sideways.",
+    "Press both feet hard into the floor to lock your hips in place.",
+    "Control the lowering phase all the way down instead of letting gravity drop you into the band."
+  ],
+  pitfalls: [
+    "Letting the chest rotate open away from the floor during the upward drive.",
+    "Relying on bounce from the band at the bottom instead of pausing and pressing cleanly.",
+    "Setting the feet too close together, causing the pelvis to swing sideways."
+  ],
+  tendonJointNote: "High unilateral load stresses the working wrist, elbow, and front shoulder; keep the working elbow tucked around 45 degrees and avoid locking out aggressively."
+},
   "One-Arm Push-Up Negatives": {
-    setup: "Start at the top of a one-arm push-up with feet wide, core braced, and your non-working hand behind your back.",
-    steps: [
-      "Lower your chest toward the floor over 4 to 5 seconds while keeping hips square.",
-      "Touch your chest lightly to the floor without collapsing.",
-      "Use both hands or drop to your knees to return to the top."
-    ],
-    cues: [
-      "Count out loud to keep the descent even.",
-      "Keep your elbow tucked near 45 degrees.",
-      "Stop the rep if your hips violently twist."
-    ],
-    pitfalls: [
-      "Dropping the final 2 inches uncontrollably.",
-      "Trying to press back up with one arm before ready.",
-      "Twisting the torso to favor the working pec."
-    ],
-    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Obliques"],
-    equipment: ["Floor"]
-  },
-  "Freestanding One-Arm Push-Up": {
-    setup: "Place your working hand slightly inside shoulder-width, spread your feet wide for balance, and tuck your other hand behind your back.",
-    steps: [
-      "Lower under strict control while keeping shoulders and hips parallel to the floor.",
-      "Lightly kiss your chest or chin to the floor without losing tension.",
-      "Drive through your palm to full elbow lockout."
-    ],
-    cues: [
-      "Engage glutes and quads to stop hip rotation.",
-      "Keep your gaze slightly forward on the floor.",
-      "Maintain steady breathing."
-    ],
-    pitfalls: [
-      "Excessive hip rotation or side-bouncing.",
-      "Incomplete lockout at the top.",
-      "Over-widening the hand position and losing leverage."
-    ],
-    muscles: ["Pectorals", "Anterior Deltoids", "Triceps Brachii", "Deep Core"],
-    equipment: ["Floor"]
-  },
-
+  movementType: "Dynamic Reps",
+  equipment: ["Floor or Mat"],
+  musclesTargeted: ["Chest (Pectorals)", "Anterior Deltoids", "Triceps", "Core (Anti-Rotation)"],
+  setup: "Start in a high plank with feet set wide (outside shoulder-width) for a solid base. Place your working hand slightly inward toward the midline under your chest/shoulder, tuck your free hand behind your lower back, squeeze your glutes hard, and brace your core.",
+  execution: [
+    "Begin a slow, controlled descent by bending your working elbow tightly at roughly a 30- to 45-degree angle from your ribs.",
+    "Fight gravity the entire way down while keeping your shoulders and hips square and parallel to the floor.",
+    "Lower smoothly until your chest makes gentle contact with the floor—do not collapse the final few inches.",
+    "Place your non-working hand back on the floor and use both arms to press cleanly back to the top plank before starting the next negative."
+  ],
+  cues: [
+    "Grip the floor hard with your fingertips to stabilize the shoulder and wrist.",
+    "Keep the free hip actively pressed down toward the floor to prevent twisting.",
+    "Maintain rigid tension through your quads and glutes until your chest touches down."
+  ],
+  pitfalls: [
+    "Dropping rapidly through the bottom half of the rep where shoulder stability is most demanding.",
+    "Rotating the torso sideways as soon as fatigue sets in.",
+    "Allowing the lower back to arch and hips to sag before the chest reaches the ground."
+  ],
+  tendonJointNote: "Slow eccentric unilateral loading places significant stress on the wrist, elbow, and anterior shoulder tendons; stop the set as soon as you can no longer control the final inches to the floor."
+},
+"Freestanding One-Arm Push-Up": {
+  movementType: "Dynamic Reps",
+  equipment: ["Floor or Mat"],
+  musclesTargeted: ["Chest (Pectorals)", "Anterior Deltoids", "Triceps", "Core (Anti-Rotation)"],
+  setup: "Start in a high plank with your feet spread wider than shoulder-width to create a wide tripod base with your working hand. Plant your working palm slightly toward the center line of your sternum with fingers spread wide, place your free hand behind your lower back, and lock your glutes, quads, and abs at maximum tension.",
+  execution: [
+    "Initiate the descent by bending your working elbow at roughly a 30- to 45-degree angle while keeping your shoulder packed down away from your ear.",
+    "Lower your chest smoothly toward the floor, resisting the urge to rotate your free shoulder or hip upward.",
+    "Touch your chest lightly to the floor (or hover an inch above) while keeping full body tension without resting on the ground.",
+    "Drive powerfully through the working palm and push your feet into the floor to press straight back up to full elbow lockout, keeping your torso square."
+  ],
+  cues: [
+    "Actively drive the hip on your free side down toward the floor throughout the entire rep.",
+    "Grip the ground firmly with your fingers and screw your palm slightly outward to engage your lat.",
+    "Hold a rock-solid straight line from head to heels—do not let the hips rise first."
+  ],
+  pitfalls: [
+    "Twisting the torso sideways to recruit momentum and reduce true chest/shoulder load.",
+    "Dropping the free shoulder lower than the working shoulder or letting the hips sag.",
+    "Cutting depth short by stopping halfway down or failing to lock the elbow completely at the top."
+  ],
+  tendonJointNote: "Maximum unilateral pressing places intense load on the working wrist, elbow joint, and anterior shoulder; warm up thoroughly and cease reps if sharp joint pinching occurs."
+},
   "Planche Leans": {
     setup: "Start in a hollow-body plank with hands turned slightly outward, fingers spread, and shoulders protracted.",
     steps: [
