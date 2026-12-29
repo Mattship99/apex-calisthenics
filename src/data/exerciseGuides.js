@@ -657,8 +657,6 @@ export const EXERCISE_GUIDES = {
       "Shrugging the shoulders up toward the ears as you pass the top of the rep."
     ]
   },
-
-  const exerciseGuides = {
   "Archer Pull-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Pull-Up Bar"],
