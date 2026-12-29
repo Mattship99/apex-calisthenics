@@ -822,104 +822,166 @@ export const EXERCISE_GUIDES = {
       "Maximum unilateral pulling demand on the biceps tendon, medial/lateral elbow, wrist, and shoulder—warm up thoroughly and avoid max-effort attempts on fatigued or sore joints."
   },
   "Feet-Elevated Inverted Rows": {
-    setup: "Place your heels or toes on a bench or box and grip a low bar or rings with hands under your shoulders.",
-    steps: [
-      "Pull your chest to the bar while keeping your body straight from ankles to head.",
-      "Pause and squeeze your shoulder blades together at the top.",
-      "Lower to full arm extension."
+    movementType: "Dynamic Reps",
+    equipment: ["Low Bar, Smith Machine, or Rings", "Box or Bench"],
+    musclesTargeted: [
+      "Upper Back & Rhomboids",
+      "Lats",
+      "Rear Deltoids",
+      "Biceps"
     ],
-    cues: [
-      "Lock your knees and brace your glutes.",
-      "Pull elbows straight back along your torso.",
-      "Keep the bar level."
+    setup:
+      "Set a sturdy bar around hip height and place a box or bench behind you at roughly the same height. Grip the bar just outside shoulder width with an overhand grip, rest your heels on the elevated surface, and lock your body into a straight horizontal plank with elbows extended.",
+    execution: [
+      "1. Start hanging below the bar with straight elbows, shoulder blades slightly protracted, and your glutes and core braced.",
+      "2. Drive your elbows back and slightly outward (roughly 45 degrees from your torso) to pull your lower chest up toward the bar.",
+      "3. Squeeze your shoulder blades together firmly at the top when your chest touches or hovers just under the bar.",
+      "4. Lower yourself smoothly back to full elbow extension while keeping your hips in line with your shoulders and heels."
     ],
-    pitfalls: [
-      "Piking the hips upward to shorten the pull.",
-      "Letting the lower back sag.",
-      "Rushing the eccentric."
+    keyFormCues: [
+      "Keep a rigid straight line from heels through hips to shoulders.",
+      "Pull your lower chest to the bar rather than jutting your chin forward.",
+      "Pinch your shoulder blades together at peak contraction.",
+      "Lower under control so your shoulders do not snap open at the bottom."
     ],
-    muscles: ["Middle Trapezius", "Rhomboids", "Posterior Deltoids", "Core"],
-    equipment: ["Low Bar or Rings", "Bench or Box"]
+    commonPitfalls: [
+      "Letting the hips sag toward the floor mid-rep.",
+      "Shrugging the shoulders up toward the ears as fatigue builds.",
+      "Cutting the pull short before the elbows pass behind the torso.",
+      "Bouncing off the bottom instead of resetting cleanly."
+    ]
   },
+
   "Tuck Front Lever Hold": {
-    setup: "Hang from a pull-up bar, tuck your knees tightly to your chest, and rotate backward until your back is horizontal.",
-    steps: [
-      "Lock your elbows straight and depress your shoulders away from your ears.",
-      "Hold a flat horizontal back with hips level with your shoulders.",
-      "Lower smoothly back to a hang at the end of the set."
+    movementType: "Isometric Hold",
+    equipment: ["Pull-Up Bar or Gymnastics Rings"],
+    musclesTargeted: [
+      "Lats",
+      "Core & Abs",
+      "Upper Back",
+      "Rear Deltoids"
     ],
-    cues: [
-      "Push down on the bar to engage your lats.",
-      "Keep your knees tucked tight to shorten leverage.",
-      "Breathe in short, controlled braces."
+    setup:
+      "Grip the pull-up bar or rings slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Hang with straight arms, brace your abs, and pull your knees up toward your chest.",
+    execution: [
+      "1. Tuck your knees tightly to your chest and pull your hips backward while engaging your lats and lower abs.",
+      "2. Rotate your torso until your back is roughly parallel to the floor, shins tucked close to your chest, and elbows locked straight.",
+      "3. Hold the position motionless with your shoulders packed down away from your ears and your gaze aimed slightly toward your shins or the ceiling.",
+      "4. To exit safely, keep your elbows straight as you lower your hips and feet smoothly back down into a dead hang."
     ],
-    pitfalls: [
-      "Bending the elbows.",
-      "Allowing the hips to sink toward the floor.",
-      "Over-swinging into the hold."
+    keyFormCues: [
+      "Keep elbows 100% locked throughout the entire hold.",
+      "Push your lats down and tuck your pelvis slightly to keep the back flat.",
+      "Pull your knees tight toward your ribs to shorten the lever.",
+      "Exit under control rather than letting your hips drop abruptly."
     ],
-    muscles: ["Latissimus Dorsi", "Posterior Deltoids", "Core", "Serratus Anterior"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Allowing the hips to sag below shoulder height so the torso hangs diagonally.",
+      "Softening or bending the elbows to share the load with the biceps.",
+      "Letting the knees drift far away from the chest, increasing torque.",
+      "Shrugging the shoulders up into the neck."
+    ],
+    tendonJointNote:
+      "Straight-arm horizontal pulling places high tension on the biceps tendons, elbows, and shoulders—warm up with scapular pulls and stop at any sharp joint discomfort."
   },
+
   "Tuck Front Lever Rows": {
-    setup: "Establish a horizontal tuck front lever with straight arms and depressed shoulders.",
-    steps: [
-      "Row your torso up toward the bar while keeping your hips level.",
-      "Touch your upper chest or ribs if able without losing the tuck.",
-      "Extend your arms back to the horizontal tuck hold."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar or Gymnastics Rings"],
+    musclesTargeted: [
+      "Lats",
+      "Upper Back & Rhomboids",
+      "Core & Abs",
+      "Biceps"
     ],
-    cues: [
-      "Lead the row with your elbows.",
-      "Keep your shin/knee height steady.",
-      "Control the return to straight arms."
+    setup:
+      "Grip the bar or rings slightly wider than shoulder width with an overhand grip. Establish a tight tuck front lever with your back parallel to the floor, knees tucked close to your chest, and elbows locked straight.",
+    execution: [
+      "1. From the horizontal tuck front lever, initiate the pull by retracting your shoulder blades and driving your elbows down and back.",
+      "2. Pull your chest toward the bar while keeping your hips level and knees tucked tightly.",
+      "3. Pause briefly at the top with your chin or collarbone near bar height and your torso still horizontal.",
+      "4. Lower yourself smoothly back to full straight-arm lockout in the tuck front lever without letting your hips drop."
     ],
-    pitfalls: [
-      "Dropping the hips as you pull.",
-      "Turning the movement into a messy hang.",
-      "Half-extending the elbows."
+    keyFormCues: [
+      "Keep your hips and shoulders moving together as one horizontal unit.",
+      "Drive elbows back along your sides rather than flaring wide.",
+      "Maintain a tight knee tuck from start to finish.",
+      "Control the return to full straight-arm lockout before the next rep."
     ],
-    muscles: ["Latissimus Dorsi", "Middle Trapezius", "Biceps Brachii", "Core"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Dropping the hips into a vertical hang as soon as you start pulling.",
+      "Extending the knees out mid-rep to counter-balance the pull.",
+      "Cutting the eccentric short without locking out the elbows.",
+      "Swinging the legs to build momentum."
+    ],
+    tendonJointNote:
+      "Dynamic rows from a horizontal lever combine heavy lat and biceps-tendon stress—keep sets controlled and avoid grinding through elbow pain."
   },
+
   "Advanced Tuck Front Lever Hold": {
-    setup: "Enter a tuck front lever and extend your hips slightly so your thighs move away from your chest.",
-    steps: [
-      "Keep your back flat and parallel to the floor with elbows locked straight.",
-      "Brace your abs and glutes to hold the extended lever.",
-      "Lower under control when finished."
+    movementType: "Isometric Hold",
+    equipment: ["Pull-Up Bar or Gymnastics Rings"],
+    musclesTargeted: [
+      "Lats",
+      "Core & Abs",
+      "Upper Back",
+      "Thoracic Extensors"
     ],
-    cues: [
-      "Keep a clean 90-degree-plus hip angle.",
-      "Squeeze lats hard to stop hip drop.",
-      "Maintain steady breathing."
+    setup:
+      "Grip the bar or rings slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Enter from a dead hang or tuck front lever with straight elbows and a braced midsection.",
+    execution: [
+      "1. Extend your hips backward so your thighs angle away from your chest while keeping your knees bent near 90 degrees.",
+      "2. Flatten your back so your spine, hips, and thighs form a level horizontal plane parallel to the floor.",
+      "3. Hold steady with locked elbows, depressed shoulders, and ribs pulled down tightly.",
+      "4. To exit safely, tuck the knees back in or lower your hips smoothly to a dead hang with straight arms."
     ],
-    pitfalls: [
-      "Curling back into a tight ball.",
-      "Arching the lower back.",
-      "Unlocking the elbows."
+    keyFormCues: [
+      "Flatten the lower back instead of arching or rounding into a ball.",
+      "Keep your arms completely straight with active lat engagement.",
+      "Brace your obliques and abs so your hips do not sink.",
+      "Lower out of the hold gradually rather than dropping."
     ],
-    muscles: ["Latissimus Dorsi", "Core", "Posterior Deltoids", "Glutes"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Sagging at the hips and lumbar spine into a banana shape.",
+      "Bending the elbows slightly to reduce shoulder and tendon strain.",
+      "Piking the hips upward above the shoulders to cheat the angle.",
+      "Losing grip tension before exiting."
+    ],
+    tendonJointNote:
+      "Longer lever arm increases shear on the distal biceps tendons, elbows, and shoulders—cap holds cleanly before form breaks and warm up straight-arm pulls first."
   },
+
   "Single-Leg Front Lever Hold": {
-    setup: "Hang from the bar and lift into a front lever with one leg extended straight and the other tucked.",
-    steps: [
-      "Align the extended leg straight with your horizontal torso.",
-      "Hold the lever without twisting your hips or bending your elbows.",
-      "Lower safely and alternate which leg extends across sets."
+    movementType: "Isometric Hold",
+    equipment: ["Pull-Up Bar or Gymnastics Rings"],
+    musclesTargeted: [
+      "Lats",
+      "Core & Abs",
+      "Hip Flexors & Glutes",
+      "Upper Back"
     ],
-    cues: [
-      "Point the toes of the extended leg.",
-      "Keep both shoulders level.",
-      "Brace obliques against rotation."
+    setup:
+      "Grip the bar or rings slightly wider than shoulder width with an overhand grip. Move into a horizontal tuck or advanced tuck front lever with locked elbows and a braced core.",
+    execution: [
+      "1. Straighten one leg fully behind you in line with your hips while keeping the opposite knee tucked tightly toward your chest.",
+      "2. Square your hips and shoulders to the ceiling so neither side twists or drops.",
+      "3. Hold the horizontal line with locked elbows, depressed shoulders, and pointed toes on the extended leg.",
+      "4. To exit safely, pull the extended leg back to a tuck and lower smoothly to a dead hang with straight arms."
     ],
-    pitfalls: [
-      "Letting the extended leg drop below horizontal.",
-      "Twisting the pelvis.",
-      "Bending the supporting elbows."
+    keyFormCues: [
+      "Lock the extended knee and squeeze that glute to hold the lever flat.",
+      "Keep the tucked leg tight to offset the extended leg.",
+      "Maintain straight elbows and level hips with zero rotation.",
+      "Exit via a controlled tuck before releasing."
     ],
-    muscles: ["Latissimus Dorsi", "Obliques", "Core", "Hip Flexors"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Twisting the hips sideways as one leg extends.",
+      "Dropping the extended leg below horizontal.",
+      "Allowing the elbows to unlock under the added torque.",
+      "Arching the lower back to compensate for weak core bracing."
+    ],
+    tendonJointNote:
+      "Asymmetric lever loading places high rotational and straight-arm stress on the biceps tendons, elbows, and shoulders—alternate legs evenly and stop at any sharp joint pain."
   },
 
   "Ice Cream Makers": {
