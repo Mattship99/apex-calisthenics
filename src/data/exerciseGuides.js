@@ -366,65 +366,136 @@ export const EXERCISE_GUIDES = {
   ],
   tendonJointNote: "Substantial straight-arm stress on the distal biceps tendons, anterior deltoids, and wrists; maintain strict elbow lockout and exit safely before form breaks down."
 },
+  "Advanced Tuck Planche Push-Ups": {
+    movementType: "Dynamic Reps",
+    equipment: ["Parallettes or Floor"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Upper Chest",
+      "Triceps",
+      "Core & Scapular Stabilizers"
+    ],
+    setup:
+      "Grip the parallettes with wrists neutral, or plant your hands flat on the floor with fingers turned slightly outward. Lock your elbows completely, push your shoulders down and forward to round your upper back (protraction and depression), and lean your shoulders ahead of your wrists. Lift into an advanced tuck planche with your back flat, hips level with your shoulders, knees pulled to roughly 90 degrees beneath your hips, and thighs angled slightly behind vertical.",
+    execution: [
+      "1. From the locked-out advanced tuck planche, shift your shoulders slightly further forward as you begin bending your elbows back alongside your ribcage.",
+      "2. Lower your chest and hips together as one flat unit until your shoulders drop close to hand height and your elbows reach roughly 90 degrees.",
+      "3. Pause briefly at the bottom while keeping your back flat, knees tucked, and body hovering parallel to the floor.",
+      "4. Press powerfully through the palms to straighten your elbows, driving your body back up along the same angled path without letting your hips shoot up first.",
+      "5. Finish at the top with fully locked elbows, actively protracted shoulder blades, and hips aligned with your shoulders."
+    ],
+    keyFormCues: [
+      "Keep your lower back flat rather than rounded like a tight ball.",
+      "Guide your elbows backward close to your ribs instead of flaring them wide.",
+      "Maintain forward shoulder lean throughout the entire descent and press.",
+      "Move your chest and hips at the exact same speed so the torso stays horizontal."
+    ],
+    commonPitfalls: [
+      "Shifting the shoulders backward at the bottom to make the press easier, turning it into a bent-arm tuck jump.",
+      "Dropping the hips below shoulder height during the ascent so the torso tilts upright.",
+      "Flaring the elbows out to the sides, which reduces leverage and overloads the shoulder joints.",
+      "Skipping the full elbow lockout and upper-back protraction at the top of each rep."
+    ],
+    tendonJointNote:
+      "High stress on the wrists, inner elbows (biceps tendons), and front shoulders—warm up wrists and straight-arm scapular presses thoroughly before starting, and stop immediately if you feel sharp joint pain."
+  },
   "Straddle Planche Push-Ups": {
-    setup: "Establish a straddle planche hold with locked elbows, spread legs, and rigid core tension.",
-    steps: [
-      "Lower your torso horizontally by bending your elbows with control.",
-      "Hold the bottom briefly without letting your legs drop.",
-      "Drive back up to full straight-arm lockout."
+    movementType: "Dynamic Reps",
+    equipment: ["Parallettes or Floor"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Upper Chest",
+      "Triceps",
+      "Glutes & Core"
     ],
-    cues: [
-      "Keep your shoulders forward throughout the press.",
-      "Point toes and stay tight.",
-      "Avoid jerky tempo."
+    setup:
+      "Grip the parallettes shoulder-width apart or plant your hands on the floor with fingers turned outward slightly. Lock your elbows, protract and depress your shoulder blades, and establish a solid straddle planche with legs spread wide, knees locked, toes pointed, and hips level with your shoulders.",
+    execution: [
+      "1. From the horizontal straddle planche, shift your shoulders slightly further forward as you begin bending your elbows back alongside your torso.",
+      "2. Lower your entire body as a rigid horizontal plank until your chest approaches hand level and your elbows sit near 90 degrees.",
+      "3. Maintain a wide, locked-knee straddle with active glutes at the bottom without letting your toes graze the floor.",
+      "4. Press evenly through your palms to extend your elbows, driving your shoulders slightly back over the wrists only enough to stay balanced while staying well ahead of vertical.",
+      "5. Lock your elbows out completely at the top and re-establish active scapular protraction with your hips level with your shoulders."
     ],
-    pitfalls: [
-      "Sagging the hips or legs during the descent.",
-      "Flaring elbows out.",
-      "Stopping shy of lockout."
+    keyFormCues: [
+      "Keep your legs spread wide and glutes squeezed hard to prevent hip sag.",
+      "Lower and lift your shoulders and hips at the exact same rate.",
+      "Keep your elbows tucked close to your ribcage as you bend them.",
+      "Maintain strong forward lean so your torso stays parallel to the floor throughout."
     ],
-    muscles: ["Anterior Deltoids", "Pectorals", "Triceps Brachii", "Core"],
-    equipment: ["Parallettes or Floor"]
+    commonPitfalls: [
+      "Closing the straddle inward as fatigue sets in, which lengthens the lever abruptly and causes form collapse.",
+      "Piking the hips up during the press to cheat the leverage.",
+      "Dropping the legs downward at the bottom so the body forms a diagonal line instead of staying horizontal.",
+      "Failing to lock the elbows fully and push the upper back tall at the top of the rep."
+    ],
+    tendonJointNote:
+      "Substantial combined shear and compression on the wrists, elbows, and anterior shoulders—warm up thoroughly with straight-arm leans and scapular push-ups, and limit volume if your wrists or inner elbows feel tender."
   },
   "Full Planche Hold": {
-    setup: "Support your entire body horizontally off the ground on parallettes or floor with legs together and elbows locked.",
-    steps: [
-      "Maintain strong forward shoulder lean with a posterior pelvic tilt.",
-      "Hold ankles, knees, hips, and shoulders in one straight horizontal line.",
-      "Lower down smoothly without collapsing."
+    movementType: "Isometric Hold",
+    equipment: ["Parallettes or Floor"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Biceps Tendons & Forearms",
+      "Upper Chest",
+      "Glutes & Core"
     ],
-    cues: [
-      "Squeeze glutes, quads, and abs as one unit.",
-      "Keep elbows locked with zero bend.",
-      "Stay active through the fingertips."
+    setup:
+      "Set your hands shoulder-width apart on parallettes or the floor with fingers angled slightly outward (around 30 to 45 degrees). Lock your elbows completely, rotate your elbow pits forward, and push down hard to protract and depress your shoulder blades. Position your legs together behind you with quads tight and toes pointed.",
+    execution: [
+      "1. Lean your shoulders far forward over and past your wrists until your center of mass balances directly above your hands.",
+      "2. Engage your glutes, abs, and lower back to lift your straight, joined legs off the floor until your entire body forms one horizontal line from head to toes.",
+      "3. Hold this straight-line position with locked elbows, pressed-down shoulders, ankles pressed together, and pelvis slightly tucked.",
+      "4. To exit safely, keep your elbows straight as you lower your feet gently to the floor before shifting your shoulders back."
     ],
-    pitfalls: [
-      "Piking at the hips.",
-      "Arching the lower back.",
-      "Dropping out of protraction."
+    keyFormCues: [
+      "Press the floor away nonstop to keep your shoulder blades spread wide and upper back subtly rounded.",
+      "Squeeze your glutes, inner thighs, and quads as one solid cylinder from chest to toes.",
+      "Keep your elbow pits turned forward and arms 100% straight.",
+      "Fix your gaze just ahead of your hands to keep your spine neutral."
     ],
-    muscles: ["Anterior Deltoids", "Pectorals", "Core", "Glutes"],
-    equipment: ["Parallettes or Floor"]
+    commonPitfalls: [
+      "Arching the lower back (banana back) while letting the hips drop below shoulder height.",
+      "Piking at the hips so the legs angle upward rather than lying flat.",
+      "Allowing the knees to soften or feet to separate during the hold.",
+      "Slightly bending the elbows to shift stress off the biceps tendons and shoulders."
+    ],
+    tendonJointNote:
+      "Peak straight-arm stress on the distal biceps tendons, wrists, elbows, and front shoulders—approach with fully warmed-up joints and cease holds immediately at any sign of sharp tendon discomfort."
   },
-  "Full Planche Push-Up": {
-    setup: "Begin in a locked-out full planche hold with legs closed and rigid straight-body alignment.",
-    steps: [
-      "Lower as a single rigid lever until your shoulders reach hand height.",
-      "Keep your body line straight without hip piking or back arching.",
-      "Press back up to full straight-arm lockout."
+ "Full Planche Push-Up": {
+    movementType: "Dynamic Reps",
+    equipment: ["Parallettes or Floor"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Upper Chest",
+      "Triceps",
+      "Glutes & Core"
     ],
-    cues: [
-      "Move the whole body as one lever.",
-      "Keep elbows tracking cleanly.",
-      "Hold lockout briefly at the top."
+    setup:
+      "Grip parallettes shoulder-width apart or plant your hands on the floor with fingers angled slightly outward. Lock your elbows, protract and depress your shoulder blades, and hold a tight full planche with your legs together, knees locked, toes pointed, and body completely horizontal.",
+    execution: [
+      "1. From the locked-out full planche, initiate the descent by shifting your shoulders slightly forward and bending your elbows backward close to your ribs.",
+      "2. Lower your entire body as a single rigid, straight line until your chest hovers close to hand height and your elbows reach roughly 90 degrees.",
+      "3. Hold the bottom position briefly with tight glutes, joined legs, and torso parallel to the floor.",
+      "4. Drive forcefully through your palms to extend your elbows, pressing your rigid body straight back up while maintaining forward shoulder lean.",
+      "5. Finish at the top with fully locked elbows, protracted shoulder blades, and your head, hips, and heels aligned horizontally."
     ],
-    pitfalls: [
-      "Bending at the waist to shorten range.",
-      "Losing forward lean at the bottom.",
-      "Half-repping the lockout."
+    keyFormCues: [
+      "Squeeze your thighs, glutes, and abs together so your legs never lag behind your torso.",
+      "Keep your elbows tucked alongside your ribs throughout the descent and drive.",
+      "Maintain continuous forward lean past your wrists at every point in the rep.",
+      "Control the lowering phase smoothly so you do not collapse into the bottom."
     ],
-    muscles: ["Anterior Deltoids", "Pectorals", "Triceps Brachii", "Core"],
-    equipment: ["Parallettes or Floor"]
+    commonPitfalls: [
+      "Letting the hips pike upward when pressing out of the bottom.",
+      "Allowing the legs to sag or arch downward, breaking the straight horizontal line.",
+      "Flaring the elbows outward, which puts heavy torsional stress on the shoulder joint.",
+      "Cutting the top short without achieving full elbow lockout and scapular protraction."
+    ],
+    tendonJointNote:
+      "Maximum dynamic load on the wrists, elbows, biceps tendons, and front deltoids—prioritize thorough joint preparation and avoid grinding out reps when shoulder or elbow alignment begins to break down."
   },
 
   // ==========================================
