@@ -658,107 +658,171 @@ export const EXERCISE_GUIDES = {
     ]
   },
 
+  const exerciseGuides = {
   "Archer Pull-Ups": {
-    setup: "Take a wide overhand grip on the pull-up bar with your core braced and legs still.",
-    steps: [
-      "Pull toward one hand while extending the opposite arm straight out to the side.",
-      "Bring your chin over the working hand at the top.",
-      "Lower to a dead hang and alternate sides."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Biceps",
+      "Upper Back & Rhomboids",
+      "Forearms & Grip"
     ],
-    cues: [
-      "Keep the assisting arm straight to build unilateral lat strength.",
-      "Stay close to the bar as you pull.",
-      "Control the descent."
+    setup:
+      "Take a wide overhand grip on the pull-up bar—roughly 1.5 to 2 times shoulder width—with thumbs wrapped around. Start in a dead hang with your core lightly braced and legs straight or tucked slightly so you do not swing.",
+    execution: [
+      "1. Initiate the pull by packing your shoulders down and shifting your weight toward one hand as you bend that elbow to pull your upper chest toward that side of the bar.",
+      "2. Simultaneously straighten the opposite arm so it extends out along the bar, assisting only as much as needed to keep your torso rising smoothly.",
+      "3. Pause briefly at the top with your chin clearly over the working hand's side of the bar and your assisting arm nearly straight.",
+      "4. Lower yourself under control back to a full dead hang with both elbows straight, then repeat on the opposite side."
     ],
-    pitfalls: [
-      "Bending both arms evenly into a standard wide pull-up.",
-      "Swinging or twisting the body.",
-      "Skipping full extension."
+    keyFormCues: [
+      "Pull your chest toward the working hand rather than drifting to the center of the bar.",
+      "Keep the assisting arm long and straight to overload the working lat and biceps.",
+      "Stay square to the bar without twisting your hips or shoulders.",
+      "Lower slowly through the full range until both elbows lock out."
     ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Upper Back", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
-  },
-  "Typewriter Pull-Ups": {
-    setup: "Pull up until your chest is near bar height, keeping your torso high and controlled.",
-    steps: [
-      "Slide horizontally from one hand toward the other while keeping your chin above the bar.",
-      "Pause briefly at the far side without dropping your hips.",
-      "Lower smoothly back to a dead hang."
+    commonPitfalls: [
+      "Pulling evenly with both arms and turning the rep into a standard wide-grip pull-up.",
+      "Bending the assisting arm deeply at the top to offload too much weight.",
+      "Kicking the knees or swinging the hips to get over the bar.",
+      "Stopping short of full elbow extension between reps."
     ],
-    cues: [
-      "Keep your chest pressed toward the bar as you travel.",
-      "Use small, controlled shifts first.",
-      "Brace your core to stop leg swing."
-    ],
-    pitfalls: [
-      "Dropping down to a hang mid-traverse.",
-      "Swinging the legs like a pendulum.",
-      "Over-fatiguing grip with sloppy reps."
-    ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Posterior Deltoids", "Core"],
-    equipment: ["Pull-Up Bar"]
-  },
-  "Band-Assisted One-Arm Pull-Up": {
-    setup: "Loop a resistance band from the pull-up bar under one foot or knee and grip the bar with one hand.",
-    steps: [
-      "Depress your shoulder and pull your chest toward your working hand.",
-      "Resist twisting your torso as your chin clears the bar.",
-      "Lower under control to full arm extension."
-    ],
-    cues: [
-      "Keep your non-working arm tucked or lightly touching your wrist.",
-      "Engage your obliques to stay square.",
-      "Lower slowly."
-    ],
-    pitfalls: [
-      "Letting the band launch you off the bottom.",
-      "Twisting heavily to compensate for weakness.",
-      "Cutting the bottom hang short."
-    ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Forearm Flexors", "Obliques"],
-    equipment: ["Pull-Up Bar", "Resistance Band"]
-  },
-  "One-Arm Lock-Offs": {
-    setup: "Pull up with both hands or step onto a box, then release one arm to hold a specific elbow angle.",
-    steps: [
-      "Hold the isometric angle (top, 90 degrees, or bottom) with your shoulder packed.",
-      "Keep your torso still and breathe steadily.",
-      "Lower smoothly and switch sides."
-    ],
-    cues: [
-      "Squeeze the bar hard to recruit forearm and lat tension.",
-      "Keep your free arm relaxed by your side.",
-      "Track the exact angle you train."
-    ],
-    pitfalls: [
-      "Shrugging the working shoulder up.",
-      "Spinning on the bar.",
-      "Holding past failure and losing grip control."
-    ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Brachialis", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
-  },
-  "Full One-Arm Pull-Up": {
-    setup: "Grip the pull-up bar with one hand, pack your shoulder, and let your body settle still.",
-    steps: [
-      "Pull forcefully by driving your elbow down and back to bring your chin over the bar.",
-      "Keep your core braced and legs quiet through the transition.",
-      "Lower under control to a dead hang."
-    ],
-    cues: [
-      "Initiate with lat engagement, not a frantic jerk.",
-      "Keep hips slightly tucked.",
-      "Pause briefly at the bottom before repeating."
-    ],
-    pitfalls: [
-      "Excessive kipping or bicycling the legs.",
-      "Partial chin-to-bar range.",
-      "Dropping uncontrollably on the eccentric."
-    ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Brachialis", "Core"],
-    equipment: ["Pull-Up Bar"]
+    tendonJointNote:
+      "Asymmetric loading at wide grip angles increases shear on the elbows, biceps tendons, and shoulders—warm up thoroughly and cap sets if you feel inner-elbow irritation."
   },
 
+  "Typewriter Pull-Ups": {
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Upper Back & Rhomboids",
+      "Biceps",
+      "Rear Deltoids"
+    ],
+    setup:
+      "Grip the pull-up bar slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Brace your abs and glutes so your body hangs still with elbows straight.",
+    execution: [
+      "1. Pull yourself up into a strict pull-up until your chin clears the bar and your shoulders stay packed down away from your ears.",
+      "2. Holding your chest near bar height, slide your body horizontally to the right until your upper chest sits directly over your right hand and your left arm extends.",
+      "3. Slide smoothly back across the bar to the left until your upper chest sits directly over your left hand and your right arm extends.",
+      "4. Return to center, then lower yourself under control all the way down to a full dead-stop hang."
+    ],
+    keyFormCues: [
+      "Keep your chin and collarbone level with the bar as you traverse side to side.",
+      "Lead the horizontal slide with your shoulders and lats, not your hips.",
+      "Brace your core hard to stop your legs from pendulums-swinging.",
+      "Control the descent all the way to straight elbows before starting the next rep."
+    ],
+    commonPitfalls: [
+      "Dropping your chin below the bar mid-slide and turning it into two half pull-ups.",
+      "Swinging your legs out to the side to build momentum across the bar.",
+      "Rushing the traverse without pausing over each hand.",
+      "Cutting the bottom short instead of resetting from a dead hang."
+    ],
+    tendonJointNote:
+      "Sustained isometric tension at the top of the pull stresses the biceps tendons, elbows, and shoulders—avoid grinding through sharp joint pain or jerky slides."
+  },
+
+  "Band-Assisted One-Arm Pull-Up": {
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar", "Resistance Band"],
+    musclesTargeted: [
+      "Lats",
+      "Biceps",
+      "Upper Back",
+      "Core & Obliques"
+    ],
+    setup:
+      "Loop a resistance band securely around the pull-up bar and place one foot or knee inside the bottom loop. Grab the bar with one hand (overhand or neutral/supinated) with your shoulder packed and non-working arm kept off the bar or tucked lightly at your side.",
+    execution: [
+      "1. Hang from the working arm with your shoulder engaged and the band under light tension, keeping your torso straight without twisting.",
+      "2. Drive your working elbow down toward your ribs and pull your upper chest up toward your hand.",
+      "3. Reach the top with your chin clearly over the bar and your shoulder blades pulled down and back.",
+      "4. Lower yourself under control until the working elbow locks out completely, letting the band guide the descent without snapping."
+    ],
+    keyFormCues: [
+      "Keep your working shoulder packed down so it does not shrug into your ear.",
+      "Resist torso rotation by bracing your obliques and glutes.",
+      "Drive the elbow straight down rather than flaring it wide.",
+      "Lower smoothly all the way to full elbow extension."
+    ],
+    commonPitfalls: [
+      "Using a band so thick that the bottom feels like a trampoline bounce.",
+      "Allowing the chest to twist sharply away from the working arm.",
+      "Resting the free hand on the wrist or forearm to cheat the pull.",
+      "Cutting the bottom short and skipping full lockout."
+    ],
+    tendonJointNote:
+      "Single-arm pulling concentrates high load on the elbow joint and distal biceps tendon—progress band thickness gradually and stop if elbow ache persists."
+  },
+
+  "One-Arm Lock-Offs": {
+    movementType: "Isometric Hold",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Biceps",
+      "Forearms & Grip",
+      "Shoulder Stabilizers"
+    ],
+    setup:
+      "Grip the pull-up bar with one hand (overhand or neutral) and thumbs wrapped around. Use a step or brief two-hand assist to reach your target angle—top (chin over bar), mid (elbows near 90 degrees), or bottom-quarter—then release the assisting hand.",
+    execution: [
+      "1. Establish a solid single-arm position at your chosen elbow angle with your ribs stacked and core braced.",
+      "2. Pull gently down into the bar with your lat and biceps while keeping your shoulder depressed away from your ear.",
+      "3. Hold the exact angle motionless with minimal body sway, keeping your free arm relaxed by your side.",
+      "4. To exit safely, place your free hand back on the bar or step onto a support before slowly lowering to a full hang."
+    ],
+    keyFormCues: [
+      "Lock your elbow angle in place—do not let it slowly drift open.",
+      "Keep your shoulder blade pulled down and back to protect the joint.",
+      "Squeeze your glutes and legs together to prevent twisting.",
+      "Release your grip onto a step or two-hand catch rather than dropping."
+    ],
+    commonPitfalls: [
+      "Letting the shoulder shrug straight up into the neck during the hold.",
+      "Allowing the torso to spin or swing side to side.",
+      "Exiting by letting go abruptly from a bent-arm position.",
+      "Holding past technical failure where the elbow collapses."
+    ],
+    tendonJointNote:
+      "Long isometric holds on one arm place heavy sustained strain on the biceps tendon, elbow, and grip—keep holds brief and discontinue at any sharp tendon pain."
+  },
+
+  "Full One-Arm Pull-Up": {
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Biceps",
+      "Upper Back & Rhomboids",
+      "Core & Grip"
+    ],
+    setup:
+      "Grip the pull-up bar with one hand—typically slightly inside or at shoulder width with a supinated, neutral, or overhand grip—and wrap your thumb securely. Start in a dead hang with your free arm off the bar, shoulders engaged, and legs held steady.",
+    execution: [
+      "1. Depress and set your shoulder blade from the dead hang while bracing your abs and glutes to eliminate swing.",
+      "2. Pull powerfully by driving your elbow down and slightly forward as your upper chest rises toward your hand.",
+      "3. Finish at the top with your chin clearly above the bar and your shoulder packed down rather than hunched.",
+      "4. Lower yourself smoothly and under control until your arm reaches full straight-arm extension before starting the next rep."
+    ],
+    keyFormCues: [
+      "Start the pull with a crisp scapular set so you do not yank off a loose joint.",
+      "Keep your torso aligned and minimize twisting through the core.",
+      "Pull your chest high toward the hand rather than jutting your chin.",
+      "Own the lowering phase back to full elbow lockout."
+    ],
+    commonPitfalls: [
+      "Kipping or thrashing the legs to initiate the pull from the bottom.",
+      "Twisting the hips and shoulders excessively to compensate for lack of lat strength.",
+      "Cutting the rep short before the chin clears the bar or before full lockout.",
+      "Dropping uncontrollably out of the top instead of controlling the eccentric."
+    ],
+    tendonJointNote:
+      "Maximum unilateral pulling demand on the biceps tendon, medial/lateral elbow, wrist, and shoulder—warm up thoroughly and avoid max-effort attempts on fatigued or sore joints."
+  },
   "Feet-Elevated Inverted Rows": {
     setup: "Place your heels or toes on a bench or box and grip a low bar or rings with hands under your shoulders.",
     steps: [
