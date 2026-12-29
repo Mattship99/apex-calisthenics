@@ -502,104 +502,160 @@ export const EXERCISE_GUIDES = {
   // PULLING & LEVER FAMILY
   // ==========================================
   "Dead Hangs": {
-    setup: "Grip a pull-up bar slightly wider than shoulder-width with palms facing forward and step clear of the ground.",
-    steps: [
-      "Let your arms straighten completely and allow your shoulders to relax into a passive hang.",
-      "Breathe slowly and steadily while gripping the bar.",
-      "Step down safely onto a box or floor when the timer ends."
+    movementType: "Isometric Hold",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Forearms & Grip",
+      "Lats",
+      "Shoulder Stabilizers",
+      "Upper Back"
     ],
-    cues: [
-      "Wrap your thumbs over the bar for a secure grip.",
-      "Keep your legs still instead of swinging.",
-      "Relax your jaw and neck."
+    setup:
+      "Reach up and grab the pull-up bar with an overhand grip slightly wider than shoulder width, wrapping your thumbs around the bar for security. Start with your feet on a box or the floor so you can ease into the hang smoothly.",
+    execution: [
+      "1. Bend your knees or step off the support so your full bodyweight hangs straight down from your hands.",
+      "2. Keep your elbows completely straight and let your shoulders rise naturally toward your ears while keeping your neck relaxed.",
+      "3. Hold steady with your legs straight or tucked slightly behind you, avoiding any swinging or twisting.",
+      "4. To exit safely, bring your feet back to the ground or support before loosening your grip."
     ],
-    pitfalls: [
-      "Jumping down from too high and jarring the joints.",
-      "Tensing the elbows halfway bent.",
-      "Holding breath."
+    keyFormCues: [
+      "Squeeze the bar hard across all four fingers and your thumb.",
+      "Keep your elbows fully straight rather than holding a slight bend.",
+      "Keep your body still like a plumb line instead of swaying.",
+      "Maintain mild tension in your core so your lower back does not arch excessively."
     ],
-    muscles: ["Forearm Flexors", "Latissimus Dorsi", "Shoulder Stabilizers"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Jumping straight into the hang with a sudden drop, which jars the shoulders and elbows.",
+      "Hanging with a partial elbow bend to try to lighten the shoulder load.",
+      "Letting the grip slip onto just the fingertips instead of resetting safely.",
+      "Dropping uncontrollably off the bar at the end of the hold."
+    ]
   },
   "Scapular Pulls": {
-    setup: "Hang from a pull-up bar with straight arms, overhand grip, and legs slightly braced in front.",
-    steps: [
-      "Without bending your elbows, pull your shoulder blades down and back to lift your chest.",
-      "Pause for 1 to 2 seconds at the active hang.",
-      "Lower smoothly back to a dead hang."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lower Traps",
+      "Lats",
+      "Rhomboids",
+      "Forearms & Grip"
     ],
-    cues: [
-      "Think 'put your shoulder blades in your back pockets.'",
-      "Keep elbows locked straight the entire time.",
-      "Avoid shrugging."
+    setup:
+      "Grip the pull-up bar slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Step off the floor or support into a full straight-arm dead hang with your core lightly braced and legs held still.",
+    execution: [
+      "1. Start in a relaxed straight-arm hang with your shoulders elevated up toward your ears.",
+      "2. Keeping your elbows completely locked, pull your shoulder blades down and slightly back to lift your chest and raise your body a few inches.",
+      "3. Pause briefly at the top with your neck long and shoulders packed down away from your ears.",
+      "4. Slowly release your shoulder blades back up to return smoothly to the starting dead hang before beginning the next rep."
     ],
-    pitfalls: [
-      "Sneaking in a mini bicep curl or elbow bend.",
-      "Swinging or kipping for height.",
-      "Rushing past the top pause."
+    keyFormCues: [
+      "Keep your arms 100% straight throughout the entire movement.",
+      "Think about putting your shoulder blades into your back pockets.",
+      "Aim to lift your chest slightly toward the bar rather than pulling your head back.",
+      "Move only at the shoulders while keeping your hips and legs still."
     ],
-    muscles: ["Lower Trapezius", "Latissimus Dorsi", "Rhomboids", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Bending the elbows and turning the exercise into a tiny partial pull-up.",
+      "Swinging the legs or kicking the hips to create upward momentum.",
+      "Rushing through the reps without pausing in the depressed top position.",
+      "Arching the lower back hard instead of keeping the ribs stacked down."
+    ]
   },
+
   "Australian Inverted Rows": {
-    setup: "Set a bar or rings at waist height, grip it overhand, and walk your feet forward until your body forms a straight plank.",
-    steps: [
-      "Pull your sternum toward the bar by driving your elbows down and back.",
-      "Squeeze your shoulder blades together at the top.",
-      "Lower under control until your arms are straight."
+    movementType: "Dynamic Reps",
+    equipment: ["Low Bar, Smith Machine, or Rings"],
+    musclesTargeted: [
+      "Upper Back & Rhomboids",
+      "Lats",
+      "Rear Deltoids",
+      "Biceps"
     ],
-    cues: [
-      "Keep hips lifted in line with shoulders and heels.",
-      "Lead with the chest, not the chin.",
-      "Lower all the way to full extension."
+    setup:
+      "Set a sturdy bar around waist height and lie underneath it, gripping just outside shoulder width with an overhand grip. Walk your feet forward so your body hangs straight from shoulders to heels with arms fully extended, glutes squeezed, and chest facing the bar.",
+    execution: [
+      "1. Start hanging below the bar with straight elbows, shoulder blades allowed to spread slightly forward, and your body locked in a straight plank line.",
+      "2. Drive your elbows backward and slightly outward (roughly 45 degrees from your torso) as you pull your lower chest straight up toward the bar.",
+      "3. Squeeze your shoulder blades together tightly at the top when your chest touches or hovers just below the bar.",
+      "4. Lower your body smoothly back to full elbow extension while keeping your hips lifted and spine straight."
     ],
-    pitfalls: [
-      "Sagging the hips so only the shoulders move.",
-      "Jutting the chin forward to touch the bar.",
-      "Cutting the bottom of the rep short."
+    keyFormCues: [
+      "Keep a straight line from your head through your hips down to your heels.",
+      "Lead the pull with your chest, not your chin or forehead.",
+      "Squeeze your glutes and abs continuously so your hips never sag.",
+      "Pinch your shoulder blades together at the top of every rep."
     ],
-    muscles: ["Rhomboids", "Middle Trapezius", "Latissimus Dorsi", "Biceps Brachii"],
-    equipment: ["Low Bar or Rings"]
+    commonPitfalls: [
+      "Letting the hips drop toward the floor and turning the row into a hip thrust.",
+      "Jutting the chin forward to meet the bar instead of pulling the chest up.",
+      "Stopping halfway up without getting the elbows behind the torso.",
+      "Dropping straight back down to the bottom instead of controlling the descent."
+    ]
   },
+
   "Eccentric Pull-Up Negatives": {
-    setup: "Stand on a box or jump up so your chin clears the pull-up bar with hands shoulder-width apart.",
-    steps: [
-      "Hold the top position briefly with your shoulders engaged.",
-      "Lower yourself over 4 to 5 seconds until your elbows lock out.",
-      "Step onto the box or reset quietly at the bottom."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar", "Box or Bench (optional for stepping up)"],
+    musclesTargeted: [
+      "Lats",
+      "Biceps",
+      "Upper Back",
+      "Forearms & Grip"
     ],
-    cues: [
-      "Keep the descent smooth from top to bottom.",
-      "Brace your abs and point toes slightly forward.",
-      "Resist dropping at the last second."
+    setup:
+      "Stand on a box or step close to the bar so you can start at the top without wasting energy jumping up. Grip the bar slightly wider than shoulder width with an overhand grip, place your chin clearly above the bar, pack your shoulders down, and tighten your core and glutes.",
+    execution: [
+      "1. Shift your weight off the box or lift your feet so you hold the top position with elbows fully bent, chest near the bar, and shoulder blades pulled down and back.",
+      "2. Begin lowering your body steadily and under full control, letting your elbows straighten gradually rather than dropping all at once.",
+      "3. Maintain tension through your lats and biceps through the middle range where the arms approach a 90-degree angle.",
+      "4. Lower all the way down until your elbows are completely straight in a dead hang, pause briefly, and then step back up to reset for the next rep."
     ],
-    pitfalls: [
-      "Falling quickly through the middle third.",
-      "Starting without real tension at the top.",
-      "Swinging back and forth."
+    keyFormCues: [
+      "Keep your chest proud and shoulders pulled away from your ears as you start the descent.",
+      "Control the entire path down—especially the bottom half right before full lockout.",
+      "Hold your legs straight and together (or tucked slightly) to avoid swinging.",
+      "Use your box or step to return to the top calmly between reps."
     ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Brachialis", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar", "Box or Step"]
+    commonPitfalls: [
+      "Collapsing rapidly through the middle or bottom half of the lowering phase.",
+      "Letting the shoulders shrug up toward the ears right at the start.",
+      "Stopping before reaching a full straight-arm dead hang at the bottom.",
+      "Throwing the head backward to keep the chin above the bar longer."
+    ],
+    tendonJointNote:
+      "Slow, loaded lowering places noticeable stress on the inner elbows and biceps tendons—limit total reps if your elbows feel tight, and avoid bouncing at the bottom dead hang."
   },
+
   "Strict Dead-Stop Pull-Ups": {
-    setup: "Hang from a pull-up bar with hands slightly wider than shoulder-width and come to a complete dead stop.",
-    steps: [
-      "Pack your shoulders and pull by driving your elbows down and back.",
-      "Bring your chin or upper chest clearly over the bar.",
-      "Lower all the way to a dead-hang stop before starting the next rep."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Upper Back & Rhomboids",
+      "Biceps",
+      "Forearms & Grip"
     ],
-    cues: [
-      "Kill all swing before initiating each rep.",
-      "Keep ribs tucked so you do not over-arch.",
-      "Full hang at the bottom, clear bar at the top."
+    setup:
+      "Grip the pull-up bar slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Start in a full, motionless dead hang with your elbows completely straight, legs straight and pressed together, and core lightly braced.",
+    execution: [
+      "1. From the dead stop, initiate the pull by drawing your shoulder blades down and slightly back while keeping your body quiet.",
+      "2. Drive your elbows down toward your hips as you pull your upper chest toward the bar.",
+      "3. Continue pulling smoothly until your chin clearly clears the top of the bar with shoulders held down away from your ears.",
+      "4. Lower yourself under control until your elbows lock out fully into a dead hang.",
+      "5. Come to a complete dead stop with zero swinging before starting the next repetition."
     ],
-    pitfalls: [
-      "Kipping or bouncing out of the bottom.",
-      "Half-reps that never clear the chin.",
-      "Craning the neck over the bar."
+    keyFormCues: [
+      "Lead with your chest and drive your elbows down toward your ribs.",
+      "Squeeze your glutes and thighs together to eliminate swaying or kicking.",
+      "Start every rep from completely straight arms with zero bounce.",
+      "Keep your neck neutral instead of craning your chin up to reach the bar."
     ],
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Posterior Deltoids", "Trapezius"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Using a slight knee kick or hip swing (kipping) to get out of the bottom.",
+      "Cutting the bottom short and bouncing before the elbows fully straighten.",
+      "Craning the chin forward and upward to cheat the top position.",
+      "Shrugging the shoulders up toward the ears as you pass the top of the rep."
+    ]
   },
 
   "Archer Pull-Ups": {
