@@ -1646,104 +1646,158 @@ export const EXERCISE_GUIDES = {
   },
 
   "Bodyweight Air Squats": {
-    setup: "Stand with feet shoulder-width apart, toes slightly turned out, and hands ready in front for balance.",
-    steps: [
-      "Push your hips back and bend your knees to lower until your hip crease passes knee level.",
-      "Hold the bottom briefly with chest upright.",
-      "Drive through your whole foot to stand tall."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Hamstrings",
+      "Core"
     ],
-    cues: [
-      "Track knees in line with your toes.",
-      "Keep heels planted.",
-      "Brace your core before descending."
+    setup:
+      "Stand with your feet roughly shoulder-width apart, toes turned out slightly (about 10 to 30 degrees), and hands resting lightly at your chest or reaching forward for balance. Brace your core and stack your ribs over your pelvis.",
+    execution: [
+      "1. Unlock your hips and knees together as you sit your hips slightly back and down, tracking your knees over your middle toes.",
+      "2. Descend smoothly until your hip crease drops level with or slightly below knee height while keeping your chest lifted and heels grounded.",
+      "3. Pause briefly at the bottom with your torso braced and weight balanced across the tripod of each foot.",
+      "4. Drive through your full feet to stand tall, squeezing your glutes at the top without hyperextending your lower back."
     ],
-    pitfalls: [
-      "Knees caving inward (valgus).",
-      "Heels lifting off the floor.",
-      "Rounding the lower back at the bottom."
+    keyFormCues: [
+      "Keep your heels glued to the floor from the first inch down.",
+      "Track your knees in line with your toes—never letting them cave inward.",
+      "Brace your abs so your chest and hips rise at roughly the same pace.",
+      "Reach full hip and knee extension at the top of each rep."
     ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Adductors", "Core"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Allowing the knees to collapse inward (valgus) as fatigue sets in.",
+      "Rocking onto the toes and lifting the heels off the floor.",
+      "Rounding the lower back (butt wink) at the bottom of the squat.",
+      "Cutting reps high and never reaching parallel depth."
+    ]
   },
+
   "Reverse Lunges": {
-    setup: "Stand tall with feet hip-width apart, core braced, and hands on hips or at your sides.",
-    steps: [
-      "Step one foot straight backward and lower until your back knee lightly taps the floor.",
-      "Pause briefly with your front shin mostly vertical.",
-      "Push through your front heel to return to standing."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Glutes",
+      "Quadriceps",
+      "Hamstrings",
+      "Adductors & Core"
     ],
-    cues: [
-      "Keep your torso tall and proud.",
-      "Step far enough back so your front knee stays safe.",
-      "Alternate legs evenly."
+    setup:
+      "Stand tall with feet hip-width apart, hands on your hips or clasped at your chest, and your ribcage stacked over your hips. Fix your gaze forward to hold balance.",
+    execution: [
+      "1. Step one foot straight backward onto the ball of your back foot while keeping your front foot planted flat.",
+      "2. Lower your hips straight down until both knees bend near 90 degrees and your back knee hovers just above the floor.",
+      "3. Keep your front shin nearly vertical (or gently angled forward) and your torso upright with a braced core.",
+      "4. Press firmly through your front heel to return smoothly to standing with feet together, then alternate legs."
     ],
-    pitfalls: [
-      "Taking too short a step and jamming the front knee.",
-      "Pushing off the back toes instead of driving through the front leg.",
-      "Letting the front knee cave inward."
+    keyFormCues: [
+      "Step straight back on railroad tracks rather than directly behind your front heel.",
+      "Drop your hips vertically instead of lunging far forward into your front knee.",
+      "Keep your front knee aligned over your second and third toes.",
+      "Drive through the front mid-foot and heel to stand tall."
     ],
-    muscles: ["Gluteus Maximus", "Quadriceps", "Hamstrings", "Core"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Stepping too narrow and wobbling side to side like a tightrope.",
+      "Slamming the back knee hard into the floor at the bottom.",
+      "Leaning the chest sharply forward and losing core tension.",
+      "Pushing off the back toes to launch forward instead of working the front leg."
+    ]
   },
+
   "Bulgarian Split Squats": {
-    setup: "Place the top of one foot on a bench behind you and hop your front foot forward enough for a balanced stance.",
-    steps: [
-      "Lower straight down until your front thigh nears parallel to the floor.",
-      "Keep your chest lifted and front knee tracking over your toes.",
-      "Drive through your front mid-foot and heel to stand."
+    movementType: "Dynamic Reps",
+    equipment: ["Bench, Box, or Couch"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Hamstrings",
+      "Core & Hip Stabilizers"
     ],
-    cues: [
-      "Think 'down and slightly back,' not crashing into the knee.",
-      "Keep hips squared forward.",
-      "Brace your abs."
+    setup:
+      "Stand a couple of feet in front of a knee-height bench, rest the top of one foot (or toes) behind you on the surface, and hop your front foot forward enough for a full stance. Brace your core and keep your hips squared forward.",
+    execution: [
+      "1. Unlock your front hip and knee as you lower straight down, letting your torso hinge slightly forward to match your hip angle.",
+      "2. Descend under control until your front thigh approaches parallel and your back knee lowers near the floor.",
+      "3. Pause briefly with your front foot flat and your hips level without twisting.",
+      "4. Drive through your front heel and mid-foot to stand back up to full lockout, then switch legs."
     ],
-    pitfalls: [
-      "Standing too close to the bench.",
-      "Arching the lower back at the bottom.",
-      "Wobbling sideways."
+    keyFormCues: [
+      "Keep most of your weight on the front leg—the rear foot is mainly for balance.",
+      "Track the front knee straight over your toes without letting it drift inward.",
+      "Maintain a slight, consistent forward torso lean to load the glutes and quads evenly.",
+      "Control the descent so you do not bounce off the bottom."
     ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Flexors", "Core"],
-    equipment: ["Bench or Box", "Floor"]
+    commonPitfalls: [
+      "Setting the front foot too close to the bench, cramming the front knee forward.",
+      "Pushing heavily off the back foot to cheat the rep.",
+      "Letting the front knee cave inward on the way up.",
+      "Over-arching the lower back at the bottom of the stance."
+    ]
   },
+
   "Single-Leg Romanian Deadlifts": {
-    setup: "Stand on one leg with a soft knee bend, braced core, and arms hanging naturally.",
-    steps: [
-      "Push your hips straight back while extending your rear leg until your torso is near parallel.",
-      "Hold the stretch briefly without letting your hips twist open.",
-      "Drive your hips forward using your glutes and hamstrings to stand."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Hamstrings",
+      "Glutes",
+      "Erector Spinae",
+      "Ankle & Hip Stabilizers"
     ],
-    cues: [
-      "Keep a flat back from head to rear heel.",
-      "Lightly touch a wall or rack if learning balance.",
-      "Move from the hip hinge, not the waist."
+    setup:
+      "Stand tall with your weight shifted onto one leg, a soft (not locked) bend in the standing knee, and your core braced. Keep your spine neutral from head to tailbone.",
+    execution: [
+      "1. Hinge at your hips by pushing your glutes straight backward as your chest lowers toward the floor and your free leg extends behind you.",
+      "2. Keep your hips square to the floor so the back leg stays in line with your torso rather than opening outward.",
+      "3. Stop at the bottom of your hamstring stretch—usually when your torso is near parallel to the floor—without rounding your lower back.",
+      "4. Squeeze your glutes and hamstrings to drive your hips forward back to standing, tapping the back foot lightly only if needed for balance."
     ],
-    pitfalls: [
-      "Rounding the upper or lower back.",
-      "Opening the rear hip toward the ceiling.",
-      "Locking the standing knee hard."
+    keyFormCues: [
+      "Move like a seesaw around the hip joint—do not squat the standing knee deeper.",
+      "Keep your shoulders pulled back and ribs braced to protect the lower back.",
+      "Point the toes of the floating leg slightly down or neutral to keep hips square.",
+      "Use a controlled tempo on both the hinge and the return."
     ],
-    muscles: ["Hamstrings", "Gluteus Maximus", "Erector Spinae", "Core"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Rounding the upper or lower back to chase extra depth.",
+      "Opening the hips out to the side (pelvic rotation) as the leg lifts.",
+      "Turning the movement into a one-leg squat by bending the knee deeply.",
+      "Jerking the torso upright from the bottom."
+    ]
   },
+
   "Wall Sits": {
-    setup: "Lean your upper and lower back flat against a wall and walk your feet out until your knees are near 90 degrees.",
-    steps: [
-      "Hold the seated position with shins vertical and weight balanced across your feet.",
-      "Breathe steadily through the isometric burn.",
-      "Push through your heels to slide back up to standing."
+    movementType: "Isometric Hold",
+    equipment: ["Wall"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Core",
+      "Calves & Tibialis"
     ],
-    cues: [
-      "Keep knees aligned over your second and third toes.",
-      "Press your lower back gently into the wall.",
-      "Avoid resting hands on your thighs."
+    setup:
+      "Stand with your back flat against a smooth wall and walk your feet forward about two feet, placing them hip- to shoulder-width apart with heels grounded. Rest your hands on your thighs or cross them at your chest.",
+    execution: [
+      "1. Slide your back straight down the wall until your hips sit level with your knees and your shins are roughly vertical.",
+      "2. Press your upper back, hips, and entire lower spine lightly against the wall while keeping your ribs tucked.",
+      "3. Hold the 90-degree position steadily with your weight distributed evenly across your heels and mid-feet.",
+      "4. To exit safely, press through your heels to slide back up the wall—or step one foot slightly closer—before standing tall."
     ],
-    pitfalls: [
-      "Sliding too low and losing form.",
-      "Letting knees cave together.",
-      "Holding breath."
+    keyFormCues: [
+      "Keep your knees stacked directly above your ankles and aligned with your toes.",
+      "Press evenly through both heels to keep the quads engaged without straining the kneecaps.",
+      "Keep your lower back in contact with the wall rather than arching away.",
+      "Avoid resting your hands heavily on your knees to unload the quads."
     ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Core"],
-    equipment: ["Wall"]
+    commonPitfalls: [
+      "Sliding too high into a shallow quarter-squat.",
+      "Letting the knees collapse inward or drift past the toes.",
+      "Pushing on the thighs with your hands to shorten the hold.",
+      "Standing up abruptly with wobbling knees instead of pressing smoothly out."
+    ]
   },
 
   "Glute Bridges": {
