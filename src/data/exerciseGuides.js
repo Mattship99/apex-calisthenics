@@ -2871,104 +2871,128 @@ export const EXERCISE_GUIDES = {
   },
 
   "Pike Push-Ups": {
-    setup: "Start in a high plank and walk your feet in until your hips are stacked high over your shoulders with straight legs.",
-    steps: [
-      "Bend your elbows back and slightly out to lower your head slightly forward of your hands.",
-      "Touch the top of your head or forehead lightly to a mat.",
-      "Press back up to full elbow lockout."
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Triceps", "Upper Pectoralis Major", "Core"],
+    setup:
+      "Start in a downward-dog pike with hands shoulder-width apart, fingers spread, and feet walked in slightly so your hips stack high over your shoulders. Brace your core and keep your neck neutral between your arms.",
+    execution: [
+      "Bend your elbows and lower the top of your head forward and down in a triangle path toward the floor ahead of your hands.",
+      "Pause briefly at the bottom with your forearms near vertical and elbows tucked around 45 degrees.",
+      "Press through your palms and fingertips to drive your head back through and return to the high-hip pike position."
     ],
-    cues: [
-      "Keep your head moving in a slight triangle/arc, not straight down between hands.",
-      "Maintain a strong core brace.",
-      "Lock out fully."
+    formCues: [
+      "Keep hips high throughout the rep so the movement stays vertical rather than turning into a flat push-up.",
+      "Aim the crown of your head slightly forward of the fingertips, not straight down between the thumbs.",
+      "Tuck elbows roughly 45 degrees to protect the shoulders and recruit the triceps."
     ],
-    pitfalls: [
-      "Turning the rep into a flat chest push-up.",
-      "Flaring elbows wide.",
-      "Letting knees buckle."
+    commonPitfalls: [
+      "Dropping the hips down into a standard plank or push-up angle.",
+      "Flaring elbows straight out to 90 degrees.",
+      "Letting the upper back round or tapping the forehead instead of controlling the descent."
     ],
-    muscles: ["Anterior Deltoids", "Triceps Brachii", "Upper Pectorals", "Core"],
-    equipment: ["Floor or Mat"]
+    tendonJointNote:
+      "Inverted pressing loads the wrists, elbows, and anterior shoulder capsules—warm up wrists and scapulae first and keep reps controlled."
   },
+
   "Elevated Pike Push-Ups": {
-    setup: "Place your feet on a box or bench and walk your hands in so your torso angles steeply toward vertical.",
-    steps: [
-      "Lower your head vertically just ahead of your hands while keeping your core braced.",
-      "Pause briefly at the bottom.",
-      "Press straight up to full lockout."
+    movementType: "Dynamic Reps",
+    equipment: "Bench, Box, or Chair and Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Triceps", "Serratus Anterior", "Core"],
+    setup:
+      "Place your hands shoulder-width apart on the floor with fingers spread and elevate your feet on a bench or box. Walk your hands back slightly until your torso is steeply angled and your hips sit high over your shoulders.",
+    execution: [
+      "Unlock your elbows and lower your head forward and down toward a point just ahead of your hands until your shoulders reach full flexion.",
+      "Hold the bottom position briefly without letting your hips drift behind your wrists.",
+      "Push hard through the floor to return to a steep, locked-out pike with protraction at the top."
     ],
-    cues: [
-      "Keep elbows tucked enough to protect your shoulders.",
-      "Stay active through your upper back.",
-      "Control the descent."
+    formCues: [
+      "Keep your shins and torso stacked as vertically as your hamstring flexibility allows.",
+      "Maintain a slight forward head arc so your forearms stay stacked under your elbows.",
+      "Brace the abs and glutes so the lower back does not sag."
     ],
-    pitfalls: [
-      "Dropping hips backward into a shallow angle.",
-      "Bouncing off the floor.",
-      "Incomplete lockout."
+    commonPitfalls: [
+      "Elevating the feet so high that the hips slide backward and turn the rep into a sloppy lean.",
+      "Bouncing off the floor at the bottom of the descent.",
+      "Allowing the elbows to drift wide and losing shoulder stability."
     ],
-    muscles: ["Anterior Deltoids", "Upper Pectorals", "Triceps Brachii", "Upper Trapezius"],
-    equipment: ["Box or Bench", "Floor"]
+    tendonJointNote:
+      "Steeper angles increase compression and shear at the wrists and shoulders—use a comfortable elevation height before chasing maximum depth."
   },
+
   "Wall-Supported Eccentric HSPU": {
-    setup: "Kick up into a chest-to-wall handstand with tight rib tuck and glute engagement.",
-    steps: [
-      "Lower your head toward the floor over about 4 seconds with controlled elbow tuck.",
-      "Touch lightly on a mat or abmat.",
-      "Walk down safely between reps."
+    movementType: "Dynamic Reps",
+    equipment: "Wall and Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Triceps", "Serratus Anterior", "Upper Trapezius"],
+    setup:
+      "Kick up or walk into a chest-to-wall handstand with hands shoulder-width apart and fingers spread wide. Pack your ribs, squeeze your glutes, and keep your heels lightly touching the wall.",
+    execution: [
+      "Brace your midline and lower your body in a slow, continuous descent by bending your elbows toward roughly 45 degrees.",
+      "Guide your head slightly forward so your forearms stay nearly vertical as the crown of your head touches an ab mat or floor.",
+      "Stay in a brief, controlled bottom pause—then lower your feet to the wall to exit or kick back down to reset for the next negative."
     ],
-    cues: [
-      "Keep elbows from flaring straight out.",
-      "Maintain a straight body line.",
-      "Count evenly."
+    formCues: [
+      "Control the entire lowering phase evenly instead of free-falling the last few inches.",
+      "Keep your gaze slightly toward your fingertips to preserve a clean head path.",
+      "Maintain a hollow-body brace so your lower back does not arch off the wall."
     ],
-    pitfalls: [
-      "Dropping the final inches uncontrollably.",
-      "Arching the back against the wall.",
-      "Landing hard on the neck."
+    commonPitfalls: [
+      "Dropping rapidly once fatigue sets in at mid-range.",
+      "Flaring elbows out horizontally and pinching the front of the shoulder.",
+      "Banana-arching away from the wall and losing vertical stack."
     ],
-    muscles: ["Anterior Deltoids", "Triceps Brachii", "Upper Trapezius", "Core"],
-    equipment: ["Wall", "Mat or Abmat"]
+    tendonJointNote:
+      "Heavy eccentric overhead loading stresses the wrists, elbows, and rotator cuff—use a pad under the head and stop negatives as soon as control drops."
   },
+
   "Strict Wall Handstand Push-Ups": {
-    setup: "Kick up to a chest-to-wall handstand with hands slightly wider than shoulder-width and tight body alignment.",
-    steps: [
-      "Lower your head smoothly to a mat or abmat without kicking your legs.",
-      "Pause briefly at the bottom.",
-      "Press straight up and lock out overhead."
+    movementType: "Dynamic Reps",
+    equipment: "Wall and Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Triceps", "Upper Trapezius", "Core"],
+    setup:
+      "Enter a chest-to-wall handstand with hands shoulder-width apart, fingers gripping the floor, and feet lightly braced against the wall. Lock your ribs down and stack your hips over your shoulders.",
+    execution: [
+      "Lower yourself under strict control with zero hip kip by bending your elbows along a ~45-degree path and guiding your head slightly forward.",
+      "Touch your head lightly to the floor or pad while keeping your forearms stacked and core braced.",
+      "Press straight up through your hands to full elbow lockout, finishing with active shoulder elevation and a tight hollow line."
     ],
-    cues: [
-      "Keep your ribs tucked so you do not arch.",
-      "Drive evenly through both hands.",
-      "Finish stacked overhead."
+    formCues: [
+      "Keep legs straight and glued together—no kicking or piking for momentum.",
+      "Drive the floor away evenly from the base of the palms and fingertips.",
+      "Finish every rep with locked elbows and ears framed between the arms."
     ],
-    pitfalls: [
-      "Kipping off the wall to cheat the press.",
-      "Flaring elbows out.",
-      "Cutting depth short."
+    commonPitfalls: [
+      "Using a kip or leg whip to cheat the press.",
+      "Cutting range of motion short of full lockout or light head contact.",
+      "Flaring elbows wide and losing vertical alignment."
     ],
-    muscles: ["Anterior Deltoids", "Triceps Brachii", "Upper Trapezius", "Core"],
-    equipment: ["Wall", "Mat or Abmat"]
+    tendonJointNote:
+      "Strict inverted pressing places high demand on wrist extension, elbow extensors, and shoulder tendons—progress volume gradually and use parallels if neck clearance is tight."
   },
+
   "Freestanding Handstand Push-Ups": {
-    setup: "Balance in a freestanding handstand in an open area with active shoulders and core.",
-    steps: [
-      "Lower under tight balance control until your head nears the floor.",
-      "Keep your body stacked without losing your center of gravity.",
-      "Drive back up to a locked-out freestanding handstand."
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Triceps", "Core", "Serratus Anterior"],
+    setup:
+      "Kick up into a balanced freestanding handstand with hands shoulder-width apart, fingers spread, and ribs tucked. Establish a steady hollow-body line with glutes engaged before initiating the descent.",
+    execution: [
+      "Smoothly bend your elbows at roughly 45 degrees and lower your head slightly forward toward the floor while balancing with subtle finger and palm pressure.",
+      "Kiss the floor or pad lightly at the bottom without losing balance or collapsing the ribs.",
+      "Press smoothly back to full lockout, re-stacking your wrists, shoulders, hips, and ankles at the top."
     ],
-    cues: [
-      "Use small fingertip adjustments during the descent.",
-      "Keep core and glutes locked.",
-      "Exhale on the press."
+    formCues: [
+      "Keep the descent and press deliberate so your center of mass stays over your hands.",
+      "Use small fingertip adjustments rather than big leg swings to stay balanced.",
+      "Lock the elbows and brace the core firmly at the top of every rep."
     ],
-    pitfalls: [
-      "Over-arching on the way up.",
-      "Rushing the eccentric and falling over.",
-      "Partial lockout."
+    commonPitfalls: [
+      "Over-balancing and falling out of the handstand mid-rep.",
+      "Dropping the hips into a banana arch during the press.",
+      "Rushing the eccentric and losing control of the head path."
     ],
-    muscles: ["Anterior Deltoids", "Triceps Brachii", "Core", "Forearm Stabilizers"],
-    equipment: ["Floor"]
+    tendonJointNote:
+      "Unassisted handstand push-ups combine peak balance demands with high wrist, elbow, and shoulder torque—warm up thoroughly and bail safely if balance breaks."
   },
 
   "Seated Pike Compression Lifts": {
