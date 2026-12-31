@@ -1960,104 +1960,160 @@ export const EXERCISE_GUIDES = {
   },
 
   "Deep Cossack Squats": {
-    setup: "Take a wide stance with toes slightly turned out, chest upright, and hands clasped in front.",
-    steps: [
-      "Shift your weight into one hip and sink deep while keeping the opposite leg straight.",
-      "Hold the bottom briefly with your heel down.",
-      "Push through the working foot to shift across to the other side."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Adductors (Inner Thigh)",
+      "Quadriceps",
+      "Glutes",
+      "Hamstrings & Hip Mobility"
     ],
-    cues: [
-      "Keep the straight leg's toes pointing up or slightly forward.",
-      "Maintain an upright torso.",
-      "Use hands on the floor for support while learning."
+    setup:
+      "Stand with your feet roughly twice shoulder-width apart, toes turned slightly out, and hands clasped in front of your chest or extended forward for counterbalance. Brace your core and keep your chest lifted.",
+    execution: [
+      "1. Shift your hips laterally to one side while bending that knee and sitting your glutes straight back and down.",
+      "2. Keep the opposite leg straight with the heel planted—or gently pivot onto that heel with toes pointing up as your hip depth increases.",
+      "3. Descend smoothly until your working thigh nears parallel or full depth without rounding your lower back or lifting your working heel.",
+      "4. Drive through your working heel and mid-foot to return to the wide center stance, then alternate sides."
     ],
-    pitfalls: [
-      "Rounding the back to fake depth.",
-      "Lifting the squatting heel off the floor.",
-      "Rushing side-to-side without control."
+    keyFormCues: [
+      "Keep your working knee tracking over your toes—never let it collapse inward.",
+      "Sit back into the hip crease rather than leaning straight forward over the knee.",
+      "Maintain a tall, braced torso so your spine stays neutral.",
+      "Control the bottom transition instead of bouncing out of the stretch."
     ],
-    muscles: ["Adductors", "Quadriceps", "Gluteus Maximus", "Ankle Stabilizers"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Lifting the heel of the squatting leg off the floor.",
+      "Rounding the upper or lower back to chase deeper side-to-side reach.",
+      "Letting the straight leg's knee sag or buckle inward.",
+      "Rushing the lateral shift without controlling the hip hinge."
+    ]
   },
+
   "Single-Leg Step-Downs": {
-    setup: "Stand on one leg atop a low box or step with your hands ready and the other foot hovering off the edge.",
-    steps: [
-      "Lower slowly by bending your standing knee and hip until your opposite heel lightly taps the floor.",
-      "Avoid putting weight on the tapping foot.",
-      "Stand back up smoothly using the working leg."
+    movementType: "Dynamic Reps",
+    equipment: ["Low Box, Step, or Bench"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Core",
+      "Knee & Ankle Stabilizers"
     ],
-    cues: [
-      "Track the knee straight over the toes.",
-      "Control the descent for 3 seconds.",
-      "Keep hips level."
+    setup:
+      "Stand tall on top of a low step or box (roughly 6 to 12 inches high) with one foot near the edge, hands on your hips or at your chest, and your ribcage stacked over your pelvis.",
+    execution: [
+      "1. Brace your core and unlock the standing hip and knee as you lower your free leg straight forward toward the floor.",
+      "2. Control the descent smoothly until the heel of your non-working foot lightly taps the floor without transferring weight.",
+      "3. Keep your standing knee aligned over your second and third toes with your hips level.",
+      "4. Press firmly through your standing heel and mid-foot to return to full lockout, completing all reps before switching legs."
     ],
-    pitfalls: [
-      "Plopping the bottom foot down and resting.",
-      "Knee collapsing inward.",
-      "Starting on too high a box."
+    keyFormCues: [
+      "Let the descent be driven by a slow knee bend and hip hinge, not a drop.",
+      "Keep your standing knee from caving inward or drifting excessively across midline.",
+      "Tap the floor lightly with the free heel—never rest or push off it.",
+      "Finish every rep with full hip and knee extension on top."
     ],
-    muscles: ["Quadriceps", "Gluteus Medius", "Ankle Stabilizers"],
-    equipment: ["Low Box or Step"]
+    commonPitfalls: [
+      "Dropping rapidly onto the lower foot and using it to rebound up.",
+      "Allowing the standing knee to collapse inward on the way down or up.",
+      "Tilting the pelvis sharply to one side as fatigue builds.",
+      "Using a box that is too tall for your current eccentric control."
+    ],
+    tendonJointNote:
+      "Slow eccentric step-downs load the patellar tendon and front knee—use a lower step if you feel sharp joint pain and progress height gradually."
   },
+
   "Box Pistol Squats": {
-    setup: "Stand on one leg in front of a bench or box with your non-working leg extended forward.",
-    steps: [
-      "Sit back under control until your glutes lightly touch the box.",
-      "Pause without collapsing or rocking.",
-      "Drive through your mid-foot to stand back up."
+    movementType: "Dynamic Reps",
+    equipment: ["Bench, Box, or Chair"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Hamstrings & Hip Flexors",
+      "Core"
     ],
-    cues: [
-      "Reach your arms forward for counterbalance.",
-      "Keep the elevated leg off the floor.",
-      "Lower the box height as strength grows."
+    setup:
+      "Stand tall in front of a knee-height box with your weight shifted onto one leg, arms reaching forward for balance, and the opposite leg extended straight out in front of you with toes lightly lifted.",
+    execution: [
+      "1. Brace your core and push your hips back as you bend your standing knee to lower under control toward the box.",
+      "2. Keep your extended leg straight and clear of the floor while tracking your standing knee over your toes.",
+      "3. Lightly touch your glutes to the box without plopping or losing tension, then drive through your standing foot.",
+      "4. Stand all the way up to full hip and knee lockout while keeping the non-working leg lifted."
     ],
-    pitfalls: [
-      "Flopping onto the box and rebounding.",
-      "Rounding the spine to touch down.",
-      "Letting the knee cave inward."
+    keyFormCues: [
+      "Reach your arms forward as a counterbalance to keep your torso upright.",
+      "Kiss the box gently—do not sit down and relax at the bottom.",
+      "Keep the standing knee aligned over your toes through the entire rep.",
+      "Drive through the tripod of your foot to lock out cleanly."
     ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Flexors", "Core"],
-    equipment: ["Bench or Box"]
+    commonPitfalls: [
+      "Plopping heavily onto the box and rocking backward to stand up.",
+      "Letting the extended leg drop to the floor for support mid-rep.",
+      "Collapsing the standing knee inward out of the bottom.",
+      "Rounding the lower back severely as you approach the box."
+    ]
   },
+
   "Counter-Weighted Pistol Squats": {
-    setup: "Stand on one leg holding a light plate or dumbbell out in front of your chest, with the other leg extended.",
-    steps: [
-      "Squat down on one leg while keeping your heel planted and chest tall.",
-      "Pause briefly at full depth.",
-      "Stand tall using the working leg while keeping the weight steady."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat", "Light Dumbbell, Plate, or Kettlebell"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Hip Flexors & Hamstrings",
+      "Core & Ankle Stabilizers"
     ],
-    cues: [
-      "Use the counterweight to stay centered over mid-foot.",
-      "Keep your core braced.",
-      "Control the bottom."
+    setup:
+      "Stand tall with your weight shifted onto one foot, holding a light weight straight out in front of your chest with both elbows slightly extended. Lift the opposite leg slightly forward with your core braced.",
+    execution: [
+      "1. Initiate the squat by sitting your hips back and bending your standing knee while keeping the weight held steadily out in front.",
+      "2. Lower smoothly into a full single-leg squat, letting the forward counterbalance help keep your torso balanced and heel grounded.",
+      "3. Pause briefly at the bottom without letting your lower back collapse or your heel lift.",
+      "4. Press evenly through your standing foot to rise back to full lockout while keeping the free leg off the floor."
     ],
-    pitfalls: [
-      "Dropping the weight toward the floor and losing balance.",
-      "Heel lifting.",
-      "Knees drifting inward."
+    keyFormCues: [
+      "Use the forward weight to balance your center of mass, not to yank yourself up.",
+      "Keep your standing heel anchored as your hip sinks below knee height.",
+      "Track the knee straight over your toes without letting it cave inward.",
+      "Control the bottom transition so your spine stays organized."
     ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Core", "Ankle Stabilizers"],
-    equipment: ["Light Plate or Dumbbell"]
+    commonPitfalls: [
+      "Pulling the weight into your chest during the ascent and tipping backward.",
+      "Allowing the standing heel to peel off the floor.",
+      "Letting the knee cave inward under bottom-range tension.",
+      "Touching the non-working foot down to steady yourself."
+    ]
   },
+
   "Freestanding Pistol Squat": {
-    setup: "Stand on one leg in an open space with your non-working leg extended straight ahead.",
-    steps: [
-      "Lower deeply into a single-leg squat with control and balanced arms.",
-      "Hold the bottom briefly without losing tension.",
-      "Drive through your working foot back to full upright lockout."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Quadriceps",
+      "Glutes",
+      "Hip Flexors & Hamstrings",
+      "Core & Ankle Stabilizers"
     ],
-    cues: [
-      "Keep your standing heel glued to the floor.",
-      "Stay tight through your abs.",
-      "Extend the free leg smoothly."
+    setup:
+      "Stand tall with your weight on one foot, arms reaching forward for balance, and your core braced. Extend the opposite leg straight ahead of you with toes pointed gently up or neutral.",
+    execution: [
+      "1. Hinge your hips back and bend your standing knee together to descend smoothly while keeping the extended leg hovering above the floor.",
+      "2. Lower all the way into full depth—glutes clearing or resting lightly near the calf—with your heel planted and torso controlled.",
+      "3. Hold balance briefly at the bottom without rounding into a dead collapse or shifting weight onto the ball of the foot.",
+      "4. Drive powerfully through your standing heel and mid-foot to stand back up to full lockout while keeping the free leg lifted."
     ],
-    pitfalls: [
-      "Bouncing out of the bottom.",
-      "Knee caving inward.",
-      "Touching the free foot down mid-rep."
+    keyFormCues: [
+      "Keep your weight anchored across the whole foot with the heel firmly down.",
+      "Counterbalance smoothly with your arms without letting your knee cave in.",
+      "Stay active through your glutes and core out of the deepest pocket.",
+      "Finish at the top with full hip and knee extension."
     ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Core", "Ankle Stabilizers"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Lifting the heel at the bottom and rocking forward onto the toes.",
+      "Allowing the standing knee to collapse inward when standing up.",
+      "Dropping the extended leg to the floor mid-rep.",
+      "Bouncing out of the bottom with a rounded, uncontrolled spine."
+    ]
   },
 
   "Deep Curtsy Squats": {
