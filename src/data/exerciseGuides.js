@@ -1801,104 +1801,162 @@ export const EXERCISE_GUIDES = {
   },
 
   "Glute Bridges": {
-    setup: "Lie on your back with knees bent, feet flat hip-width apart about a foot from your glutes, and arms by your sides.",
-    steps: [
-      "Brace your abs and press through your heels to lift your hips until your body forms a straight line.",
-      "Squeeze your glutes at the top for 1 second.",
-      "Lower your hips smoothly without over-arching your lower back."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Glutes",
+      "Hamstrings",
+      "Core",
+      "Lower Back Stabilizers"
     ],
-    cues: [
-      "Keep ribs tucked at the top so the glutes do the work.",
-      "Drive evenly through both heels.",
-      "Avoid pushing off your toes."
+    setup:
+      "Lie on your back with your knees bent at roughly 90 degrees, feet flat and hip-width apart about one hand-length behind your heels, and arms resting lightly at your sides. Brace your abs so your lower back rests comfortably on the floor.",
+    execution: [
+      "1. Tuck your pelvis slightly to flatten your ribs, then drive through both heels to lift your hips off the floor.",
+      "2. Press up until your knees, hips, and shoulders form one straight diagonal line with your glutes squeezed hard.",
+      "3. Pause briefly at the top without over-arching your lower back or letting your knees flare apart.",
+      "4. Lower your hips smoothly back down until your glutes lightly kiss the floor before starting the next rep."
     ],
-    pitfalls: [
-      "Hyperextending the lower back at the top.",
-      "Feet placed too far out, cramping the hamstrings.",
-      "Rushing the descent."
+    keyFormCues: [
+      "Drive through your heels and mid-foot rather than pushing onto your toes.",
+      "Squeeze both glutes together at the top without flaring your ribcage.",
+      "Keep your knees tracking straight over your ankles throughout the bridge.",
+      "Lower under control instead of dropping heavily to the floor."
     ],
-    muscles: ["Gluteus Maximus", "Hamstrings", "Core"],
-    equipment: ["Floor or Mat"]
+    commonPitfalls: [
+      "Hyperextending the lower back at the top to fake extra height.",
+      "Placing the feet too far away, turning the bridge mostly into a hamstring cramp.",
+      "Letting the knees cave inward or bow wide.",
+      "Rushing the reps without pausing at full hip extension."
+    ]
   },
+
   "Single-Leg Glute Bridges": {
-    setup: "Lie on your back with one knee bent and foot planted, and extend the other leg straight or hover it off the floor.",
-    steps: [
-      "Press through the planted heel to lift your hips evenly without rotating your pelvis.",
-      "Pause briefly at full hip extension.",
-      "Lower under control and switch legs."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat"],
+    musclesTargeted: [
+      "Glutes",
+      "Hamstrings",
+      "Core & Obliques",
+      "Hip Stabilizers"
     ],
-    cues: [
-      "Keep both hip bones level.",
-      "Squeeze the glute hard at the top.",
-      "Control the lowering phase."
+    setup:
+      "Lie on your back with one knee bent and foot planted close to your glutes, and extend the opposite leg straight out (or held slightly above the floor with toes pointed). Brace your core and keep both hip bones level.",
+    execution: [
+      "1. Engage your abs to lock your pelvis in place, then drive through the planted heel to lift your hips.",
+      "2. Raise your hips until your working thigh, torso, and extended leg align cleanly with your glutes squeezed.",
+      "3. Pause briefly at the top while keeping your hips level and preventing the non-working side from dropping.",
+      "4. Lower your hips slowly back to the floor under control, completing all reps before switching sides."
     ],
-    pitfalls: [
-      "Twisting the hips open to the side.",
-      "Using the lower back to arch up.",
-      "Skipping the top squeeze."
+    keyFormCues: [
+      "Keep both hip bones pointing straight at the ceiling—no twisting.",
+      "Brace your ribs down so the lift comes from the glute, not the lumbar spine.",
+      "Keep the floating leg steady so it does not yank your pelvis around.",
+      "Own the lowering phase back to the floor."
     ],
-    muscles: ["Gluteus Maximus", "Hamstrings", "Obliques"],
-    equipment: ["Floor or Mat"]
+    commonPitfalls: [
+      "Letting the unsupported hip drop or rotate open at the top.",
+      "Over-arching the lower back to chase height.",
+      "Pushing through the ball of the foot and cramping the calf or hamstring.",
+      "Bouncing off the floor between repetitions."
+    ]
   },
+
   "Sliding Hamstring Curls": {
-    setup: "Lie on your back with your heels on sliders, towels, or a smooth surface and lift your hips into a bridge.",
-    steps: [
-      "Pull your heels toward your glutes while keeping your hips elevated.",
-      "Hold the contracted position briefly.",
-      "Slide your legs back out slowly under hamstring tension."
+    movementType: "Dynamic Reps",
+    equipment: ["Floor or Mat", "Sliders, Towels, or Smooth Socks"],
+    musclesTargeted: [
+      "Hamstrings",
+      "Glutes",
+      "Core",
+      "Calves"
     ],
-    cues: [
-      "Keep hips high the whole time.",
-      "Fight the urge to drop on the way out.",
-      "Use smooth, even slides."
+    setup:
+      "Lie on your back with your heels resting on sliders or towels and your arms pressed lightly into the floor for balance. Lift your hips into a bridge so your body forms a straight line from shoulders to ankles.",
+    execution: [
+      "1. Keeping your hips lifted and core braced, pull both heels toward your glutes by bending your knees and curling your hamstrings.",
+      "2. Continue sliding until your heels sit close to your glutes and your hips remain elevated off the floor.",
+      "3. Pause briefly at peak contraction, then smoothly extend your knees to slide your heels back out without letting your hips drop.",
+      "4. Stop just before your hips sag to the floor, then pull straight into the next rep."
     ],
-    pitfalls: [
-      "Dropping hips to the floor every rep.",
-      "Piking at the waist.",
-      "Jerking the heels back in."
+    keyFormCues: [
+      "Keep your hips lifted like a plank during both the curl and the slide out.",
+      "Pull with the backs of your thighs rather than pressing your hips higher with your lower back.",
+      "Control the extension smoothly so your legs do not shoot out uncontrollably.",
+      "Keep your toes pulled slightly up to maintain heel contact on the sliders."
     ],
-    muscles: ["Hamstrings", "Gluteus Maximus", "Core"],
-    equipment: ["Sliders or Smooth Surface"]
+    commonPitfalls: [
+      "Dropping the hips onto the floor on every rep and turning it into a bridge.",
+      "Piking the hips up at the bottom of the curl to cheat the hamstring load.",
+      "Letting the sliders fly outward without eccentric control.",
+      "Allowing the lower back to arch as the legs straighten."
+    ]
   },
-  "Nordic Hamstring Curl Negatives": {
-    setup: "Kneel on a padded surface with your ankles anchored securely under a pad or partner and hips extended.",
-    steps: [
-      "Brace your core and lower your torso forward as slowly as possible using hamstring tension.",
-      "Catch yourself softly with your hands at the bottom.",
-      "Push back up with your hands to reset."
+
+  "Nordic hamstring curl Negatives": {
+    movementType: "Dynamic Reps",
+    equipment: ["Pad or Mat", "Anchor for Ankles or Partner"],
+    musclesTargeted: [
+      "Hamstrings",
+      "Glutes",
+      "Core",
+      "Knee Stabilizers"
     ],
-    cues: [
-      "Keep a straight line from knees to shoulders.",
-      "Focus on braking through the middle range.",
-      "Use a pad under your knees."
+    setup:
+      "Kneel on a thick pad with your ankles locked securely under a sturdy anchor (or held firmly by a partner), shins vertical, and hips extended in a straight line from knees to shoulders. Hold your hands in front of your chest or ready to catch yourself.",
+    execution: [
+      "1. Brace your abs and squeeze your glutes so your hips stay locked straight with your torso.",
+      "2. Slowly hinge forward from the knees, keeping your hamstrings engaged to resist gravity as your body pitches toward the floor.",
+      "3. Fight through the middle and lower angles as long as you can maintain control—never breaking sharply at the hips.",
+      "4. Catch yourself softly on your hands near the bottom, push lightly back up to kneeling, and reset for the next rep."
     ],
-    pitfalls: [
-      "Sitting your hips back into a hinge.",
-      "Falling flat onto your face.",
-      "Skipping knee padding."
+    keyFormCues: [
+      "Maintain a straight line from knees to hips to shoulders throughout the fall.",
+      "Push your hamstrings to brake the descent rather than folding at the waist.",
+      "Keep your hands ready in front of your chest for a safe catch.",
+      "Reset cleanly to tall kneeling before starting the next negative."
     ],
-    muscles: ["Hamstrings", "Gastrocnemius", "Core"],
-    equipment: ["Ankle Anchor", "Mat or Pad"]
+    commonPitfalls: [
+      "Piking or sitting the hips backward (butt-sticking-out) to shorten the lever.",
+      "Collapsing face-first without engaging the hamstrings early.",
+      "Letting the lower back arch or ribs flare out.",
+      "Trying to pull back up with a massive push-off and losing focus on the eccentric."
+    ],
+    tendonJointNote:
+      "High eccentric strain acts directly on the distal hamstring tendons and posterior knee—use a thick knee pad, warm up with bridges first, and stop if you feel sharp knee-back pain."
   },
+
   "Full Nordic Curl": {
-    setup: "Kneel on a pad with ankles anchored securely and body aligned from knees to head.",
-    steps: [
-      "Lower your body smoothly toward the floor with controlled eccentric tension.",
-      "Pause briefly with hands ready if needed.",
-      "Pull yourself back upright using your hamstrings without piking your hips."
+    movementType: "Dynamic Reps",
+    equipment: ["Pad or Mat", "Anchor for Ankles or Partner"],
+    musclesTargeted: [
+      "Hamstrings",
+      "Glutes",
+      "Core",
+      "Calves & Knee Stabilizers"
     ],
-    cues: [
-      "Keep hips pushed slightly forward.",
-      "Engage glutes and abs as a brace.",
-      "Control the entire arc."
+    setup:
+      "Kneel on a padded surface with your ankles locked securely under a firm anchor or partner, knees hip-width apart, and hips extended straight in line with your shoulders. Cross your arms or hold your hands lightly at chest level.",
+    execution: [
+      "1. Brace your core and squeeze your glutes to lock your hips in line with your knees and shoulders.",
+      "2. Lower your body smoothly forward from the knees under continuous hamstring tension until your chest approaches the floor.",
+      "3. Pause briefly without letting your hips pike, then curl your heels back toward your glutes by contracting your hamstrings.",
+      "4. Drive your body all the way back up to tall kneeling with straight hips and controlled posture."
     ],
-    pitfalls: [
-      "Bending at the waist to cheat the ascent.",
-      "Bouncing off the bottom.",
-      "Letting knees slide or lose anchor."
+    keyFormCues: [
+      "Keep your hips locked straight—do not hinge at the waist on the way down or up.",
+      "Initiate the return with a crisp hamstring squeeze rather than throwing your chest forward.",
+      "Keep your ankles firmly anchored and feet neutral.",
+      "Maintain steady breathing brace across both phases of the rep."
     ],
-    muscles: ["Hamstrings", "Gluteus Maximus", "Core"],
-    equipment: ["Ankle Anchor", "Mat or Pad"]
+    commonPitfalls: [
+      "Piking at the hips at the bottom to cheat the ascent.",
+      "Dropping uncontrollably through the lower half of the eccentric.",
+      "Arching the lumbar spine or flaring the ribs.",
+      "Cutting the top short without returning to a full tall-kneeling line."
+    ],
+    tendonJointNote:
+      "Peak eccentric and concentric loading taxes the hamstring tendons and knee joint—prioritize thorough warm-ups and stop immediately if sharp tendon or joint pain occurs."
   },
 
   "Deep Cossack Squats": {
