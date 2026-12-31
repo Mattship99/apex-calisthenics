@@ -2117,104 +2117,133 @@ export const EXERCISE_GUIDES = {
   },
 
   "Deep Curtsy Squats": {
-    setup: "Stand tall with feet hip-width apart and hands braced in front of your chest.",
-    steps: [
-      "Step one foot diagonally behind your standing leg and lower deeply.",
-      "Keep your front heel planted and knee tracking cleanly.",
-      "Drive through the front leg to return to standing."
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Gluteus Medius", "Gluteus Maximus", "Quadriceps"],
+    setup:
+      "Stand tall with feet hip-width apart, core braced, and hands clasped in front of your chest. Keep your chest upright and weight evenly distributed across your lead foot before stepping back.",
+    execution: [
+      "Step your rear foot diagonally behind your lead foot so the knees cross slightly, keeping the back heel lifted.",
+      "Lower your hips straight down until your rear knee hovers just above the floor and your front thigh approaches parallel or deeper.",
+      "Pause briefly at the bottom without letting your torso collapse forward.",
+      "Drive through your lead mid-foot and heel to stand tall, returning the rear foot to hip-width apart."
     ],
-    cues: [
-      "Keep your chest upright and hips mostly square.",
-      "Control the depth on both sides.",
-      "Push through the front mid-foot."
+    formCues: [
+      "Track the front knee over the second and third toes rather than caving inward.",
+      "Keep hips squared as much as mobility allows instead of twisting wide.",
+      "Stay tall through the ribs and brace the abs throughout the drop.",
+      "Push the floor away evenly from the lead heel to finish."
     ],
-    pitfalls: [
-      "Twisting the front knee awkwardly.",
-      "Stepping too far across and losing balance.",
-      "Dropping the back knee hard into the floor."
-    ],
-    muscles: ["Gluteus Medius", "Quadriceps", "Adductors", "Ankle Stabilizers"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Letting the front knee collapse inward (valgus) at the bottom.",
+      "Rounding the lower back or leaning sharply over the front thigh.",
+      "Bouncing off the rear knee or slamming it into the floor.",
+      "Stepping too narrow, which forces excessive knee shear."
+    ]
   },
+
   "Elevated Shrimp Squats": {
-    setup: "Stand on one leg and hold your rear foot or ankle behind you with one or both hands.",
-    steps: [
-      "Lower until your back knee lightly kisses the floor while keeping your torso balanced.",
-      "Pause without bouncing.",
-      "Press up through your standing heel to full leg extension."
+    movementType: "Dynamic Reps",
+    equipment: "Elevated Surface (Bench, Plyo Box, or Chair) and Mat",
+    musclesTargeted: ["Quadriceps", "Gluteus Maximus", "Core"],
+    setup:
+      "Stand facing away from an elevated surface with your working foot planted firmly and your non-working foot resting on the top edge or instep behind you. Brace your core and hold hands at chest height or forward for counterbalance.",
+    execution: [
+      "Unlock the hip and knee together, lowering your rear knee straight toward the floor or mat beside the elevation.",
+      "Descend until your rear knee touches down lightly or your hamstring covers your calf.",
+      "Keep your shin on the working leg traveling naturally forward without lifting the heel.",
+      "Press through the working foot and lift the chest to return to full hip and knee extension."
     ],
-    cues: [
-      "Lean slightly forward to balance the hip hinge.",
-      "Keep the standing knee tracking over the toes.",
-      "Control the descent."
+    formCues: [
+      "Keep weight anchored across the whole working foot, especially the heel and big-toe base.",
+      "Reach hands forward slightly as you descend to balance the torso.",
+      "Stay square through the pelvis without hiking the rear hip.",
+      "Control the touch-down so the knee stays light on the floor."
     ],
-    pitfalls: [
-      "Slamming the rear knee into the floor.",
-      "Losing grip on the rear foot.",
-      "Collapsing the front knee inward."
-    ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Ankle Stabilizers", "Core"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Peeling the front heel off the floor at the bottom.",
+      "Folding aggressively at the waist instead of bending the knee.",
+      "Pushing off the elevated rear foot to cheat the ascent.",
+      "Letting the working knee cave inward."
+    ]
   },
+
   "Assisted Dragon Squat": {
-    setup: "Stand on one leg beside a vertical pole, strap, or rig holding it lightly with one hand.",
-    steps: [
-      "Lower into a single-leg squat while sweeping your rear leg behind your standing leg.",
-      "Hold the bottom briefly with control.",
-      "Use minimal arm assistance to return to standing."
+    movementType: "Dynamic Reps",
+    equipment: "Vertical Support (Rack, Pole, or Doorframe) and Mat",
+    musclesTargeted: ["Quadriceps", "Hip Flexors", "Gluteus Maximus"],
+    setup:
+      "Stand next to a vertical support so you can hold it lightly with one or both hands at waist-to-chest height. Plant one foot firmly and extend the opposite leg straight out behind you with toes pointed or tucked.",
+    execution: [
+      "Brace your core and begin sitting the hips back and down while sliding the rear leg straight back.",
+      "Continue lowering until your rear knee taps or hovers near the floor and your front knee bends deeply.",
+      "Keep your torso upright and only use enough hand tension to maintain balance.",
+      "Drive through the front foot and pull lightly on the support as needed to return to standing."
     ],
-    cues: [
-      "Let the pole guide balance, not haul your weight.",
-      "Keep your core braced.",
-      "Move smoothly."
+    formCues: [
+      "Treat the support as a spotter, not a winch—keep leg tension primary.",
+      "Allow the front knee to travel forward over the toes while keeping the heel grounded.",
+      "Keep the rear leg long and controlled rather than swinging.",
+      "Maintain a stacked ribcage over the pelvis."
     ],
-    pitfalls: [
-      "Pulling heavily with the arm on every rep.",
-      "Twisting the ankle without control.",
-      "Rushing the sweep."
-    ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Rotators", "Ankle Stabilizers"],
-    equipment: ["Vertical Pole or Strap"]
+    commonPitfalls: [
+      "Yanking with the arms to haul yourself out of the bottom.",
+      "Letting the rear leg bend and turn into a sloppy lunge.",
+      "Dropping the chest into a rounded crunch.",
+      "Lifting the front heel early."
+    ]
   },
+
   "Box Dragon Squat Negatives": {
-    setup: "Stand on one leg above a low box or target with arms ready for balance.",
-    steps: [
-      "Lower over 4 seconds while sweeping your free leg behind into the dragon squat position.",
-      "Touch the target softly at the bottom.",
-      "Stand back up with assistance if needed to reset."
+    movementType: "Dynamic Reps",
+    equipment: "Box or Bench and Mat",
+    musclesTargeted: ["Quadriceps", "Gluteus Maximus", "Hip Flexors"],
+    setup:
+      "Stand in front of a low-to-mid box with one foot planted and the other leg extended behind you. Brace your midsection and set your hands at chest height or out in front for balance.",
+    execution: [
+      "Initiate the descent by unlocking the hip and knee while extending the rear leg straight back.",
+      "Lower under smooth, continuous control until your glutes lightly touch the box without plopping.",
+      "Pause briefly on the box while keeping your torso tall and rear leg extended.",
+      "Reset both feet on the floor (or switch legs) to stand up before starting the next negative."
     ],
-    cues: [
-      "Own the eccentric through the deepest angle.",
-      "Keep your torso upright.",
-      "Count steadily."
+    formCues: [
+      "Resist gravity evenly from top to bottom—no sudden drops in the last quarter.",
+      "Keep the front knee tracking cleanly in line with the toes.",
+      "Stay tall through the collarbones as the rear leg reaches back.",
+      "Use a light box tap rather than sitting dead weight."
     ],
-    pitfalls: [
-      "Dropping into the final inches.",
-      "Losing balance and twisting the knee.",
-      "Skipping the reset."
-    ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Ankle Stabilizers", "Core"],
-    equipment: ["Low Box or Target"]
+    commonPitfalls: [
+      "Free-falling onto the box once fatigue hits.",
+      "Rounding the upper back to chase depth.",
+      "Pulling the rear knee underneath the hips early.",
+      "Letting the front heel pop off the ground."
+    ]
   },
+
   "Freestanding Dragon Squat": {
-    setup: "Balance on one leg in an open space with your arms extended forward or out for counterbalance.",
-    steps: [
-      "Sweep your free leg behind and across as you lower into a deep single-leg squat.",
-      "Pause briefly at the bottom with control.",
-      "Drive through your working foot to return to standing."
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Quadriceps", "Hip Flexors", "Gluteus Maximus", "Core"],
+    setup:
+      "Stand tall with feet hip-width apart, core braced, and arms extended forward or held at chest height for counterbalance. Shift your weight onto your working leg and reach the non-working leg straight back.",
+    execution: [
+      "Lower your hips smoothly by bending the front knee and extending the rear leg straight out behind you.",
+      "Descend until the rear knee kisses or hovers just above the floor while the working hamstring folds deep.",
+      "Hold the bottom position briefly with zero bounce and balanced weight.",
+      "Drive through the working foot and counter-swing the arms subtly to stand back to tall alignment."
     ],
-    cues: [
-      "Stay active through your toes and mid-foot.",
-      "Keep your abs engaged throughout the sweep.",
-      "Control the ascent."
+    formCues: [
+      "Counterbalance smoothly with your arms and torso without collapsing.",
+      "Keep the rear leg actively extended and off the floor for control.",
+      "Track the front knee forward over the midfoot with the heel glued down.",
+      "Stay braced through the obliques to stop hip drift."
     ],
-    pitfalls: [
-      "Falling backward without counterbalance.",
-      "Knee caving inward.",
-      "Bouncing off the bottom."
-    ],
-    muscles: ["Quadriceps", "Gluteus Maximus", "Hip Rotators", "Core"],
-    equipment: ["Floor"]
+    commonPitfalls: [
+      "Losing balance and twisting the hips open at the bottom.",
+      "Bouncing off the rear knee to rebound upward.",
+      "Letting the working knee collapse inward on the drive up.",
+      "Rounding the spine so the chest caves into the thigh."
+    ]
   },
 
   // ==========================================
