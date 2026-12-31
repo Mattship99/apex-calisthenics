@@ -2500,104 +2500,126 @@ export const EXERCISE_GUIDES = {
   },
 
   "Reverse Crunches": {
-    setup: "Lie flat on your back with knees bent, hands lightly anchored at your sides or on a bench, and lower back pressed down.",
-    steps: [
-      "Curl your pelvis and hips off the floor to bring your knees toward your chest.",
-      "Pause briefly at the top without swinging your legs.",
-      "Lower smoothly without letting your lower back arch off the floor."
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Rectus Abdominis", "Lower Abs", "Hip Flexors"],
+    setup:
+      "Lie flat on your back with arms resting along your sides, palms down, and ribs gently pulled toward your pelvis. Lift your feet off the floor with knees bent around 90 degrees over your hips.",
+    execution: [
+      "Brace your midsection and curl your tailbone off the mat, lifting your hips slightly toward your chest without swinging.",
+      "Pause briefly at the top while keeping your lower back rounded and upper shoulders grounded.",
+      "Lower your hips and knees under control until your heels hover just above the floor without letting your lower back arch."
     ],
-    cues: [
-      "Focus on curling the tailbone up.",
-      "Keep the motion compact and controlled.",
-      "Exhale on the curl."
+    formCues: [
+      "Roll the pelvis up with your abs rather than kicking your knees toward your face.",
+      "Keep your neck relaxed and head resting lightly on the floor.",
+      "Move in a compact arc so the lower abs stay loaded instead of the hip flexors."
     ],
-    pitfalls: [
-      "Swinging legs overhead and crashing down.",
-      "Arching the lumbar spine on the descent.",
-      "Using hip flexors instead of lower abs."
-    ],
-    muscles: ["Rectus Abdominis", "Transverse Abdominis", "Hip Flexors"],
-    equipment: ["Floor or Mat"]
+    commonPitfalls: [
+      "Swinging the legs back and forth for momentum.",
+      "Allowing the lumbar spine to slam or arch off the mat.",
+      "Pulling with the neck or shrugging the shoulders."
+    ]
   },
+
   "Ab Wheel / Ring Rollouts (Knees)": {
-    setup: "Kneel on a pad with hands on an ab wheel or low rings under your shoulders and pelvis tucked.",
-    steps: [
-      "Roll forward slowly as far as you can without letting your hips drop or lower back arch.",
-      "Hold the end range briefly.",
-      "Pull back to the start using your abs and lats."
+    movementType: "Dynamic Reps",
+    equipment: "Ab Wheel or Gymnastics Rings and Mat",
+    musclesTargeted: ["Rectus Abdominis", "Transverse Abdominis", "Latissimus Dorsi"],
+    setup:
+      "Kneel on a padded mat with knees hip-width apart and grip the ab wheel or low rings directly under your shoulders. Tuck your pelvis slightly and brace your core before rolling.",
+    execution: [
+      "Push the wheel or rings forward in a straight line, extending your hips and shoulders together while keeping your ribs locked down.",
+      "Stop at your deepest controlled reach where your torso stays straight and your lower back does not sag.",
+      "Pull through your lats and abs to drag the wheel or rings back under your shoulders without sitting your hips back."
     ],
-    cues: [
-      "Keep your ribs locked down toward your pelvis.",
-      "Shorten the range if you feel your lower back.",
-      "Exhale as you pull back."
+    formCues: [
+      "Keep a straight line from knees to hips to shoulders throughout the reach.",
+      "Engage your lats like you're bending the bar or straps inward.",
+      "Stop early if you feel your lower back start to dip."
     ],
-    pitfalls: [
-      "Arching into a cobra/bridge at the bottom.",
-      "Sitting the hips back into a child's pose instead of rolling out.",
-      "Rushing the return."
+    commonPitfalls: [
+      "Letting the lower back sag or hyperextend at the bottom.",
+      "Sitting the hips back onto the heels on the return.",
+      "Drifting the wheel or rings off to one side."
     ],
-    muscles: ["Rectus Abdominis", "Latissimus Dorsi", "Serratus Anterior", "Core"],
-    equipment: ["Ab Wheel or Rings", "Knee Pad"]
+    tendonJointNote:
+      "Deep rollouts place heavy shear on the shoulders, elbows, and wrists—keep the range modest until your lats and core hold the line effortlessly."
   },
+
   "Tuck Dragon Flag Raises": {
-    setup: "Lie on a bench holding a firm anchor behind your head with your knees tucked toward your chest.",
-    steps: [
-      "Pivot on your upper back and shoulders to lift your tucked hips vertically.",
-      "Hold the top briefly without resting weight on your neck.",
-      "Lower slowly back down under control."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Lie on your back on a bench and grip the edge or anchor firmly behind your head with locked elbows and packed shoulders. Pull your knees tight to your chest to start with your hips lifted slightly.",
+    execution: [
+      "Brace your core and drive your hips upward until your upper back and shoulders support your weight in a tight tuck.",
+      "Lower your tucked hips in a straight, controlled diagonal line toward the bench without letting your knees drop toward your face.",
+      "Hover just above the bench with your core braced, then press back up into the tuck."
     ],
-    cues: [
-      "Keep tension through your arms and upper back.",
-      "Do not stack weight onto the cervical spine.",
-      "Control the descent."
+    formCues: [
+      "Keep your shoulders pinned and anchored—don't roll onto your neck.",
+      "Maintain a fixed knee-to-chest angle so the tuck doesn't open early.",
+      "Control the descent with your abs rather than dropping with gravity."
     ],
-    pitfalls: [
-      "Rolling too far onto the neck.",
-      "Crashing down at the bottom.",
-      "Letting grip slip."
+    commonPitfalls: [
+      "Unfolding the tuck halfway down and losing leverage.",
+      "Letting the lower back arch as the hips descend.",
+      "Pulling on the anchor with bent, flaring elbows."
     ],
-    muscles: ["Rectus Abdominis", "Upper Back", "Core"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Anchoring overhead with body weight through the arms stresses the shoulders and elbows—keep a strong grip and stay off the cervical spine."
   },
+
   "Straddle Dragon Flag Hold": {
-    setup: "Raise up into a dragon flag position on a bench and open your legs wide into a straddle.",
-    steps: [
-      "Hold a rigid horizontal or angled hover with abs and glutes locked.",
-      "Breathe in short braces.",
-      "Lower smoothly or bring legs together to exit."
+    movementType: "Isometric Hold",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Lie on your back with a firm two-hand grip behind your head and shoulders packed into the bench. Drive your hips up and spread your legs wide into a straddle with knees locked and toes pointed.",
+    execution: [
+      "Press your upper back and shoulders into the bench to stack your hips, ribs, and straddled legs into one rigid diagonal or horizontal plane.",
+      "Hold the position by squeezing your glutes, bracing your abs hard, and keeping your neck neutral off the pad.",
+      "To exit, lower your hips smoothly toward the bench with control before bending your knees or releasing your grip."
     ],
-    cues: [
-      "Keep your body line straight from shoulders to hips.",
-      "Grip the anchor tightly.",
-      "Avoid sagging."
+    formCues: [
+      "Keep your hips in line with your shoulders—avoid piking at the waist.",
+      "Lock the knees and actively reach through both heels or toes.",
+      "Anchor your grip steadily to prevent sliding off the bench."
     ],
-    pitfalls: [
-      "Dropping at the hips.",
-      "Losing shoulder stability.",
-      "Holding breath."
+    commonPitfalls: [
+      "Dropping the hips into a banana arch.",
+      "Allowing the legs to sag below the torso line.",
+      "Shifting weight onto the neck instead of the upper back."
     ],
-    muscles: ["Obliques", "Rectus Abdominis", "Adductors", "Core"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Long-lever isometric tension pulls hard on the shoulder capsules and elbow tendons—exit immediately if you feel pinching."
   },
+
   "Single-Leg Dragon Flag Lowers": {
-    setup: "Start vertical on your upper back holding a firm anchor behind your head.",
-    steps: [
-      "Lower slowly with asymmetric leg control while resisting any pelvic twist.",
-      "Pause briefly before touching down.",
-      "Return to vertical and alternate leg emphasis across sets."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Lie on your back with a solid grip behind your head and shoulders braced against the bench. Lift your hips into a vertical candlestick, keeping one leg extended straight up and the other tucked or held slightly forward/back.",
+    execution: [
+      "Brace your core and lower your body as one rigid plank from shoulders to extended leg, keeping your hips squared.",
+      "Stop just above the bench before your lower back loses tension or your hips twist.",
+      "Return to the top by driving your hips back up—or reset with both feet on the bench—before switching legs."
     ],
-    cues: [
-      "Keep hips squared to the ceiling.",
-      "Brace your obliques hard.",
-      "Lower evenly."
+    formCues: [
+      "Keep both hip bones level so the pelvis doesn't rotate.",
+      "Move the torso and extended leg together like a single lever.",
+      "Stay tight through the ribs from the very first inch of the descent."
     ],
-    pitfalls: [
-      "Twisting the pelvis to one side.",
-      "Dropping fast in the second half.",
-      "Neck strain."
+    commonPitfalls: [
+      "Piking at the hips instead of lowering as a straight board.",
+      "Twisting the pelvis toward the tucked leg's side.",
+      "Free-falling the final few inches onto the bench."
     ],
-    muscles: ["Rectus Abdominis", "Obliques", "Core"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Asymmetric leverage increases torque on the shoulder stabilizers and elbows—keep reps controlled and avoid jerky saves at the bottom."
   },
 
   "Full Dragon Flag Negatives": {
