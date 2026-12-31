@@ -1149,105 +1149,169 @@ export const EXERCISE_GUIDES = {
       "High-load dynamic pulling from a full lever taxes the biceps tendons, elbows, and shoulders—keep reps crisp and stop if elbow or shoulder pain develops."
   },
 
-  "German Hang": {
-    setup: "Grip gymnastics rings or a pull-up bar and rotate backward through an inverted hang until your arms extend behind you.",
-    steps: [
-      "Lower only to a comfortable shoulder-extension range under full control.",
-      "Hold calmly and breathe slowly without forcing end-range pain.",
-      "Return carefully through the inverted hang to the start."
+ "German Hang": {
+    movementType: "Isometric Hold",
+    equipment: ["Gymnastics Rings or Pull-Up Bar"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Pectorals",
+      "Biceps Tendons",
+      "Thoracic Spine & Scapular Stabilizers"
     ],
-    cues: [
-      "Warm up shoulders and biceps thoroughly first.",
-      "Keep a light engagement so joints do not collapse.",
-      "Start with short holds."
+    setup:
+      "Grip the rings or bar with a shoulder-width overhand grip and thumbs wrapped around. Start from a supported tuck or bent-knee position so you can lower into the shoulder-extension stretch without dropping.",
+    execution: [
+      "1. Tuck your knees tightly to your chest and pull your hips up and through your arms until your torso passes beneath the grip line.",
+      "2. Slowly lower your hips backward and down while keeping your elbows locked or only slightly softened within a comfortable range.",
+      "3. Hold the hang with your chest open, feet supported on the floor or knees tucked if needed, and your shoulders relaxed away from your ears.",
+      "4. To exit safely, pull your knees back toward your chest and reverse the rotation smoothly back to a normal hang."
     ],
-    pitfalls: [
-      "Forcing deep range with cold shoulders or biceps.",
-      "Dropping feet suddenly.",
-      "Ignoring sharp anterior shoulder or elbow pain."
+    keyFormCues: [
+      "Enter and exit slowly—never drop straight into the stretch.",
+      "Keep your grip secure and thumbs wrapped to prevent slipping.",
+      "Let the stretch build gradually across the chest and front shoulders.",
+      "Use foot or knee support on the floor to regulate depth."
     ],
-    muscles: ["Anterior Deltoids", "Pectorals", "Biceps Brachii", "Shoulder Capsule"],
-    equipment: ["Rings or Pull-Up Bar"]
+    commonPitfalls: [
+      "Dropping uncontrollably into a deep hang with cold shoulders.",
+      "Forcing full leg extension before shoulder mobility and tendon tolerance are ready.",
+      "Twisting one shoulder deeper than the other under load.",
+      "Exiting by letting go abruptly instead of tucking back out."
+    ],
+    tendonJointNote:
+      "Deep shoulder extension places heavy stretch and shear on the anterior shoulder capsule, biceps tendons, and elbows—keep holds short and stop immediately at sharp joint pain."
   },
+
   "Skin the Cat": {
-    setup: "Hang from rings or a bar, tuck your knees to your chest, and pull through to an inverted hang.",
-    steps: [
-      "Rotate backward into a controlled German hang.",
-      "Reverse the motion back through the inverted hang to a dead hang.",
-      "Keep elbows straight and tempo steady throughout."
+    movementType: "Dynamic Reps",
+    equipment: ["Gymnastics Rings or Pull-Up Bar"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Core & Hip Flexors",
+      "Lats",
+      "Shoulder Mobility Stabilizers"
     ],
-    cues: [
-      "Use a slight tuck if straight-body rotation feels too stiff.",
-      "Control both directions.",
-      "Keep grip firm."
+    setup:
+      "Grip the rings or bar at shoulder width with an overhand grip and thumbs wrapped around. Hang with straight arms, brace your abs, and pull your knees up toward your chest.",
+    execution: [
+      "1. Tuck your knees tightly and lift your hips up and backward into an inverted hang with your elbows straight.",
+      "2. Thread your tucked legs through your arms and lower your hips smoothly toward a German hang to your comfortable depth.",
+      "3. Pause briefly without bouncing, then engage your abs and lats to pull your knees back through your arms to the inverted hang.",
+      "4. Lower your hips slowly back to a vertical dead hang before starting the next rep."
     ],
-    pitfalls: [
-      "Rushing the flip and tugging the shoulders.",
-      "Losing grip at the bottom.",
-      "Letting legs whip around."
+    keyFormCues: [
+      "Keep your knees tucked close to your chest to control the rotation.",
+      "Move at a steady, deliberate pace through both directions.",
+      "Maintain active shoulder support rather than going completely limp.",
+      "Finish every rep cleanly back in a straight-arm hang."
     ],
-    muscles: ["Anterior Deltoids", "Latissimus Dorsi", "Core", "Forearm Flexors"],
-    equipment: ["Rings or Pull-Up Bar"]
+    commonPitfalls: [
+      "Swinging or kicking the legs to whip through the rotation.",
+      "Lowering too deep at the bottom and losing control on the way back up.",
+      "Bending the elbows abruptly to yank out of the German hang.",
+      "Rushing the exit and dropping off the bar."
+    ],
+    tendonJointNote:
+      "Rotating through end-range shoulder extension stresses the biceps tendons, elbows, and front deltoids—warm up thoroughly and limit depth if you feel pinching."
   },
+
   "Tuck Back Lever Hold": {
-    setup: "Rotate through an inverted hang into a horizontal back lever with knees tucked tightly to your chest.",
-    steps: [
-      "Keep your elbows locked straight and your hips level with your shoulders.",
-      "Maintain a slight posterior pelvic tilt to protect your lower back.",
-      "Lower smoothly back through the hang when finished."
+    movementType: "Isometric Hold",
+    equipment: ["Gymnastics Rings or Pull-Up Bar"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Core & Lower Back",
+      "Lats",
+      "Biceps Tendons"
     ],
-    cues: [
-      "Push through the palms to support the lever.",
-      "Keep ribs tucked.",
-      "Breathe calmly."
+    setup:
+      "Grip the rings or bar at shoulder width with an overhand grip and thumbs wrapped around. Invert with tucked knees and thread your hips backward through your arms into a controlled German hang.",
+    execution: [
+      "1. Brace your abs and glutes as you lift your hips upward until your back sits roughly parallel to the floor.",
+      "2. Keep your knees tucked tightly toward your chest with your elbows locked straight and shoulders pressed away from your ears.",
+      "3. Hold the horizontal tuck with a neutral-to-slightly-rounded lower back and steady grip tension.",
+      "4. To exit safely, lower your hips smoothly down through a brief tuck hang and pull back out to a vertical hang."
     ],
-    pitfalls: [
-      "Over-arching the lower back.",
-      "Unlocking the elbows.",
-      "Dropping straight out of the hold."
+    keyFormCues: [
+      "Lock your elbows completely and push down through your palms.",
+      "Brace your core and glutes so your hips do not sag toward the floor.",
+      "Keep your knees tight to shorten the lever arm.",
+      "Lower out of the hold gradually rather than dropping."
     ],
-    muscles: ["Biceps Brachii", "Anterior Deltoids", "Core", "Lower Back"],
-    equipment: ["Rings or Pull-Up Bar"]
+    commonPitfalls: [
+      "Dropping the hips below shoulder height and hanging in an uncontrolled arch.",
+      "Unlocking the elbows to relieve shoulder tension.",
+      "Letting the knees drift away from the chest, increasing torque.",
+      "Shrugging the shoulders up into the ears."
+    ],
+    tendonJointNote:
+      "Straight-arm back lever holds load the distal biceps tendons, elbows, and anterior shoulders heavily—stop holds before form breaks and avoid training through elbow ache."
   },
+
   "Straddle Back Lever Hold": {
-    setup: "Extend from a tucked back lever into a horizontal back lever with your legs spread wide.",
-    steps: [
-      "Keep elbows locked, toes pointed, and torso flat.",
-      "Engage glutes and abs so your hips do not sag.",
-      "Return safely through the inverted hang."
+    movementType: "Isometric Hold",
+    equipment: ["Gymnastics Rings or Pull-Up Bar"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Core & Lower Back",
+      "Glutes & Hamstrings",
+      "Biceps Tendons"
     ],
-    cues: [
-      "Stay active through the shoulders.",
-      "Keep legs evenly spread.",
-      "Avoid lumbar hyperextension."
+    setup:
+      "Grip the rings or bar at shoulder width with an overhand grip and thumbs wrapped around. Rotate smoothly from an inverted hang into a horizontal tuck back lever with straight elbows.",
+    execution: [
+      "1. Extend your hips backward while spreading your legs wide into a straddle with knees locked and toes pointed.",
+      "2. Align your shoulders, hips, and heels parallel to the floor, squeezing your glutes and abs to prevent lumbar arching.",
+      "3. Hold the straddle motionless with locked elbows and active scapular depression.",
+      "4. To exit safely, bring your legs back into a tuck and lower smoothly out of the lever."
     ],
-    pitfalls: [
-      "Letting hips drop below shoulder line.",
-      "Bending elbows under load.",
-      "Rushing the exit."
+    keyFormCues: [
+      "Squeeze your glutes and lock both knees to hold the legs level.",
+      "Keep your elbows straight and push down through your hands.",
+      "Brace your midsection so your lower back does not hyperextend.",
+      "Tuck before exiting to keep the descent controlled."
     ],
-    muscles: ["Biceps Brachii", "Anterior Deltoids", "Core", "Glutes"],
-    equipment: ["Rings or Pull-Up Bar"]
+    commonPitfalls: [
+      "Letting the hips sink below horizontal into a deep arch.",
+      "Softening the elbows under the wider lever.",
+      "Closing the straddle inward or piking the hips upward.",
+      "Exiting straight from full extension with a sudden drop."
+    ],
+    tendonJointNote:
+      "Longer horizontal levering increases shear on the biceps tendons, elbows, and front deltoids—keep holds short and discontinue at any sharp joint pain."
   },
+
   "Full Back Lever Hold": {
-    setup: "Rotate into a horizontal back lever with legs together, straight, and toes pointed.",
-    steps: [
-      "Hold a rigid horizontal body line from wrists to toes with locked elbows.",
-      "Breathe steadily under tension.",
-      "Lower under control back to a hang."
+    movementType: "Isometric Hold",
+    equipment: ["Gymnastics Rings or Pull-Up Bar"],
+    musclesTargeted: [
+      "Anterior Deltoids",
+      "Core & Lower Back",
+      "Glutes & Quads",
+      "Biceps Tendons"
     ],
-    cues: [
-      "Squeeze glutes and abs to protect the spine.",
-      "Keep elbows locked.",
-      "Stay centered over your grip."
+    setup:
+      "Grip the rings or bar at shoulder width with an overhand grip and thumbs wrapped around. Enter from a tuck or straddle back lever with locked elbows, braced abs, and active shoulders.",
+    execution: [
+      "1. Bring your legs together with knees locked and toes pointed until your body forms one straight horizontal line.",
+      "2. Squeeze your glutes, abs, and quads hard so your ankles, hips, and shoulders stay level parallel to the floor.",
+      "3. Hold steady with locked elbows, depressed shoulders, and a neutral neck aligned with your spine.",
+      "4. To exit safely, tuck your knees or lower smoothly through a straddle before returning to a vertical hang."
     ],
-    pitfalls: [
-      "Banana-arching the back.",
-      "Bending knees or ankles.",
-      "Dropping out of the hold."
+    keyFormCues: [
+      "Squeeze glutes and abs together to keep the plank flat from head to toes.",
+      "Maintain 100% straight elbows and steady downward pressure.",
+      "Avoid over-arching the lower back to compensate for fatigue.",
+      "Exit via a controlled tuck rather than dropping out."
     ],
-    muscles: ["Biceps Brachii", "Anterior Deltoids", "Core", "Glutes"],
-    equipment: ["Rings or Pull-Up Bar"]
+    commonPitfalls: [
+      "Sagging at the hips and arching the lower back into a banana shape.",
+      "Bending the elbows slightly to offload the biceps tendons.",
+      "Piking the hips upward above the shoulders.",
+      "Losing grip tension or dropping abruptly at the end of the hold."
+    ],
+    tendonJointNote:
+      "Peak straight-arm extension torque stresses the biceps tendons, wrists, elbows, and anterior shoulders—approach with thorough warm-ups and stop immediately at sharp tendon pain."
   },
 
   "Chest-To-Bar Pull-Ups": {
