@@ -27,12 +27,12 @@ export const EXERCISE_GUIDES = {
   "Strict Standard Push-Ups": {
     movementType: "Dynamic Reps",
     equipment: ["Floor or Mat"],
-    musclesTargeted: ["Chest (Pectorals)", "Triceps", "Anterior Deltoids", "Core"],
+    musclesTargeted: [" (Pectorals)", "Triceps", "Anterior Deltoids", "Core"],
     setup: "Start in a high plank with hands planted directly under your shoulders and feet together or hip-width apart. Tuck your pelvis slightly under to flatten your lower back, squeeze your glutes and quads hard, and press the floor away to spread your shoulder blades.",
     execution: [
       "Initiate the descent by bending your elbows backward and slightly out at roughly a 45-degree angle relative to your ribcage.",
-      "Shift your weight slightly forward as you lower so your nose and chest move past your fingertips rather than dropping straight between your wrists.",
-      "Lower until your chest lightly taps the floor while keeping your hips and thighs elevated off the ground.",
+      "Shift your weight slightly forward as you lower so your nose and  move past your fingertips rather than dropping straight between your wrists.",
+      "Lower until your  lightly taps the floor while keeping your hips and thighs elevated off the ground.",
       "Press evenly through your palms to straighten your arms completely, ending with a slight rounding (protraction) of the upper back at the top."
     ],
     cues: [
@@ -1315,104 +1315,166 @@ export const EXERCISE_GUIDES = {
   },
 
   "Chest-To-Bar Pull-Ups": {
-    setup: "Grip the pull-up bar slightly wider than shoulder-width in a dead hang with core braced.",
-    steps: [
-      "Pull explosively by driving your elbows down and back.",
-      "Touch your upper chest or sternum to the bar.",
-      "Lower smoothly back to full arm extension."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Upper Back & Rhomboids",
+      "Biceps",
+      "Rear Deltoids"
     ],
-    cues: [
-      "Lean back slightly at the top to clear room for your chest.",
-      "Pull through the elbows, not just the hands.",
-      "Reset to a dead hang."
+    setup:
+      "Grip the pull-up bar slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Start from a dead hang with elbows fully straight, legs straight or lightly braced, and shoulders quiet.",
+    execution: [
+      "1. Depress and retract your shoulder blades to initiate the pull without swinging your hips.",
+      "2. Drive your elbows forcefully down and slightly back as you arch your upper chest slightly toward the bar.",
+      "3. Pull all the way until your lower sternum or upper chest touches or grazes the bar with shoulders held down.",
+      "4. Lower yourself under control until your elbows lock out straight in a dead hang before starting the next rep."
     ],
-    pitfalls: [
-      "Stopping at chin height.",
-      "Excessive kipping that loses control.",
-      "Shrugging on the descent."
+    keyFormCues: [
+      "Pull your elbows behind your torso rather than stopping when your chin passes the bar.",
+      "Keep a slight, controlled thoracic extension at the top to meet the bar.",
+      "Brace your core and glutes so your legs do not kick forward.",
+      "Lower all the way to full straight-arm lockout between reps."
     ],
-    muscles: ["Latissimus Dorsi", "Middle Trapezius", "Rhomboids", "Biceps Brachii"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Stopping at chin height instead of finishing the pull to the chest.",
+      "Kipping or throwing the knees up to steal momentum.",
+      "Shrugging the shoulders into the ears at peak height.",
+      "Dropping abruptly out of the top instead of controlling the descent."
+    ]
   },
+
   "Straight Bar Dips": {
-    setup: "Support yourself above a straight bar with hands shoulder-width apart, arms locked, and shoulders depressed.",
-    steps: [
-      "Lean slightly forward and lower until your chest nears the bar.",
-      "Keep your elbows tucked back rather than flaring out.",
-      "Press back up to full lockout."
+    movementType: "Dynamic Reps",
+    equipment: ["Straight Pull-Up Bar or Low Bar"],
+    musclesTargeted: [
+      "Triceps",
+      "Lower Chest",
+      "Anterior Deltoids",
+      "Core & Serratus"
     ],
-    cues: [
-      "Keep your torso slightly angled forward to clear the bar.",
-      "Control the bottom depth.",
-      "Lock out firmly at the top."
+    setup:
+      "Place your hands shoulder-width apart on a straight bar with wrists stacked and thumbs wrapped around. Press up to full elbow lockout with your shoulders depressed and legs slightly forward to clear the bar.",
+    execution: [
+      "1. From the locked-out support position, lean your torso slightly forward as you bend your elbows straight back.",
+      "2. Lower your body under control until your shoulders drop near or slightly below bar height and your elbows reach roughly 90 degrees.",
+      "3. Pause briefly without bouncing while keeping your forearms vertical and ribs tucked.",
+      "4. Press forcefully through your palms to extend your elbows back to full lockout with your shoulders packed down."
     ],
-    pitfalls: [
-      "Hitting your chin or collarbone on the bar.",
-      "Flaring elbows straight out.",
-      "Half-repping."
+    keyFormCues: [
+      "Shift your hips slightly forward so your body clears the bar on the way down.",
+      "Keep your elbows tracking back along your ribs rather than flaring wide.",
+      "Maintain a slight forward torso lean to protect the front of the shoulders.",
+      "Lock the elbows out completely at the top of every rep."
     ],
-    muscles: ["Triceps Brachii", "Lower Pectorals", "Anterior Deltoids", "Core"],
-    equipment: ["Straight Bar"]
+    commonPitfalls: [
+      "Staying strictly vertical and scraping the chin or chest against the bar.",
+      "Flaring the elbows out to the sides at the bottom.",
+      "Bouncing out of the deepest dip position.",
+      "Cutting the top short without locking out the elbows."
+    ],
+    tendonJointNote:
+      "Deep straight-bar pressing places heavy stretch and shear on the front shoulder capsule, sternum, and elbows—limit depth if you feel anterior shoulder pinching."
   },
+
   "Kipping Cast Drills": {
-    setup: "Hang from the pull-up bar with a firm overhand grip and feet together.",
-    steps: [
-      "Drive your chest forward into a gentle arch, then snap your hips and knees upward into a hollow swing.",
-      "Press down on the bar as your hips rise to practice muscle-up timing.",
-      "Control the swing back to neutral without letting it grow wild."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Core & Hip Flexors",
+      "Forearms & Grip",
+      "Shoulder Stabilizers"
     ],
-    cues: [
-      "Keep swings small and disciplined.",
-      "Stay active in your grip.",
-      "Stop before losing control."
+    setup:
+      "Grip the pull-up bar slightly wider than shoulder width with an overhand grip and thumbs wrapped around. Start in a dead hang with enough clearance so your feet do not touch the ground during swings.",
+    execution: [
+      "1. Push your chest slightly forward and drive your hips back into a hollow-to-arch swing while keeping your elbows straight.",
+      "2. As your body swings forward, snap your hips and toes upward and slightly back (the cast), pressing your lats down against the bar.",
+      "3. Hold the brief float at the top of the cast with your shoulders engaged and elbows locked or barely softened.",
+      "4. Absorb the return swing smoothly back into a controlled hollow hang to reset for the next drill rep."
     ],
-    pitfalls: [
-      "Over-swinging and peeling off the bar.",
-      "Bending arms too early in the swing.",
-      "Ignoring shoulder fatigue."
+    keyFormCues: [
+      "Keep your arms long and active—the power comes from hip drive and lat tension.",
+      "Connect the arch and hollow phases smoothly rather than jerking at the ends.",
+      "Cast your hips up and toward the bar, not straight out horizontally.",
+      "Stay tight through your abs so your lower back does not snap."
     ],
-    muscles: ["Core", "Hip Flexors", "Latissimus Dorsi", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Bending the elbows early and turning the cast into a premature bent-arm pull.",
+      "Over-arching the lower back with a loose core during the swing.",
+      "Losing grip tension at the peak of the cast.",
+      "Letting the swing get wild and twisting sideways."
+    ],
+    tendonJointNote:
+      "Dynamic momentum swings load the shoulder capsule, biceps tendons, and grip—build strict hang and pull control first and stop if grip or shoulder irritation develops."
   },
+
   "Band-Assisted Bar Muscle-Up": {
-    setup: "Loop a heavy resistance band over the pull-up bar and place one foot or knee securely inside.",
-    steps: [
-      "Pull high and lean your chest over the bar.",
-      "Roll your wrists and elbows forward over the bar through the transition.",
-      "Press out to full lockout in a straight-bar support."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar", "Resistance Band"],
+    musclesTargeted: [
+      "Lats",
+      "Triceps",
+      "Upper Chest & Anterior Deltoids",
+      "Core"
     ],
-    cues: [
-      "Use a false or strong grip that allows clean turnover.",
-      "Keep your knees slightly forward as you transition.",
-      "Finish the dip lockout."
+    setup:
+      "Loop a resistance band securely around the pull-up bar and place one foot or knee inside the bottom loop. Grip the bar slightly wider than shoulder width with a false grip or standard overhand grip and elbows locked.",
+    execution: [
+      "1. Start from a controlled hang with light band tension and engage your lats to pull your chest high toward the bar.",
+      "2. As your chest passes bar height, lean your torso forward over the bar and roll your wrists so your forearms move above the bar.",
+      "3. Catch briefly in the straight-bar dip support position with your shoulders packed down.",
+      "4. Press to full elbow lockout, then lower smoothly through the dip and pull back down to a straight-arm hang."
     ],
-    pitfalls: [
-      "Pulling straight up without shifting chest forward.",
-      "Chicken-winging one elbow way ahead of the other.",
-      "Skipping the dip press at the top."
+    keyFormCues: [
+      "Pull high to the lower chest before attempting to transition over the bar.",
+      "Drive your head and chest forward through the window as your elbows lift.",
+      "Keep the band controlled on the descent so it does not snap you upward.",
+      "Finish every rep with locked elbows in a clean support."
     ],
-    muscles: ["Latissimus Dorsi", "Pectorals", "Triceps Brachii", "Core"],
-    equipment: ["Pull-Up Bar", "Heavy Resistance Band"]
+    commonPitfalls: [
+      "Trying to pull over the bar from chin height and chicken-winging one elbow at a time.",
+      "Using an overly heavy band that yanks the body out of alignment.",
+      "Swinging excessively and losing control of the transition.",
+      "Skipping the full lockout at the top or bottom."
+    ],
+    tendonJointNote:
+      "The transition phase puts high rotational and compressive stress on the wrists, elbows, and front shoulders—warm up thoroughly and avoid grinding uneven transitions."
   },
+
   "Strict Bar Muscle-Up": {
-    setup: "Hang from the pull-up bar with minimal swing, tight core, and a secure grip.",
-    steps: [
-      "Pull aggressively to bring your sternum and upper hips toward the bar.",
-      "Shift your wrists over the bar without dropping momentum.",
-      "Press out into a full straight-arm dip support."
+    movementType: "Dynamic Reps",
+    equipment: ["Pull-Up Bar"],
+    musclesTargeted: [
+      "Lats",
+      "Triceps",
+      "Upper Chest & Anterior Deltoids",
+      "Biceps & Core"
     ],
-    cues: [
-      "Think 'high pull, fast turnover, strong press.'",
-      "Keep elbows tucked through the transition.",
-      "Lock out completely."
+    setup:
+      "Grip the pull-up bar slightly wider than shoulder width—using a false grip or firm overhand grip—with thumbs wrapped securely. Begin from a dead hang with elbows straight, core braced, and zero kipping.",
+    execution: [
+      "1. Pull strictly and powerfully with your lats and biceps, driving your elbows back until your lower chest clears the bar.",
+      "2. Shift your shoulders smoothly forward over the bar while rotating your wrists and forearms upward into the transition.",
+      "3. Stabilize briefly at the bottom of the straight-bar dip with your chest forward and elbows tucked.",
+      "4. Press to full elbow lockout on top, then reverse the transition under control back to a dead hang."
     ],
-    pitfalls: [
-      "Starting the transition too low.",
-      "Letting legs kick wildly.",
-      "Stopping at a chest-to-bar pull-up."
+    keyFormCues: [
+      "Treat the first half as a high, strict chest-to-bar pull with quiet legs.",
+      "Roll the wrists and lean forward together so both elbows clear at the same time.",
+      "Keep your core tight to prevent swinging through the transition.",
+      "Own the lowering phase all the way back to straight arms."
     ],
-    muscles: ["Latissimus Dorsi", "Pectorals", "Triceps Brachii", "Core"],
-    equipment: ["Pull-Up Bar"]
+    commonPitfalls: [
+      "Kipping or kicking the legs to force the transition.",
+      "Pulling one arm over first and twisting the torso.",
+      "Cutting the dip lockout short at the top of the rep.",
+      "Dropping abruptly out of the transition instead of controlling the eccentric."
+    ],
+    tendonJointNote:
+      "Strict transitions demand peak tendon and joint readiness at the wrists, elbows, and anterior shoulders—keep volume low and stop immediately at sharp joint pain."
   },
 
   // ==========================================
