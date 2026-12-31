@@ -2250,205 +2250,253 @@ export const EXERCISE_GUIDES = {
   // CORE, FLAG & INVERSION FAMILY
   // ==========================================
   "Dead Hang Knee Raises": {
-    setup: "Hang from a pull-up bar with shoulders active, core braced, and legs still.",
-    steps: [
-      "Curl your pelvis upward and bring your knees toward your chest without swinging.",
-      "Pause briefly at the top.",
-      "Lower slowly back to a controlled hang."
+    movementType: "Dynamic Reps",
+    equipment: "Pull-Up Bar",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Forearms"],
+    setup:
+      "Grip a pull-up bar slightly wider than shoulder-width with an overhand grip and hang with arms locked straight. Depress your shoulders slightly away from your ears, brace your core, and keep your legs together with a slight forward hip tilt.",
+    execution: [
+      "Curl your pelvis upward as you bend your knees, lifting them toward your chest without swinging.",
+      "Pause briefly at the top with thighs tucked above parallel and lower ribs pulled down.",
+      "Lower your knees under control back to a dead hang with legs extended and shoulders packed."
     ],
-    cues: [
-      "Think 'hips curling up,' not just knees lifting.",
-      "Stop any swing before starting the next rep.",
-      "Keep shoulders packed."
+    formCues: [
+      "Think about rolling the tailbone up toward the chin, not just yanking the knees.",
+      "Keep elbows locked straight and shoulders pulled away from the ears.",
+      "Stop the swing before each rep by bracing the abs and glutes."
     ],
-    pitfalls: [
-      "Swinging back and forth for momentum.",
-      "Dropping straight down without control.",
-      "Shrugging loosely."
+    commonPitfalls: [
+      "Kipping or swinging back and forth to build momentum.",
+      "Shrugging into a loose, unbraced shoulder hang.",
+      "Dropping the legs too fast and jerking the shoulders."
     ],
-    muscles: ["Rectus Abdominis", "Hip Flexors", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    tendonJointNote:
+      "Dead hangs place high traction on the shoulders, elbows, and finger flexors—build grip and scapular tolerance gradually before adding volume."
   },
+
   "Hanging Straight-Leg Raises": {
-    setup: "Hang from a pull-up bar with straight legs, toes pointed slightly forward, and core braced.",
-    steps: [
-      "Lift your straight legs to parallel or higher with minimal momentum.",
-      "Pause briefly at the top.",
-      "Descend under control back to the hang."
+    movementType: "Dynamic Reps",
+    equipment: "Pull-Up Bar",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Obliques"],
+    setup:
+      "Take a firm overhand grip on a pull-up bar at shoulder-width and hang with straight arms. Engage your lats to pull your shoulders slightly down, lock your knees, and point your toes slightly forward.",
+    execution: [
+      "Keep your legs straight and raise them smoothly upward until they reach at least parallel or higher.",
+      "Curl the pelvis at the top to crunch the lower abs without letting the chest flare.",
+      "Lower your legs slowly along the same path until they return to a controlled hang."
     ],
-    cues: [
-      "Keep knees locked straight.",
-      "Exhale as your legs rise.",
-      "Resist swinging."
+    formCues: [
+      "Keep knees locked and ankles glued together from start to finish.",
+      "Pull the bar down slightly with your lats to anchor your torso.",
+      "Control the descent past parallel so momentum doesn't take over."
     ],
-    pitfalls: [
-      "Bending the knees halfway up.",
-      "Kipping to reach height.",
-      "Dropping the legs abruptly."
+    commonPitfalls: [
+      "Bending the knees halfway up to shorten the lever.",
+      "Swinging the hips backward and whipping the legs through.",
+      "Arching the lower back during the lowering phase."
     ],
-    muscles: ["Rectus Abdominis", "Hip Flexors", "Latissimus Dorsi", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    tendonJointNote:
+      "Long-lever hanging raises amplify grip fatigue and shoulder joint traction—drop off the bar immediately if grip fails."
   },
+
   "Toes-to-Bar": {
-    setup: "Hang from a pull-up bar with active shoulders and a firm grip.",
-    steps: [
-      "Lift your straight legs upward and curl your pelvis until your toes tap the bar.",
-      "Control the touch without crashing.",
-      "Lower smoothly back down to a controlled hang."
+    movementType: "Dynamic Reps",
+    equipment: "Pull-Up Bar",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Latissimus Dorsi"],
+    setup:
+      "Grip the pull-up bar just outside shoulder-width with your thumbs wrapped and hang with straight arms. Set a subtle active hang by depressing the scapulae and bracing your midsection.",
+    execution: [
+      "Brace your core and sweep your straight legs up and slightly forward, keeping shoulders packed.",
+      "Continue curling the spine and pelvis until both feet touch or tap the bar between your hands.",
+      "Lower your legs with control back toward vertical, staying quiet through the bar."
     ],
-    cues: [
-      "Keep your lats engaged to stabilize your torso.",
-      "Lead with your lower abs and pelvis.",
-      "Control the descent."
+    formCues: [
+      "Push the bar down slightly with your hands to create space for your feet.",
+      "Keep the ribs tucked as your hips fold toward your chest.",
+      "Touch the bar lightly rather than slamming into it."
     ],
-    pitfalls: [
-      "Wild swinging or kicking.",
-      "Bending knees sharply to cheat the touch.",
-      "Losing grip fatigue control."
+    commonPitfalls: [
+      "Over-arching into a huge swing and losing midline control.",
+      "Piking only at the hips without rounding the pelvis.",
+      "Bending the elbows early to pull the bar down to the toes."
     ],
-    muscles: ["Rectus Abdominis", "Hip Flexors", "Latissimus Dorsi", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    tendonJointNote:
+      "High-velocity touches and sudden stops at the bottom can irritate the anterior shoulder and biceps tendon—prioritize smooth control."
   },
+
   "Hanging Oblique Raises": {
-    setup: "Hang from a pull-up bar with legs together, shoulders packed, and core braced.",
-    steps: [
-      "Lift your knees or straight legs slightly to one side to engage the obliques.",
-      "Hold the top angle briefly.",
-      "Lower to center and alternate sides."
+    movementType: "Dynamic Reps",
+    equipment: "Pull-Up Bar",
+    musclesTargeted: ["Obliques", "Rectus Abdominis", "Hip Flexors"],
+    setup:
+      "Hang from a pull-up bar with an overhand shoulder-width grip, shoulders packed, and core braced. Keep your knees slightly bent or straight with legs held together.",
+    execution: [
+      "Rotate your hips slightly to one side while lifting your knees or straight legs up toward that hip.",
+      "Squeeze the side of your torso at the top without letting your shoulders twist wildly on the bar.",
+      "Lower back to the starting hang, then alternate sides or finish your set on one side."
     ],
-    cues: [
-      "Keep the rotation smooth and deliberate.",
-      "Avoid twisting your shoulders off the bar.",
-      "Control the return."
+    formCues: [
+      "Drive the knees toward the outside of the elbow rather than straight down the center.",
+      "Keep both hands evenly loaded on the bar to prevent slipping.",
+      "Control the twist from the waist, not from a loose spin."
     ],
-    pitfalls: [
-      "Swinging wildly from side to side.",
-      "Dropping straight down.",
-      "Using excessive momentum."
+    commonPitfalls: [
+      "Swinging in wide circles instead of lifting vertically at an angle.",
+      "Letting the grip rotate or peel off one hand.",
+      "Dropping the legs abruptly on the return."
     ],
-    muscles: ["Obliques", "Rectus Abdominis", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    tendonJointNote:
+      "Asymmetric hanging torque increases shear across the wrists, elbows, and shoulders—keep reps deliberate and avoid excessive twisting."
   },
+
   "Tuck Hanging Windshield Wipers": {
-    setup: "Hang from a pull-up bar and lift your tucked knees to hip height.",
-    steps: [
-      "Pivot your hips smoothly from side to side while keeping your knees elevated.",
-      "Pause briefly at each side without losing grip.",
-      "Lower your legs down under control when finished."
+    movementType: "Dynamic Reps",
+    equipment: "Pull-Up Bar",
+    musclesTargeted: ["Obliques", "Rectus Abdominis", "Latissimus Dorsi"],
+    setup:
+      "Hang from a pull-up bar with a solid overhand grip and engage your lats to stabilize your shoulders. Lift your knees to hip height or higher in a tight tuck, keeping your pelvis slightly curled.",
+    execution: [
+      "Keeping your knees glued together at tuck height, rotate your hips to sweep both knees toward one side.",
+      "Pause briefly before the legs drop low, staying braced through the ribs and shoulders.",
+      "Sweep the tucked knees back through center and up toward the opposite side to complete the rep."
     ],
-    cues: [
-      "Keep your shoulders anchored to the bar.",
-      "Move through your abs and obliques, not a kick.",
-      "Breathe in short braces."
+    formCues: [
+      "Keep the tuck tight so your knees stay near hip level during the arc.",
+      "Anchor your upper back with straight, active arms.",
+      "Move through the arc smoothly with zero pendulum bounce."
     ],
-    pitfalls: [
-      "Dropping the knees to the floor between reps.",
-      "Over-rotating and losing grip.",
-      "Jerking the hips."
+    commonPitfalls: [
+      "Dropping the knees down toward a dead hang between sides.",
+      "Flaring the ribs and arching the lower back as the hips rotate.",
+      "Letting the shoulders sag out of alignment."
     ],
-    muscles: ["Obliques", "Rectus Abdominis", "Latissimus Dorsi", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar"]
+    tendonJointNote:
+      "Lateral rotational load on a hanging bar stresses the shoulder capsules and elbow tendons—keep the range of motion within pain-free control."
   },
 
   "Side Plank Hold": {
-    setup: "Lie on your side and prop on one forearm or hand with elbow under shoulder, feet stacked, and body straight.",
-    steps: [
-      "Lift your hips high off the floor until ankles, hips, and shoulders align.",
-      "Hold the straight line while breathing steadily.",
-      "Lower your hips gently at the end of the interval."
+    movementType: "Isometric Hold",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Obliques", "Quadratus Lumborum", "Gluteus Medius"],
+    setup:
+      "Lie on your side with your bottom elbow directly under your shoulder, forearm perpendicular to your body, and legs stacked straight. Brace your core and align your head, ribs, hips, and ankles in one line.",
+    execution: [
+      "Press your forearm and the outer edge of your bottom foot into the floor to lift your hips off the mat.",
+      "Hold the straight side-body line by squeezing your glutes, pulling your ribs down, and pushing the floor away.",
+      "To exit, lower your hips smoothly to the floor and relax your shoulders."
     ],
-    cues: [
-      "Push the floor away with your supporting forearm.",
-      "Squeeze glutes and brace obliques.",
-      "Keep your neck neutral."
+    formCues: [
+      "Drive the bottom elbow down to keep the shoulder tall and away from your ear.",
+      "Stack the top hip directly over the bottom hip—don't roll forward or back.",
+      "Squeeze the quads and glutes to lock the entire body into a plank."
     ],
-    pitfalls: [
-      "Letting the hips sag toward the floor.",
-      "Rolling forward onto the stomach or backward onto the glutes.",
-      "Holding breath."
+    commonPitfalls: [
+      "Letting the bottom hip sag toward the floor.",
+      "Sinking into the supporting shoulder instead of pushing away.",
+      "Pushing the hips too far forward into a pike or arch."
     ],
-    muscles: ["Obliques", "Quadratus Lumborum", "Gluteus Medius", "Shoulder Stabilizers"],
-    equipment: ["Floor or Mat"]
+    tendonJointNote:
+      "Supporting your bodyweight on one forearm loads the shoulder and elbow—keep the elbow directly under the shoulder joint."
   },
+
   "Copenhagen Plank Hold": {
-    setup: "Set up in a side plank with your top leg supported on a bench and your bottom leg hovering below it.",
-    steps: [
-      "Lift your hips so your body forms a straight diagonal or horizontal line.",
-      "Hold tension through your inner thigh and obliques.",
-      "Lower down smoothly and switch sides."
+    movementType: "Isometric Hold",
+    equipment: "Bench, Box, or Chair and Mat",
+    musclesTargeted: ["Adductors", "Obliques", "Gluteus Medius"],
+    setup:
+      "Set up in a side plank position with your bottom forearm under your shoulder and your top leg resting on a bench or box (knee or shin supported for a shorter lever, or foot/ankle for full lever). Keep your bottom leg hovering clear of the floor.",
+    execution: [
+      "Press down through your top leg on the bench and your bottom forearm to lift your hips into a straight line.",
+      "Maintain active hip alignment with your top leg squeezing inward and your bottom leg held off the ground.",
+      "To exit, lower your hips smoothly to the floor before removing your leg from the support."
     ],
-    cues: [
-      "Keep hips stacked vertically.",
-      "Press gently into the bench with the top leg.",
-      "Breathe in short braces."
+    formCues: [
+      "Drive the inner thigh of the top leg down into the bench to turn on the adductors.",
+      "Keep your torso stacked straight—avoid rotating your chest toward the floor.",
+      "Stay active through the supporting shoulder blade."
     ],
-    pitfalls: [
-      "Hip drop toward the floor.",
-      "Twisting the torso.",
-      "Overdoing hold times before building tolerance."
+    commonPitfalls: [
+      "Dropping the pelvis low and letting the groin overstretch passively.",
+      "Resting the bottom leg on the floor to take weight off.",
+      "Rounding the upper back or letting the shoulder collapse."
     ],
-    muscles: ["Adductors", "Obliques", "Core"],
-    equipment: ["Bench or Box", "Floor"]
+    tendonJointNote:
+      "Combines single-arm shoulder support with high adductor tension—keep the forearm stacked vertically and exit early if groin pain appears."
   },
+
   "Hanging Oblique Crunches": {
-    setup: "Hang from a pull-up bar or ab straps with your torso braced and still.",
-    steps: [
-      "Bring one knee toward the same-side elbow with a controlled side crunch.",
-      "Pause briefly at the peak contraction.",
-      "Lower and alternate sides."
+    movementType: "Dynamic Reps",
+    equipment: "Pull-Up Bar",
+    musclesTargeted: ["Obliques", "Rectus Abdominis", "Serratus Anterior"],
+    setup:
+      "Hang from a pull-up bar with an overhand shoulder-width grip, shoulders engaged, and legs straight or slightly tucked. Keep your body quiet with zero swinging before initiating the crunch.",
+    execution: [
+      "Draw your hip and lower ribs up toward the same-side armpit in a short, sharp lateral crunch.",
+      "Hold the peak contraction for a beat while keeping your legs relatively steady.",
+      "Lower your torso back to the starting hang under control, then repeat on the opposite side."
     ],
-    cues: [
-      "Shorten the distance between ribs and hip on one side.",
-      "Keep the swing minimal.",
-      "Control the lowering phase."
+    formCues: [
+      "Shorten the distance between your hip bone and ribs on one side.",
+      "Keep both arms locked and shoulders packed—avoid shrugging one ear up.",
+      "Use small, controlled side-bends rather than huge leg swings."
     ],
-    pitfalls: [
-      "Kicking the leg up without curling the pelvis.",
-      "Swinging back and forth.",
-      "Rushing reps."
+    commonPitfalls: [
+      "Turning the rep into a sloppy leg swing.",
+      "Over-rotating the hips and losing grip alignment.",
+      "Dropping out of the bottom with a snap."
     ],
-    muscles: ["Obliques", "Rectus Abdominis", "Forearm Flexors"],
-    equipment: ["Pull-Up Bar or Ab Straps"]
+    tendonJointNote:
+      "Lateral hanging contractions tax the wrists, elbows, and shoulder stabilizers—avoid max-effort jerks at the bottom of the rep."
   },
+
   "Clutch Flag Hold": {
-    setup: "Grip a vertical pole with one arm high overhead and your other forearm or hand bracing low near waist height.",
-    steps: [
-      "Press outward through your bottom arm while pulling with your top arm to lift into a diagonal or horizontal flag.",
-      "Hold the position with core and glutes tight.",
-      "Lower back down under control."
+    movementType: "Isometric Hold",
+    equipment: "Vertical Pole or Rig",
+    musclesTargeted: ["Obliques", "Latissimus Dorsi", "Anterior Deltoids"],
+    setup:
+      "Stand next to a vertical pole and grip it with your bottom hand at hip-to-rib height (palm facing in or slightly up) and your top hand overhead. Brace your core and step your feet slightly out to find balance.",
+    execution: [
+      "Press firmly through your top arm while resting your torso/ribcage against the bottom forearm/hand to lift your legs off the ground.",
+      "Hold your body horizontal or angled with legs straight, glutes squeezed, and ribs braced against the clutch point.",
+      "To exit, lower your feet smoothly back to the floor before releasing your grip."
     ],
-    cues: [
-      "Keep your shoulders stacked and head aligned.",
-      "Brace your obliques hard.",
-      "Start with a diagonal angle before chasing horizontal."
+    formCues: [
+      "Push the pole away with the top arm to create tension across the torso.",
+      "Keep hips stacked and legs locked in one straight line.",
+      "Maintain a tight oblique brace so your waist doesn't fold."
     ],
-    pitfalls: [
-      "Collapsing the bottom shoulder.",
-      "Twisting the hips face-down toward the pole.",
-      "Dropping abruptly."
+    commonPitfalls: [
+      "Collapsing the waist over the bottom arm with bent knees.",
+      "Letting the top shoulder shrug and lose push tension.",
+      "Flailing the legs to stay horizontal."
     ],
-    muscles: ["Obliques", "Latissimus Dorsi", "Anterior Deltoids", "Core"],
-    equipment: ["Vertical Pole"]
+    tendonJointNote:
+      "High compression and leverage on the bottom elbow/forearm plus overhead shoulder load—warm up wrists, elbows, and lats thoroughly first."
   },
+
   "Tuck Human Flag Hold": {
-    setup: "Grip a vertical pole with straight arms—top arm pulling, bottom arm pressing—and tuck your knees to your chest.",
-    steps: [
-      "Lift into a tucked side flag with your hips elevated.",
-      "Hold the tucked shape with controlled breathing.",
-      "Lower smoothly back to standing."
+    movementType: "Isometric Hold",
+    equipment: "Vertical Pole or Rig",
+    musclesTargeted: ["Obliques", "Latissimus Dorsi", "Deltoids"],
+    setup:
+      "Grip a vertical pole with your bottom hand at shoulder height (palm down or pronated) and your top hand overhead (palm down or pronated) with arms locked straight. Engage your lats and brace your core before lifting off.",
+    execution: [
+      "Pull with the bottom arm while pushing hard through the top arm to lift your hips off the pole into a tight tuck.",
+      "Hold your knees pulled toward your chest with hips angled out and shoulders stacked in the plane of the pole.",
+      "To exit, lower your hips and feet smoothly back to the ground with locked elbows."
     ],
-    cues: [
-      "Keep both elbows locked straight.",
-      "Pull knees tightly toward your chest.",
-      "Stay active in your grip."
+    formCues: [
+      "Think 'pull bottom, push top' with straight, locked elbows.",
+      "Keep the tuck compact and stacked over your bottom shoulder.",
+      "Brace the obliques hard to prevent the hips from dropping."
     ],
-    pitfalls: [
-      "Bending the bottom elbow to crutch the hold.",
-      "Dropping the hips below the pole.",
-      "Rolling forward."
+    commonPitfalls: [
+      "Bending the elbows under load, which spikes joint strain.",
+      "Twisting the hips open toward the ceiling or floor.",
+      "Dropping the bottom shoulder into the pole."
     ],
-    muscles: ["Obliques", "Latissimus Dorsi", "Deltoids", "Core"],
-    equipment: ["Vertical Pole"]
+    tendonJointNote:
+      "Straight-arm human flag mechanics place extreme torque on the elbows, biceps tendons, and shoulders—never hold through sharp joint pain."
   },
 
   "Reverse Crunches": {
