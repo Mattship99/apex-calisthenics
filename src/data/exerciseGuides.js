@@ -2748,104 +2748,126 @@ export const EXERCISE_GUIDES = {
   },
 
   "Wrist Conditioning": {
-    setup: "Kneel on a mat with hands under your shoulders, fingers spread wide, and elbows locked.",
-    steps: [
-      "Shift your weight gently forward and side-to-side over your wrists.",
-      "Press through your finger pads to lift the heels of your palms slightly with control.",
-      "Sit back to shake out tension between sets."
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Forearm Flexors", "Forearm Extensors", "Wrist Stabilizers"],
+    setup:
+      "Kneel on a mat with hands placed directly under your shoulders, fingers spread wide, and weight shared evenly across your palms. Keep elbows unlocked enough to feel joint control without locking out rigidly.",
+    execution: [
+      "Shift your shoulders smoothly forward over your fingertips so the wrists flex under load, then return to neutral.",
+      "Rotate your hands outward (fingers pointing sideways or back as mobility allows) and perform small, controlled circles or gentle leans.",
+      "Flip to the backs of your hands or lightly lift your palms off the floor while keeping knuckles grounded to work extension and finish the set."
     ],
-    cues: [
-      "Keep movements pain-free and gradual.",
-      "Explore slight finger rotations (forward, out, back) if comfortable.",
-      "Breathe calmly."
+    formCues: [
+      "Press the first knuckles and fingertips into the floor to offload the wrist crease.",
+      "Move through pain-free angles—never force a sharp pinch.",
+      "Keep the ribs tucked so the torso stays quiet during leans."
     ],
-    pitfalls: [
-      "Forcing sharp pain at end range.",
-      "Bending elbows to dodge wrist stretch.",
-      "Skipping warm-ups before planche or handstand work."
+    commonPitfalls: [
+      "Peeling the heels of the hands off the floor prematurely during forward leans.",
+      "Bouncing at end-range flexion or extension.",
+      "Shrugging the shoulders up into the ears."
     ],
-    muscles: ["Wrist Flexors", "Forearm Extensors", "Intrinsic Hand Muscles"],
-    equipment: ["Floor or Mat"]
+    tendonJointNote:
+      "Wrist tendons adapt slowly to bearing bodyweight—keep range gentle and stop immediately if you feel anterior pinching or tingling."
   },
+
   "Hollow Body Holds": {
-    setup: "Lie on your back with arms extended overhead, legs straight, glutes squeezed, and lower back pressed flat into the floor.",
-    steps: [
-      "Lift your shoulders and straight legs slightly off the floor while keeping zero gap under your lower back.",
-      "Hold the curved hollow shape and breathe steadily.",
-      "Lower gently when your lower back begins to peel up."
+    movementType: "Isometric Hold",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Rectus Abdominis", "Transverse Abdominis", "Hip Flexors"],
+    setup:
+      "Lie face up on a mat with legs extended and arms reaching overhead or alongside your ears. Press your lower back flat against the floor so zero gap remains beneath your lumbar spine.",
+    execution: [
+      "Curl your head, neck, and shoulder blades off the mat while lifting your straight legs a few inches clear of the floor.",
+      "Hold the banana-like brace by squeezing your glutes, pointing your toes, and keeping your ribs glued down.",
+      "To exit, lower your heels and upper back smoothly to the mat before relaxing your core."
     ],
-    cues: [
-      "If your back arches, raise your legs higher or bend your knees slightly.",
-      "Glue your ribs to your hips.",
-      "Keep toes pointed."
+    formCues: [
+      "Keep the lower back pinned to the floor—raise the legs higher if it starts to arch.",
+      "Reach long through your fingertips and toes to create full-body tension.",
+      "Pull the chin slightly back rather than jutting the neck forward."
     ],
-    pitfalls: [
-      "Arching the lower back off the floor.",
-      "Pulling on the neck with the chin.",
-      "Holding breath."
-    ],
-    muscles: ["Rectus Abdominis", "Transverse Abdominis", "Hip Flexors", "Gluteus Maximus"],
-    equipment: ["Floor or Mat"]
+    commonPitfalls: [
+      "Letting the lower back peel off the mat into an arch.",
+      "Dropping the legs too low before core stability is ready.",
+      "Straining the neck by pulling the head up with momentum."
+    ]
   },
+
   "Chest-to-Wall Handstand Hold": {
-    setup: "Kick up or walk your feet up a wall until your chest and thighs face the wall and hands are shoulder-width apart near the base.",
-    steps: [
-      "Push the floor away to lock your elbows and elevate your shoulders.",
-      "Tuck your ribs and squeeze your glutes to hold a straight vertical line.",
-      "Walk down safely when the hold ends."
+    movementType: "Isometric Hold",
+    equipment: "Wall and Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Triceps", "Serratus Anterior"],
+    setup:
+      "Start in a plank facing away from a wall with hands shoulder-width apart and fingers spread. Walk your feet up the wall while walking your hands closer until your chest and hips are stacked vertically against the wall.",
+    execution: [
+      "Push the floor away to protract your shoulder blades, tuck your ribs, and squeeze your glutes so your body forms a straight line.",
+      "Hold the vertical stack with light or zero weight resting on your toes against the wall.",
+      "To exit, walk your hands slightly out and lower one foot at a time down the wall—or pirouette out safely if trained."
     ],
-    cues: [
-      "Spread fingers and press through the knuckles.",
-      "Keep eyes looking slightly between your hands.",
-      "Lightly tap toes off the wall to test balance."
+    formCues: [
+      "Push tall through the shoulders so your ears sit between your arms.",
+      "Ribs in, glutes tight—avoid banana-arching away from the wall.",
+      "Grip the floor actively with your fingers to steady the balance."
     ],
-    pitfalls: [
-      "Banana-arching the back against the wall.",
-      "Collapsing the shoulders.",
-      "Holding breath."
+    commonPitfalls: [
+      "Over-arching the lower back with hips pushed far off the wall.",
+      "Sinking into the shoulder joints instead of pressing tall.",
+      "Staring straight at the toes instead of looking slightly toward the fingertips."
     ],
-    muscles: ["Anterior Deltoids", "Upper Trapezius", "Triceps Brachii", "Core"],
-    equipment: ["Wall", "Floor"]
+    tendonJointNote:
+      "Sustained inverted weight-bearing stresses wrists, elbows, and shoulders—build hold duration gradually and walk down before form collapses."
   },
+
   "Wall-Facing Shoulder Taps": {
-    setup: "Hold a chest-to-wall handstand with feet narrow, core braced, and hips steady.",
-    steps: [
-      "Shift your weight slightly onto one hand and tap the opposite shoulder without rotating your hips.",
-      "Return your hand to the floor.",
-      "Alternate sides with steady control."
+    movementType: "Dynamic Reps",
+    equipment: "Wall and Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Core", "Serratus Anterior"],
+    setup:
+      "Kick or walk up into a chest-to-wall handstand with hands slightly wider than shoulder-width and feet lightly touching the wall. Brace your core and lock your hips in line with your shoulders.",
+    execution: [
+      "Shift your weight over one supporting hand and stack your shoulder directly above the wrist.",
+      "Lift the opposite hand and lightly tap the opposite shoulder or collarbone without rotating your hips.",
+      "Return the hand to the floor with control and repeat on the other side."
     ],
-    cues: [
-      "Keep your feet close to the wall for stability.",
-      "Move slowly—quality beats speed.",
-      "Brace your abs hard."
+    formCues: [
+      "Move the hips as little as possible—resist twisting side to side.",
+      "Press away from the floor with the standing arm to stay tall.",
+      "Take a brief pause on two hands to re-center before lifting."
     ],
-    pitfalls: [
-      "Hips swaying side-to-side.",
-      "Rushing taps and losing hand placement.",
-      "Bending the supporting elbow."
+    commonPitfalls: [
+      "Swinging the hips out wide to clear the tapping hand.",
+      "Rushing the taps and slapping the shoulder.",
+      "Letting the chest sag toward the wall on single-arm support."
     ],
-    muscles: ["Anterior Deltoids", "Core", "Serratus Anterior", "Triceps Brachii"],
-    equipment: ["Wall", "Floor"]
+    tendonJointNote:
+      "Single-arm inverted transitions spike shear on the supporting wrist, elbow, and shoulder—keep reps slow and stay close to the wall."
   },
+
   "Freestanding Handstand Hold": {
-    setup: "Kick up into a balanced handstand in an open space with fingers spread wide and elbows locked.",
-    steps: [
-      "Stack your wrists, shoulders, hips, and ankles vertically.",
-      "Make micro-corrections using fingertip and heel-of-palm pressure to stay balanced.",
-      "Cartwheel or step out safely if you lose balance."
+    movementType: "Isometric Hold",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Anterior Deltoids", "Serratus Anterior", "Core"],
+    setup:
+      "Stand tall with hands raised overhead, step one foot forward, and hinge forward to place hands shoulder-width apart with fingers spread. Kick up smoothly while keeping your ribs tucked and gaze softly between your hands.",
+    execution: [
+      "Stack your wrists, shoulders, hips, and ankles into a straight vertical line with glutes engaged and legs locked.",
+      "Balance continuously by pressing through your fingertips to save overbalances and heel-of-hand pressure to save underbalances.",
+      "To exit, step one foot down smoothly to return to standing—or execute a controlled forward roll if trained."
     ],
-    cues: [
-      "Fingers push toward your back to save an overbalance; palms save an underbalance.",
-      "Keep ribs tucked.",
-      "Breathe in short sips."
+    formCues: [
+      "Make tiny finger and palm corrections rather than big hip whips.",
+      "Keep a hollow-body line from toes to fingertips.",
+      "Stay tall through the upper traps without shrugging into a weak neck."
     ],
-    pitfalls: [
-      "Over-arching the lower back to chase balance.",
-      "Locking knees loosely without glute tension.",
-      "Forgetting a safe bailout."
+    commonPitfalls: [
+      "Piking at the hips or flaring the ribs into a banana handstand.",
+      "Over-correcting with wild leg kicks that break alignment.",
+      "Unlocking the elbows mid-hold."
     ],
-    muscles: ["Anterior Deltoids", "Core", "Triceps Brachii", "Forearm Stabilizers"],
-    equipment: ["Floor"]
+    tendonJointNote:
+      "Unassisted handstands place continuous load on wrists, elbows, and shoulders—warm up wrists and shoulders first and bail early when fatigue hits."
   },
 
   "Pike Push-Ups": {
