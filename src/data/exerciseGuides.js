@@ -1481,101 +1481,168 @@ export const EXERCISE_GUIDES = {
   // DIPS & LOWER BODY FAMILY
   // ==========================================
   "Support Hold": {
-    setup: "Grip parallel bars or gymnastics rings with arms locked straight, legs together, and shoulders depressed.",
-    steps: [
-      "Keep your torso vertical or slightly leaned forward with glutes and abs braced.",
-      "Hold straight elbows for the prescribed time.",
-      "Step down safely when finished."
+    movementType: "Isometric Hold",
+    equipment: ["Dip Bars, Parallettes, or Gymnastics Rings"],
+    musclesTargeted: [
+      "Triceps",
+      "Anterior Deltoids",
+      "Lower Chest",
+      "Serratus Anterior & Core"
     ],
-    cues: [
-      "Push down so your shoulders stay away from your ears.",
-      "Keep rings or bars steady.",
-      "Breathe in short braces."
+    setup:
+      "Grip the bars or rings shoulder-width apart with thumbs wrapped securely. Press yourself up to full elbow lockout—or step up onto a box—with your shoulders stacked over your wrists and your legs held straight or slightly tucked.",
+    execution: [
+      "1. Lock your elbows completely and depress your shoulder blades away from your ears while keeping your ribs tucked.",
+      "2. Hold your torso upright or very slightly pitched forward with your glutes and abs braced so your body stays motionless.",
+      "3. On rings, turn the palms slightly outward (support turn-out) only as much as your wrists and shoulders comfortably allow.",
+      "4. To exit safely, step back onto the box or lower your feet to the floor before releasing your grip."
     ],
-    pitfalls: [
-      "Shrugging shoulders up.",
-      "Bending elbows slightly.",
-      "Letting legs swing."
+    keyFormCues: [
+      "Keep elbows 100% locked with active downward push through the palms.",
+      "Push your shoulders down away from your ears to maintain a long neck.",
+      "Brace your core and glutes to stop swinging or drifting on rings.",
+      "Exit onto a support rather than dropping from height."
     ],
-    muscles: ["Triceps Brachii", "Anterior Deltoids", "Pectorals", "Core"],
-    equipment: ["Parallel Bars or Rings"]
+    commonPitfalls: [
+      "Shrugging the shoulders up into the ears during the hold.",
+      "Allowing the elbows to unlock slightly to rest.",
+      "Letting the rings drift wide and pull the shoulders outward.",
+      "Exiting by letting go abruptly instead of stepping down."
+    ],
+    tendonJointNote:
+      "Sustained straight-arm support loads the wrists, elbows, and front shoulders—keep holds controlled and stop if you feel sharp joint pinching."
   },
+
   "Dip Negatives": {
-    setup: "Start in a locked-out support hold on parallel bars with core braced.",
-    steps: [
-      "Lower yourself over 4 to 5 seconds with a slight forward torso lean.",
-      "Stop at the bottom before your shoulders roll forward or pinch.",
-      "Step up or use assistance to return to the top."
+    movementType: "Dynamic Reps",
+    equipment: ["Dip Bars or Parallettes", "Box or Step (optional)"],
+    musclesTargeted: [
+      "Triceps",
+      "Lower Chest",
+      "Anterior Deltoids",
+      "Core"
     ],
-    cues: [
-      "Keep elbows tucked at roughly 45 degrees.",
-      "Control the entire descent.",
-      "Never bounce out of the bottom."
+    setup:
+      "Grip the parallel bars slightly wider than shoulder width with thumbs wrapped around. Press up or step onto a box to start at the top support position with locked elbows, braced abs, and shoulders packed down.",
+    execution: [
+      "1. Shift your chest slightly forward and brace your midsection to initiate the descent from full lockout.",
+      "2. Lower your body steadily and under control, keeping your elbows tucked close to your ribs or angled roughly 45 degrees back.",
+      "3. Control the lowering phase through the bottom range until your shoulders sit near or slightly below elbow height without collapsing.",
+      "4. Step onto a box or press up with assistance to return to the top support position before starting the next rep."
     ],
-    pitfalls: [
-      "Dropping too deep with rounded shoulders.",
-      "Rushing the eccentric.",
-      "Trying to press back up with sloppy mechanics."
+    keyFormCues: [
+      "Keep your forearms nearly vertical and your chest slightly leaned forward.",
+      "Resist gravity evenly all the way down instead of dropping at the bottom.",
+      "Maintain a quiet, braced torso with no kicking or swinging.",
+      "Reset at the top before beginning the next lowering rep."
     ],
-    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids"],
-    equipment: ["Parallel Bars"]
+    commonPitfalls: [
+      "Falling rapidly through the bottom half of the descent.",
+      "Flaring the elbows wide to the sides, increasing shoulder shear.",
+      "Dipping too deep past comfortable shoulder mobility.",
+      "Trying to kick back up on your own and turning reps into sloppy partials."
+    ],
+    tendonJointNote:
+      "Loaded lowering places heavy stretch on the front shoulder capsule, sternum, and elbows—limit volume if anterior shoulder tightness appears."
   },
+
   "Parallel Bar Dips": {
-    setup: "Start at the top of parallel bars with elbows locked, shoulders packed, and body aligned.",
-    steps: [
-      "Lower under control until your upper arms are roughly parallel to the floor.",
-      "Drive through your palms and triceps back to full lockout."
+    movementType: "Dynamic Reps",
+    equipment: ["Parallel Dip Bars"],
+    musclesTargeted: [
+      "Triceps",
+      "Lower Chest",
+      "Anterior Deltoids",
+      "Core"
     ],
-    cues: [
-      "Lean slightly forward for chest bias, stay more upright for triceps.",
-      "Keep forearms close to vertical.",
-      "Lock out every rep."
+    setup:
+      "Grip the parallel bars slightly wider than shoulder width with thumbs wrapped around. Press up to full elbow lockout with your shoulders depressed, ribs tucked, and legs slightly forward or straight.",
+    execution: [
+      "1. From the top support position, pitch your torso slightly forward as you bend your elbows to lower your body.",
+      "2. Descend smoothly until your upper arms reach roughly parallel to the floor (or slightly below within pain-free range) with elbows tucked around 45 degrees.",
+      "3. Pause briefly without bouncing while keeping your wrists stacked beneath your forearms.",
+      "4. Drive firmly through your palms to extend your elbows back to full lockout with shoulders packed down."
     ],
-    pitfalls: [
-      "Flaring elbows wide.",
-      "Cutting depth shallow.",
-      "Shrugging at the top."
+    keyFormCues: [
+      "Keep a slight forward lean so the load stays balanced across chest and triceps.",
+      "Track your elbows back and slightly out—never flared wide.",
+      "Control the bottom transition instead of bouncing out of the hole.",
+      "Lock the elbows out completely at the top of every rep."
     ],
-    muscles: ["Triceps Brachii", "Lower Pectorals", "Anterior Deltoids"],
-    equipment: ["Parallel Bars"]
+    commonPitfalls: [
+      "Bouncing at the bottom of the rep to cheat the press.",
+      "Flaring the elbows out to 90 degrees and straining the shoulders.",
+      "Staying stiffly upright while forcing overly deep shoulder extension.",
+      "Cutting the top short without locking the elbows."
+    ],
+    tendonJointNote:
+      "Deep pressing loads the anterior shoulder capsule, sternoclavicular joint, and triceps tendons—warm up with support holds and stop at sharp joint pain."
   },
+
   "Ring Dips": {
-    setup: "Support yourself on gymnastics rings with straps vertical, arms locked, and core braced.",
-    steps: [
-      "Lower under control while keeping the rings close to your ribs.",
-      "Press back up to lockout with slight external rotation at the top."
+    movementType: "Dynamic Reps",
+    equipment: ["Gymnastics Rings"],
+    musclesTargeted: [
+      "Triceps",
+      "Lower Chest",
+      "Anterior Deltoids",
+      "Rotator Cuff & Scapular Stabilizers"
     ],
-    cues: [
-      "Turn the rings slightly outward only at full lockout.",
-      "Keep straps from rubbing your arms.",
-      "Stay tight through the core."
+    setup:
+      "Grip the rings at shoulder width with straps vertical and thumbs wrapped around. Press up to a steady support hold with elbows locked, core braced, and rings pulled lightly against your sides.",
+    execution: [
+      "1. Lean your torso slightly forward and bend your elbows as you lower your body between the rings without letting them flare wide.",
+      "2. Descend under control until your shoulders drop near ring height and your elbows sit around 90 degrees.",
+      "3. Press down and slightly inward through the rings to drive back up, turning the rings outward gently only as you finish locking out.",
+      "4. Stabilize at the top with straight elbows and quiet straps before starting the next rep."
     ],
-    pitfalls: [
-      "Letting the rings drift wide out to the sides.",
-      "Swinging back and forth.",
-      "Dropping into an uncontrolled bottom."
+    keyFormCues: [
+      "Keep the straps close to your arms and forearms throughout the rep.",
+      "Control the wobble with braced abs, glutes, and active shoulder packing.",
+      "Lower smoothly without letting the rings pull your elbows outward.",
+      "Lock out cleanly at the top before initiating the next descent."
     ],
-    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Shoulder Stabilizers"],
-    equipment: ["Gymnastics Rings"]
+    commonPitfalls: [
+      "Letting the rings drift out to the sides and losing shoulder stability.",
+      "Forcing an aggressive ring turn-out before building baseline dip strength.",
+      "Swinging the legs to compensate for instability.",
+      "Bouncing out of the bottom of the dip."
+    ],
+    tendonJointNote:
+      "Unstable ring pressing demands high tendon and stabilizer control at the elbows, wrists, and shoulders—keep sets crisp and halt if elbow or shoulder ache builds."
   },
+
   "Weighted Dips": {
-    setup: "Secure a dip belt or dumbbell between your thighs and enter a locked-out support hold on parallel bars.",
-    steps: [
-      "Lower smoothly with controlled tempo and stable shoulders.",
-      "Drive back up to full lockout without swinging the weight."
+    movementType: "Dynamic Reps",
+    equipment: ["Parallel Dip Bars or Rings", "Dip Belt, Weight Vest, or Dumbbell"],
+    musclesTargeted: [
+      "Triceps",
+      "Lower Chest",
+      "Anterior Deltoids",
+      "Core"
     ],
-    cues: [
-      "Keep the added load centered so it does not sway.",
-      "Maintain strict elbow tracking.",
-      "Control the bottom."
+    setup:
+      "Secure the added load around your waist with a dip belt (or wear a snug vest), grip the bars slightly wider than shoulder width, and press up to a braced top support with the weight hanging still.",
+    execution: [
+      "1. Brace your core and glutes to keep the added weight from swinging, then lean slightly forward as you begin bending your elbows.",
+      "2. Lower under strict control until your upper arms reach parallel or a comfortable, pain-free depth with elbows tucked.",
+      "3. Pause briefly at the bottom without letting the load tug your shoulders out of alignment.",
+      "4. Press forcefully through your palms to return to full elbow lockout with your shoulders packed down."
     ],
-    pitfalls: [
-      "Using excessive weight that forces shallow reps.",
-      "Swinging to create momentum.",
-      "Rounding shoulders at the bottom."
+    keyFormCues: [
+      "Dampen any swing from the weight before starting the first rep.",
+      "Keep your ribcage down so extra load does not force a lumbar arch.",
+      "Maintain disciplined elbow tuck on both the descent and press.",
+      "Lock out completely at the top of every repetition."
     ],
-    muscles: ["Pectorals", "Triceps Brachii", "Anterior Deltoids", "Core"],
-    equipment: ["Parallel Bars", "Dip Belt or Dumbbell"]
+    commonPitfalls: [
+      "Adding weight before owning strict, controlled bodyweight dips.",
+      "Letting the weight swing like a pendulum and jerking the bottom position.",
+      "Over-deepening the descent under heavy load and irritating the front shoulders.",
+      "Cutting reps short with partial lockouts."
+    ],
+    tendonJointNote:
+      "Added external load magnifies shear on the anterior shoulder capsule, sternum, and elbows—progress weight slowly and stop immediately at sharp joint pain."
   },
 
   "Bodyweight Air Squats": {
