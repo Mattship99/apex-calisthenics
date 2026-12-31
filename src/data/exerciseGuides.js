@@ -2623,104 +2623,128 @@ export const EXERCISE_GUIDES = {
   },
 
   "Full Dragon Flag Negatives": {
-    setup: "Anchor your hands behind your head on a bench and start vertical in a straight-body plank.",
-    steps: [
-      "Lower your entire straight body toward the bench over about 5 seconds without hip bending.",
-      "Touch lightly at the bottom without crashing.",
-      "Reset to vertical."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Lie on your back on a bench with both hands gripping the edge or anchor firmly behind your head, elbows locked, and shoulders packed. Kick or press your hips up into a vertical candlestick with legs straight, glutes squeezed, and ribs locked down.",
+    execution: [
+      "Brace your entire midline and lower your straight body as a single rigid plank from shoulders to toes.",
+      "Maintain a steady, controlled descent until your heels hover just above the bench without letting your hips sag or pike.",
+      "Lower your feet to the bench to rest, then return to the vertical start position to begin the next negative."
     ],
-    cues: [
-      "Squeeze glutes, quads, and abs as one plank.",
-      "Keep your grip active.",
-      "Count out loud."
+    formCues: [
+      "Keep a straight line from your shoulders through your hips and ankles the entire way down.",
+      "Anchor your upper back and shoulders into the pad—never roll weight onto your neck.",
+      "Resist gravity evenly through the bottom half where leverage is hardest."
     ],
-    pitfalls: [
-      "Piking at the hips.",
-      "Free-falling near the bottom.",
-      "Allowing the lower back to arch."
+    commonPitfalls: [
+      "Piking at the hips and folding the legs forward to shorten the lever.",
+      "Letting the lower back arch into a banana shape as the body lowers.",
+      "Free-falling the last few inches onto the bench."
     ],
-    muscles: ["Rectus Abdominis", "Latissimus Dorsi", "Glutes", "Erector Spinae"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Long-lever eccentrics place high traction on the shoulders, elbows, and biceps tendons—build volume gradually and stop before grip or shoulder strain spikes."
   },
+
   "Full Straight-Body Dragon Flag": {
-    setup: "Grip a bench or pole anchor behind your head with your body flat and rigid.",
-    steps: [
-      "Lift your entire straight body up to vertical using your core and upper back.",
-      "Hold vertical briefly.",
-      "Lower smoothly back down under control."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Lie on your back with a tight two-hand grip behind your head, arms straight, and scapulae set against the bench. Drive your hips up into a straight vertical stack with legs locked and toes pointed.",
+    execution: [
+      "Brace your abs and glutes hard and lower your straight body in a controlled diagonal or horizontal arc until just above the bench.",
+      "Pause briefly with zero hip drop and ribs tucked under.",
+      "Press through your core and anchor grip to drive your straight body back up to the vertical candlestick."
     ],
-    cues: [
-      "Stay rigid like a plank from ankles to shoulders.",
-      "Exhale on the ascent.",
-      "Control the negative."
+    formCues: [
+      "Move the entire body as one stiff lever—zero hinge at the waist.",
+      "Pull the anchor slightly to stabilize your upper back without bending the elbows.",
+      "Squeeze the quads and glutes to prevent knee bend or hip sag."
     ],
-    pitfalls: [
-      "Bending at the waist.",
-      "Bouncing off the bench.",
-      "Losing grip."
+    commonPitfalls: [
+      "Initiating the ascent with a hip pike or knee whip.",
+      "Allowing the lower back to bow on the lowering phase.",
+      "Shifting weight onto the cervical spine instead of the upper traps and lats."
     ],
-    muscles: ["Rectus Abdominis", "Latissimus Dorsi", "Glutes", "Erector Spinae"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Full-range dragon flags create heavy shoulder and elbow extension torque—warm up your shoulders and grip thoroughly before attempting full reps."
   },
+
   "Weighted Dragon Flag Negatives": {
-    setup: "Secure a light ankle weight or dumbbell safely and start vertical on your upper back holding the anchor.",
-    steps: [
-      "Lower slowly against the added leverage while keeping your body straight.",
-      "Touch down softly.",
-      "Reset safely."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad, Ankle Weights or Weight Vest/Plate",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Secure your added load (ankle weights, a snugly fastened vest, or a properly stabilized plate/dumbbell) and grip the bench anchor firmly behind your head. Press up into a rigid vertical candlestick with shoulders packed and core braced.",
+    execution: [
+      "Lower your straight body under strict, continuous control, keeping the hips locked in line with your ribs and ankles.",
+      "Hold the tension right above the bench without letting the extra load pull your pelvis into extension.",
+      "Set your feet down to reset, then return to the top position to start the next controlled negative."
     ],
-    cues: [
-      "Use conservative weight increases.",
-      "Keep shoulders anchored.",
-      "Never sacrifice spinal alignment."
+    formCues: [
+      "Double down on the posterior pelvic tilt before starting the descent.",
+      "Keep the added weight centered and locked so it cannot swing or shift.",
+      "Treat the first half of the descent as a setup for a disciplined bottom."
     ],
-    pitfalls: [
-      "Hip piking under extra load.",
-      "Unsecured weight shifting.",
-      "Dropping too fast."
+    commonPitfalls: [
+      "Using excess weight that forces a hip pike on every rep.",
+      "Letting the lumbar spine snap into extension under the extra load.",
+      "Slipping hands on the anchor due to unaddressed grip fatigue."
     ],
-    muscles: ["Rectus Abdominis", "Serratus Anterior", "Core", "Erector Spinae"],
-    equipment: ["Bench and Anchor", "Ankle Weight or Dumbbell"]
+    tendonJointNote:
+      "Added external load magnifies shear on the shoulders, elbows, and wrists—use secure attachments and keep sets strictly controlled."
   },
+
   "Dragon Flag Flutter Kicks": {
-    setup: "Hold a rigid dragon flag hover at a slight angle with straight legs and tight core.",
-    steps: [
-      "Perform small, controlled vertical kicks while keeping your hips completely still.",
-      "Maintain steady breathing.",
-      "Lower smoothly when finished."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Lower Abs", "Hip Flexors"],
+    setup:
+      "Grip the bench anchor firmly behind your head with locked elbows and lift into a diagonal or horizontal dragon flag hold. Lock both knees, brace your core, and keep your pelvis level.",
+    execution: [
+      "While holding your torso and hips steady in the dragon flag line, alternate small, crisp up-and-down leg kicks.",
+      "Keep each kick compact with straight legs and active hip control rather than wide, sloppy swings.",
+      "After completing your planned kicks, lower your body under control to the bench and release."
     ],
-    cues: [
-      "Keep the kicks small and fast from the hips/core.",
-      "Do not let the whole torso bob.",
-      "Keep toes pointed."
+    formCues: [
+      "Anchor the hips so the kicks come from the hip flexors and lower abs, not a rocking pelvis.",
+      "Keep your shoulders pinned and ribs pulled down throughout the kicks.",
+      "Maintain a consistent kick amplitude from start to finish."
     ],
-    pitfalls: [
-      "Huge sloppy kicks that break form.",
-      "Dropping into a lower-back arch.",
-      "Neck tension."
+    commonPitfalls: [
+      "Letting the hips sag lower as fatigue sets in.",
+      "Bending the knees into bicycle-style pedaling.",
+      "Rocking the upper back and neck side-to-side."
     ],
-    muscles: ["Rectus Abdominis", "Hip Flexors", "Obliques"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Sustained isometric arm anchoring plus repetitive leg oscillation fatigues the elbows and anterior shoulders—cut the set before form breaks."
   },
+
   "Straddle-to-Full Press Dragon Flag": {
-    setup: "Grip the anchor firmly with your body flat on the bench or mat.",
-    steps: [
-      "Press up into a straddle dragon flag and snap your legs together cleanly at vertical.",
-      "Hold vertical briefly.",
-      "Lower closed and rigid without crashing."
+    movementType: "Dynamic Reps",
+    equipment: "Weighted Bench or Anchorable Pad",
+    musclesTargeted: ["Rectus Abdominis", "Obliques", "Hip Flexors"],
+    setup:
+      "Lie on your back gripping the bench anchor behind your head with arms straight and shoulders braced. Raise your hips and open your legs into a wide, locked-knee straddle at a controlled angle.",
+    execution: [
+      "Lower smoothly into a straddle dragon flag position with your core braced and torso rigid.",
+      "From the bottom or low diagonal, press your hips up while smoothly bringing your legs together into a full straight-body press to vertical.",
+      "Pause briefly at the top, then re-open or lower under control to repeat."
     ],
-    cues: [
-      "Time the leg snap smoothly.",
-      "Keep arms and grip locked.",
-      "Control the entire descent."
+    formCues: [
+      "Keep the pelvis flat and aligned as the legs close during the press.",
+      "Drive the press through abdominal and hip-flexor tension, not a shoulder bounce.",
+      "Stay locked through the elbows and shoulders from the anchor."
     ],
-    pitfalls: [
-      "Slamming down on the negative.",
-      "Piking at the hips.",
-      "Losing balance at the top."
+    commonPitfalls: [
+      "Snapping the legs shut violently to create upward momentum.",
+      "Piking at the waist during the transition from straddle to full.",
+      "Dropping the lower back into hyperextension before pressing."
     ],
-    muscles: ["Rectus Abdominis", "Obliques", "Adductors", "Latissimus Dorsi"],
-    equipment: ["Bench and Anchor"]
+    tendonJointNote:
+      "Transitioning under load through a long lever stresses the shoulders and elbows—master strict straddle holds and full negatives first."
   },
 
   "Wrist Conditioning": {
