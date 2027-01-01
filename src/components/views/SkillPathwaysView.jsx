@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
 import {
   Trophy, Search, X, Lock as LockIcon, Target, Eye, Plus,
-  CheckCircle, ShieldAlert, ChevronDown, Info, GitBranch, ArrowUpRight
+  CheckCircle, ShieldAlert, ChevronDown, Info, GitBranch, ArrowUpRight,
+  Dumbbell, ShoppingCart
 } from 'lucide-react';
-import { MASTER_PATHWAYS, PILLAR_MAPPINGS } from '../../data/constants';
+import { MASTER_PATHWAYS, PILLAR_MAPPINGS, ACCESSORY_CONDITIONING_POOL } from '../../data/constants';
 import TendonWarningPill from '../dashboard/TendonWarningPill';
 import BalanceRadar from '../dashboard/BalanceRadar';
 import VolumeSuggestion from '../dashboard/VolumeSuggestions.jsx';
 import ExerciseGuideModal from '../workout/ExerciseGuideModal';
+
+const ACCESSORY_CATEGORIES = [
+  'Prehab & Scapula',
+  'Rings & Straight-Arm',
+  'Conditioning / AMRAP',
+  'Extra Lower/Core'
+];
 
 const tokenizeText = (value) => {
   if (!value) return [];
@@ -64,6 +72,8 @@ export default function SkillPathwaysView({
 }) {
   // State for the Exercise Guide Modal
   const [guideExercise, setGuideExercise] = useState(null);
+  // Collapsible state for Accessories & Conditioning panel
+  const [isAccessoriesExpanded, setIsAccessoriesExpanded] = useState(false);
 
   const trackById = new Map(MASTER_PATHWAYS.map((t) => [t.id, t]));
   const safeLevels = userLevels || {};
@@ -153,6 +163,7 @@ export default function SkillPathwaysView({
   ];
 
   const queryTokens = tokenizeText(pathwaySearch);
+  const hasActiveSearch = queryTokens.length > 0;
 
   // Filter pathways based on selected category and word/prefix token search input
   const displayedPathways = MASTER_PATHWAYS.filter(track => {
@@ -193,6 +204,37 @@ export default function SkillPathwaysView({
 
     return matchesCategory && matchesSearch;
   });
+
+  const accessoryPool = Array.isArray(ACCESSORY_CONDITIONING_POOL)
+    ? ACCESSORY_CONDITIONING_POOL
+    : [];
+
+  const filteredAccessories = accessoryPool.filter((item) => {
+    if (!hasActiveSearch) return true;
+    const candidateWords = [
+      ...tokenizeText(item?.name),
+      ...tokenizeText(item?.target),
+      ...tokenizeText(item?.category),
+      ...tokenizeText(item?.equipment),
+      ...tokenizeText(item?.primaryMuscles),
+      ...tokenizeText(item?.searchAliases)
+    ];
+    return matchesQueryTokens(candidateWords, queryTokens);
+  });
+
+  const groupedAccessories = (() => {
+    const groups = new Map(ACCESSORY_CATEGORIES.map((cat) => [cat, []]));
+    filteredAccessories.forEach((item) => {
+      const cat = item?.category || 'Extra Lower/Core';
+      if (!groups.has(cat)) {
+        groups.set(cat, []);
+      }
+      groups.get(cat).push(item);
+    });
+    return Array.from(groups.entries()).filter(([, items]) => items.length > 0);
+  })();
+
+  const showAccessoriesBody = isAccessoriesExpanded || hasActiveSearch;
 
   return (
     <div className="space-y-6">
@@ -638,6 +680,125 @@ export default function SkillPathwaysView({
           );
         })
       )}
+
+      {/* Collapsible Accessories & Conditioning Section */}
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div
+          onClick={() => setIsAccessoriesExpanded((prev) => !prev)}
+          className="p-6 flex items-center justify-between gap-4 bg-slate-900/80 cursor-pointer hover:bg-slate-800/50 transition"
+        >
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 uppercase tracking-wider">
+                Supplemental Pool
+              </span>
+              <span className="text-xs text-slate-400 font-medium">
+                {filteredAccessories.length} {filteredAccessories.length === 1 ? 'drill' : 'drills'}
+                {hasActiveSearch ? ' matched' : ''}
+              </span>
+            </div>
+            <h3 className="text-xl font-bold text-slate-100 mt-2 flex items-center gap-2">
+              <Dumbbell className="w-5 h-5 text-cyan-400" />
+              Accessories &amp; Conditioning
+            </h3>
+            <p className="text-sm text-slate-400 mt-1">
+              Targeted prehab, straight-arm ring work, conditioning circuits, and extra core/lower drills.
+            </p>
+          </div>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${
+              showAccessoriesBody ? 'rotate-180' : ''
+            }`}
+          />
+        </div>
+
+        {showAccessoriesBody && (
+          <div className="p-6 bg-slate-900/40 border-t border-slate-800/70 space-y-6">
+            {groupedAccessories.length === 0 ? (
+              <div className="text-center py-8 text-sm text-slate-400">
+                No accessory or conditioning drills matched "{pathwaySearch}".
+              </div>
+            ) : (
+              groupedAccessories.map(([category, items]) => (
+                <div key={category} className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h4 className="text-sm font-bold text-slate-200 uppercase tracking-wider">
+                      {category}
+                    </h4>
+                    <span className="text-xs text-slate-500 font-medium">{items.length}</span>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {items.map((item, idx) => {
+                      const equipmentList = Array.isArray(item.equipment)
+                        ? item.equipment
+                        : item.equipment
+                          ? [item.equipment]
+                          : [];
+
+                      return (
+                        <div
+                          key={item.id || `${category}-${item.name}-${idx}`}
+                          className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-slate-700 transition"
+                        >
+                          <div className="space-y-2">
+                            <div className="flex items-start justify-between gap-2">
+                              <h5 className="text-sm font-bold text-slate-100 leading-snug">
+                                {item.name}
+                              </h5>
+                              <button
+                                type="button"
+                                onClick={() => setGuideExercise(item)}
+                                className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-800 shrink-0 transition"
+                                title="Exercise Guide"
+                                aria-label={`Exercise guide for ${item.name}`}
+                              >
+                                <Info className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+
+                            {item.target && (
+                              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-300 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1">
+                                <Target className="w-3 h-3 shrink-0" />
+                                <span>{item.target}</span>
+                              </div>
+                            )}
+
+                            {equipmentList.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                {equipmentList.map((eq, eqIdx) => (
+                                  <span
+                                    key={eqIdx}
+                                    className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-900 text-slate-300 border border-slate-800"
+                                  >
+                                    {eq}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => onAddToCart?.({
+                              trackId: 'accessories-conditioning',
+                              levelData: item
+                            })}
+                            className="w-full flex items-center justify-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 font-bold text-xs py-2 rounded-xl transition"
+                          >
+                            <ShoppingCart className="w-3.5 h-3.5" />
+                            Add to Cart
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Exercise Guide Modal */}
       {guideExercise && (
