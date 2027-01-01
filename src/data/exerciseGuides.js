@@ -2995,105 +2995,127 @@ export const EXERCISE_GUIDES = {
       "Unassisted handstand push-ups combine peak balance demands with high wrist, elbow, and shoulder torque—warm up thoroughly and bail safely if balance breaks."
   },
 
-  "Seated Pike Compression Lifts": {
-    setup: "Sit tall on the floor with legs straight and together, hands planted beside your knees or hips.",
-    steps: [
-      "Depress your shoulders and lift your heels off the floor using hip flexor and lower-ab compression.",
-      "Hold the lift briefly without leaning far back.",
-      "Lower smoothly back to the floor."
+ "Seated Pike Compression Lifts": {
+    movementType: "Dynamic Reps",
+    equipment: "Floor or Mat",
+    musclesTargeted: ["Hip Flexors", "Rectus Abdominis", "Quadriceps"],
+    setup:
+      "Sit tall on the floor in a pike with legs extended straight in front of you, toes pointed, and hands planted on the floor beside your hips or thighs. Brace your core and keep your chest lifted with a neutral-to-tall spine.",
+    execution: [
+      "Engage your quads and hip flexors to lift both straight legs off the floor together as high as active control allows.",
+      "Pause briefly at the peak lift while keeping your knees locked and torso from collapsing backward.",
+      "Lower your heels back to the floor under smooth control without letting your legs slap or swing."
     ],
-    cues: [
-      "Keep your knees locked straight.",
-      "Try not to lean way back onto your hands.",
-      "Pulse or hold steadily."
+    formCues: [
+      "Pull the thighs up into the hip crease rather than leaning far back to cheat height.",
+      "Lock the knees and point the toes to maximize active compression.",
+      "Keep hands lightly grounded as a reference, not a crutch to lean behind."
     ],
-    pitfalls: [
-      "Bending knees to lift higher.",
-      "Slumping completely into the upper back.",
-      "Jerking the legs up."
-    ],
-    muscles: ["Hip Flexors", "Rectus Abdominis", "Quadriceps"],
-    equipment: ["Floor or Mat"]
+    commonPitfalls: [
+      "Leaning far backward onto the hands and turning the lift into a reclined leg raise.",
+      "Bending the knees halfway up to fake range.",
+      "Dropping the legs abruptly on the return."
+    ]
   },
+
   "Tuck L-Sit Hold": {
-    setup: "Support yourself on parallettes or the floor with locked elbows, depressed shoulders, and knees pulled to your chest.",
-    steps: [
-      "Lift your hips and feet clear of the ground.",
-      "Hold the tucked L-sit with steady breathing.",
-      "Lower down smoothly when finished."
+    movementType: "Isometric Hold",
+    equipment: "Parallettes, Dip Bars, or Floor",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Triceps", "Serratus Anterior"],
+    setup:
+      "Grip parallettes, dip bars, or place palms flat on the floor beside your hips with fingers pointing forward or slightly out. Lock your elbows straight and depress your shoulders away from your ears.",
+    execution: [
+      "Press firmly through your hands to lift your hips and feet completely off the ground while pulling your knees tight to your chest.",
+      "Hold the compact tuck with your pelvis curled slightly upward, ribs tucked, and shoulders pushed down.",
+      "To exit, lower your hips and feet smoothly back to the ground before bending your elbows."
     ],
-    cues: [
-      "Push down hard to keep shoulders away from your ears.",
-      "Keep ankles lifted off the floor.",
-      "Brace your abs."
+    formCues: [
+      "Push the floor away to stay tall through the triceps and shoulder blades.",
+      "Keep your shins tucked tight under your hips rather than letting them dangle.",
+      "Brace the abs hard so the tuck stays off the ground."
     ],
-    pitfalls: [
-      "Shrugging up into the shoulders.",
-      "Bending elbows.",
-      "Resting feet on the ground."
+    commonPitfalls: [
+      "Unlocking the elbows and sinking into the shoulders.",
+      "Shrugging the shoulders up into the ears.",
+      "Letting the hips drift backward behind the hands."
     ],
-    muscles: ["Rectus Abdominis", "Triceps Brachii", "Serratus Anterior", "Hip Flexors"],
-    equipment: ["Parallettes or Floor"]
+    tendonJointNote:
+      "Straight-arm support holds place strong compression and extension stress on the wrists, elbows, and shoulders—warm up wrists and keep sets controlled."
   },
+
   "Single-Leg Extended L-Sit": {
-    setup: "Support yourself on parallettes or floor with straight arms and depressed shoulders.",
-    steps: [
-      "Lock one leg straight horizontally while keeping the other tucked.",
-      "Hold the position with your core braced.",
-      "Lower and alternate legs across sets."
+    movementType: "Isometric Hold",
+    equipment: "Parallettes, Dip Bars, or Floor",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Quadriceps", "Triceps"],
+    setup:
+      "Set your hands beside your hips on parallettes, bars, or the floor with elbows locked and shoulders depressed. Lift into a supported or tucked position with one knee pulled tight to your chest and the other leg extended straight out at hip height.",
+    execution: [
+      "Press down through both arms to keep your hips suspended clear of the surface while locking the extended knee and pointing the toes.",
+      "Hold the split alignment with your ribs tucked and pelvis squared—avoid twisting one hip forward.",
+      "To exit, lower your feet smoothly to the floor before releasing arm tension."
     ],
-    cues: [
-      "Point the toes of the extended leg.",
-      "Keep hips lifted.",
-      "Avoid leaning back."
+    formCues: [
+      "Keep the extended leg actively lifted with quad tension, not sagging.",
+      "Maintain equal push pressure through both hands to stop hip rotation.",
+      "Stay tall through the lats and triceps."
     ],
-    pitfalls: [
-      "Dropping the extended leg to the floor.",
-      "Unlocking elbows.",
-      "Rounding into a slump."
+    commonPitfalls: [
+      "Letting the extended leg droop toward the floor.",
+      "Bending the supporting elbows under fatigue.",
+      "Twisting the torso sideways to compensate for hip-flexor tightness."
     ],
-    muscles: ["Hip Flexors", "Quadriceps", "Rectus Abdominis", "Triceps Brachii"],
-    equipment: ["Parallettes or Floor"]
+    tendonJointNote:
+      "Extended leverage increases joint torque on the wrists, elbows, and anterior shoulders—switch sides evenly and exit before elbows soften."
   },
+
   "Freestanding L-Sit Hold": {
-    setup: "Support yourself on parallettes, rings, or the floor with locked elbows and shoulders depressed.",
-    steps: [
-      "Lift both straight legs up parallel to the floor.",
-      "Hold the L-shape with quads and abs tight.",
-      "Lower smoothly at the end of the interval."
+    movementType: "Isometric Hold",
+    equipment: "Parallettes, Dip Bars, or Floor",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Quadriceps", "Triceps"],
+    setup:
+      "Place your hands firmly beside your hips on parallettes, bars, or the floor with arms locked straight and scapulae depressed. Engage your core and quad tension before lifting off.",
+    execution: [
+      "Press down hard through your hands to lift your hips clear of the ground and extend both legs straight out in front of you at or above hip height.",
+      "Hold the straight-leg pike line with locked knees, pointed toes, and ribs pulled down.",
+      "To exit, lower your heels smoothly to the floor before softening your elbows."
     ],
-    cues: [
-      "Lock your knees and point your toes.",
-      "Push down through your triceps.",
-      "Breathe in short braces."
+    formCues: [
+      "Drive the hips forward between the hands to counterbalance straight legs.",
+      "Keep elbows locked like pillars and chest lifted.",
+      "Squeeze quads and glutes to lock the entire lower body."
     ],
-    pitfalls: [
-      "Bending knees or letting heels sag.",
-      "Bending elbows.",
-      "Holding breath."
+    commonPitfalls: [
+      "Letting the hips touch or drag on the floor.",
+      "Softening the elbows and losing height.",
+      "Rounding the upper back into a slumped hang."
     ],
-    muscles: ["Rectus Abdominis", "Quadriceps", "Hip Flexors", "Triceps Brachii"],
-    equipment: ["Parallettes, Rings, or Floor"]
+    tendonJointNote:
+      "Full L-sit leverage places high extension and compression load on wrists, elbows, and shoulders—use parallettes if wrist extension limits depth."
   },
+
   "V-Sit Compression Hold": {
-    setup: "Support yourself on parallettes or high blocks with locked elbows and active shoulders.",
-    steps: [
-      "Drive both straight legs above horizontal into a sharp V-shape.",
-      "Hold the compression angle while keeping your torso lifted.",
-      "Lower down under control."
+    movementType: "Isometric Hold",
+    equipment: "Parallettes, Dip Bars, or Floor",
+    musclesTargeted: ["Rectus Abdominis", "Hip Flexors", "Quadriceps", "Anterior Deltoids"],
+    setup:
+      "Grip parallettes, bars, or plant your hands beside your hips with locked elbows and depressed shoulders. Brace your midline and prepare to shift your weight slightly behind your hands.",
+    execution: [
+      "Press strongly through your hands to elevate your hips and swing both straight legs upward into a V-shape above horizontal.",
+      "Hold the V-alignment with locked knees, pointed toes, and active core compression while keeping your chest open.",
+      "To exit, lower your legs and hips smoothly through the L-sit line back to the floor."
     ],
-    cues: [
-      "Lean slightly back only as much as needed to balance the V.",
-      "Keep knees locked straight.",
-      "Squeeze quads and abs."
+    formCues: [
+      "Pull the thighs toward the chest with hip-flexor and ab compression, not a wild kick.",
+      "Keep arms straight and push hard through the shoulders to prevent tipping backward.",
+      "Point the toes and stay tall through the torso."
     ],
-    pitfalls: [
-      "Collapsing the chest inward.",
-      "Bending the knees.",
-      "Dropping out of the hold abruptly."
+    commonPitfalls: [
+      "Tipping backward past the balance point without control.",
+      "Bending the knees or letting the legs sag back toward horizontal.",
+      "Unlocking the elbows during the ascent or hold."
     ],
-    muscles: ["Rectus Abdominis", "Hip Flexors", "Quadriceps", "Triceps Brachii"],
-    equipment: ["Parallettes or High Blocks"]
+    tendonJointNote:
+      "Steep V-sit angles place heavy shear and extension stress on the wrists, elbows, and shoulders—build from a crisp L-sit and bail safely if balance slips."
   },
 
   // ==========================================
